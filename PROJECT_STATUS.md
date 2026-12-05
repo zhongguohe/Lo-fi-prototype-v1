@@ -1,3 +1,9 @@
+# Hi-fi source publication — 2026-12-04 (America/Detroit)
+
+The user explicitly requested upload for classmate review to the existing group repository. **Source upload: Implemented and Verified.** Remote branch `codex/hifi-foundation-2026-12-04`, initial source commit `171ca7245b72d7f1024037088f4a301e122f547a`, has the exact local iteration05 tree `5df6472e46dd437ab1bb740057e0d214166e822e`; fetched and compared with zero differences. Publication documentation is a subsequent update. Main remains grayscale V2; no merge, tag or deployment is included. Historical local-only/no-upload statements below are superseded for this publication task. Physical-device, assistive-technology and participant verification limits remain.
+
+---
+
 # Project status
 
 **Last updated:** 2026-12-04 (America/Detroit)

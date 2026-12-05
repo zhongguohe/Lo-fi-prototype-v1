@@ -1,3 +1,20 @@
+# Hi-fi review branch — December 4, 2026
+
+Iteration05 source is uploaded to [`codex/hifi-foundation-2026-12-04`](https://github.com/zhongguohe/Lo-fi-prototype-v1/tree/codex/hifi-foundation-2026-12-04) for classmates to review. The uploaded source tree was verified byte-for-byte against the local iteration05. Main retains the selected grayscale V2. Earlier no-upload statements below describe historical local iterations. This source upload does not deploy a hosted app.
+
+To run this version with Node.js 20.19+ or a compatible newer version:
+
+```bash
+git clone --branch codex/hifi-foundation-2026-12-04 --single-branch https://github.com/zhongguohe/Lo-fi-prototype-v1.git
+cd Lo-fi-prototype-v1
+npm ci
+npm run dev
+```
+
+Open the Local URL printed in Terminal. For a walkthrough, use [中文演示步骤](docs/hi-fi/demo-walkthrough-zh.md). Start empty or explicitly load sample data; header **Demo** controls shorten timer demonstrations. Accounts and sync are labeled simulations. Saved activity stays in each browser.
+
+---
+
 # Move More — High-fidelity interactive prototype, iteration05
 
 **Current 2026-12-04:** Clearer focus/paused/break/reminder states; new movement timer scene; detailed saved-activity receipt; three earned companion looks with greeting/quiet interactions and labeled previews; unified guarded **Demo** controls in the app header. Existing planning, local persistence and simulated account features remain.

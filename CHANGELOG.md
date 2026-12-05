@@ -125,3 +125,9 @@ Uploaded 61 reviewed project files to the existing zhongguohe/Lo-fi-prototype-v1
 - Added earned-stage companion looks, greeting/quiet expressions, labeled future previews and unchanged pet-off/no-punishment rules.
 - Added unified header Demo panel with unfinished-activity guards and no-credit timer shortcuts; kept previous collapsed walkthrough controls.
 - 66 tests and build passed; browser verified focus/quiet/delayed/due/activity states, genuine saved stage crossing using reverted QA data, light backup/pet-off receipt, companion previews and Demo guards. Source-only package checks documented in iteration-05.md. No remote push or release.
+
+## 2026-12-04 — Publish Hi-fi source for classmate review
+
+- User explicitly authorized uploading the completed prototype to the existing group repository.
+- Uploaded all 32 changed/new iteration05 files to `codex/hifi-foundation-2026-12-04`; fetched the remote source and verified its complete tree matches local iteration05 exactly at `171ca7245b72d7f1024037088f4a301e122f547a`.
+- Added branch-specific clone/run instructions and superseding publication status. Main's grayscale V2 and previous stages remain preserved. No merge, public deployment or market-release claim.
