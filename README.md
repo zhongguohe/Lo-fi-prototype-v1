@@ -1,3 +1,9 @@
+# Preview layouts — December 4, 2026
+
+Desktop opens in centered **App view**. Use the buttons below the phone to switch to **Presentation**, which retains the brand introduction. Switching preserves the current screen, drafts and timers; refreshing returns to App view. At phone widths (450px and below), the app fills the viewport and outer controls/branding are hidden. On narrower tablet windows the introduction is hidden to preserve room for the app.
+
+---
+
 # Hi-fi review branch — December 4, 2026
 
 Iteration05 source is uploaded to [`codex/hifi-foundation-2026-12-04`](https://github.com/zhongguohe/Lo-fi-prototype-v1/tree/codex/hifi-foundation-2026-12-04) for classmates to review. The uploaded source tree was verified byte-for-byte against the local iteration05. Main retains the selected grayscale V2. Earlier no-upload statements below describe historical local iterations. This source upload does not deploy a hosted app.

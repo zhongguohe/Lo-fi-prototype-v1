@@ -1,3 +1,9 @@
+# Dual preview layouts — 2026-12-04 (America/Detroit)
+
+User authorized retaining both layouts and synchronizing the code to the existing GitHub Hi-fi branch. Default App view centers the phone; Presentation restores the brand panel. Controls sit outside the app and change presentation state only. Small phone widths retain the full viewport layout. **Implemented and Verified:** developer browser checked both desktop modes and unchanged Home totals across switching; 66 regression tests and production build pass. **Implemented but Unverified:** physical-phone layout and assistive technology; responsive rules were inspected, not tested on a physical device. No new activity credit or intervention behavior.
+
+---
+
 # Hi-fi source publication — 2026-12-04 (America/Detroit)
 
 The user explicitly requested upload for classmate review to the existing group repository. **Source upload: Implemented and Verified.** Remote branch `codex/hifi-foundation-2026-12-04`, initial source commit `171ca7245b72d7f1024037088f4a301e122f547a`, has the exact local iteration05 tree `5df6472e46dd437ab1bb740057e0d214166e822e`; fetched and compared with zero differences. Publication documentation is a subsequent update. Main remains grayscale V2; no merge, tag or deployment is included. Historical local-only/no-upload statements below are superseded for this publication task. Physical-device, assistive-technology and participant verification limits remain.

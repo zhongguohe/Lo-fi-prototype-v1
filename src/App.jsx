@@ -281,13 +281,14 @@ function App() {
       document.removeEventListener("visibilitychange", update);
     };
   }, []);
+  const [previewMode, setPreviewMode] = useState("experience");
   const [previewScale, setPreviewScale] = useState(() =>
-    Math.min(1, (window.innerHeight - 72) / 844),
+    Math.max(0.1, Math.min(1, (window.innerHeight - 112) / 844)),
   );
   useEffect(() => {
     const resize = () =>
       setPreviewScale(
-        Math.max(0.1, Math.min(1, (window.innerHeight - 72) / 844)),
+        Math.max(0.1, Math.min(1, (window.innerHeight - 112) / 844)),
       );
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
@@ -529,7 +530,7 @@ function App() {
         plans={state.plans}
         prefs={state.prefs}
       >
-        <div className="desktop">
+        <div className={`desktop preview-${previewMode}`}>
           <aside className="preview-story" aria-label="About Move More">
             <div className="preview-brand">
               <MoveMark size={36} /> move more.
@@ -875,9 +876,16 @@ function App() {
               {modal && !blocked && <Modal key={modal.type} />}
             </div>
           </div>
-          <p className="desktop-caption">
-            Move More · Hi-fi 05 · Local interactive demo
-          </p>
+          <div className="preview-controls" role="group" aria-label="Preview layout">
+            <button type="button" aria-pressed={previewMode === "experience"}
+              onClick={() => setPreviewMode("experience")}>
+              App view
+            </button>
+            <button type="button" aria-pressed={previewMode === "presentation"}
+              onClick={() => setPreviewMode("presentation")}>
+              Presentation
+            </button>
+          </div>
         </div>
       </DemoAccountProvider>
     </Context.Provider>

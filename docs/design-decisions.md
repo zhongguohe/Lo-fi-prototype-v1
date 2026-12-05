@@ -115,3 +115,8 @@ User accepted the proposed improvements and asked to continue adjusting. Study/a
 Pet looks map to existing earned stages1/2/4; later stages retain the final look. Greeting/quiet are transient; previews are explicitly labeled and do not unlock, earn, consume or remove points. Pet-off hides stage/art on receipts while retaining records. Original SVG drawings are extended in source; no external image dependency. Reduced-motion CSS disables new effects.
 
 Header Demo controls provide labeled local timer shortcuts and route links. They cannot overwrite an unfinished activity or add credit. Existing intervention, separate category rules, user population, storage schema, 30-point stage parameter and four main tabs remain. No health outcomes, participant findings, public deployment or production assurance is inferred.
+
+
+## 2026-12-04 — Two outer preview layouts
+
+The user explicitly approved retaining a centered default App view for hands-on review and the original brand-plus-phone Presentation layout. The selector is outside the mobile product, changes only React presentation state, and does not navigate or remount screens. Refresh defaults to App view. Phone widths hide outer presentation controls and retain the full viewport app; narrower tablets hide the story for space. No product feature, reward rule, or additional intervention is introduced.

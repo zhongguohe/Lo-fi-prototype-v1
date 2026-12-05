@@ -131,3 +131,10 @@ Uploaded 61 reviewed project files to the existing zhongguohe/Lo-fi-prototype-v1
 - User explicitly authorized uploading the completed prototype to the existing group repository.
 - Uploaded all 32 changed/new iteration05 files to `codex/hifi-foundation-2026-12-04`; fetched the remote source and verified its complete tree matches local iteration05 exactly at `171ca7245b72d7f1024037088f4a301e122f547a`.
 - Added branch-specific clone/run instructions and superseding publication status. Main's grayscale V2 and previous stages remain preserved. No merge, public deployment or market-release claim.
+
+
+## 2026-12-04 — App view and Presentation layouts
+
+- User approved keeping both desktop layouts and requested GitHub synchronization. App view is the default; Presentation retains brand storytelling. Below-phone controls switch without remounting the app.
+- Retained edge-to-edge phone layout and hid outer controls on phone widths. Adjusted proportional desktop fitting to reserve room for the selector.
+- Browser verified both desktop layouts and unchanged existing Home records/totals. 66 tests and build passed; physical-phone and assistive-technology checks remain unverified.
