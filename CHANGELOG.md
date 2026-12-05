@@ -80,3 +80,61 @@ Uploaded 61 reviewed project files to the existing zhongguohe/Lo-fi-prototype-v1
 - F01-07 / F03-05 / F07-07: changed preparation entry labels to Open Study Session / Prepare Break / Prepare Activity, retaining explicit Start Activity timing.
 - F05-07: saved feedback prioritizes the activity name, actual duration and category; light exercise explains its separate contribution; pet-off feedback omits the growth stage. Reward rules remain unchanged.
 - 22 tests and build passed; browser checked both intensity choices, missing-choice errors, manual-entry validation, and pet-off feedback. Actual participant testing and walkthrough video remain outstanding.
+
+
+## 2026-12-04 — High-fidelity iteration 01 (local)
+
+- User-authorized transition from grayscale V2; preserved pre-edit full source ZIP and created a dedicated local branch.
+- Added green/lime/peach shared visual tokens and all-page component styling, task-first Home, focus timer ring, record-driven weekly chart, original SVG pet and movement illustrations.
+- New browsers start empty; explicit sample loading and persistent sample banner. Added local-state JSON download. Kept existing activity confirmation, separate category statistics and optional pet rules.
+- 22 tests and production build passed; browser verified setup, study/break/save/progress, plan+backup save, record correction, pet off/on, download event and refresh persistence. Extracted archive checks recorded in Hi-fi handoff.
+- Accounts, synchronization, real notifications, physical-device matrix and market release remain future work. No remote push or deployment.
+
+
+## 2026-12-04 — High-fidelity iteration 02 (local reliability)
+
+- Reconcile timers by elapsed wall-clock time on return/reload and before actions; pause after missing/backward/over-six-hour anchors. Confirmed activity remains the only source of credit.
+- Preserve new/backup/edit plan drafts within the current tab across refresh; clear on save/cancel/import/reset.
+- Validate persisted and imported snapshots, keep a previous checkpoint, protect unreadable bytes, show save failures, and block stale tabs. Multi-tab detection is not atomic distributed synchronization.
+- Added reviewed JSON import/export round trip and 14 reliability regression cases; 36 tests and production build passed. Browser verified drafts, brief unloaded-page timing, actual export/import and conflict recovery.
+- Details and limits: prototypes/hi-fi/iteration-02.md. No GitHub push, merge, public deployment, participant findings or market-readiness claim.
+
+
+## 2026-12-04 — High-fidelity iteration 03 (setup and planning UX)
+
+- Replaced long setup form with three validated steps, final review, tab-scoped draft recovery and completion cleanup.
+- Added grouped upcoming/past exercise views, overdue display without credit/status mutation, one contextual empty state, draft continuation, process steps, duration shortcuts and plan save feedback.
+- Added name/category/inclusive-date activity filtering, clear/no-match states and reversed-date error. Browser walkthrough found and verified the fix for date-input updates.
+- Added eight meaningful planning/setup cases: 44 tests and build passed. Browser verified onboarding validation/reload, empty/list states, filtering, create/skip flow and restoration of pre-test QA records.
+- Prior intervention and data rules remain. No GitHub push, backend, cloud sync, real push or release. Full evidence: prototypes/hi-fi/iteration-03.md.
+
+
+## 2026-12-04 — Hi-fi iteration04 (explicitly simulated accounts/sync)
+
+- User clarified that a complete demonstrable prototype is sufficient; real service operation is unnecessary.
+- Added Personal Center entry, demo sign-in/signup with fixed fictional credentials, loading/error retry, editable demo name, reset-email/link/password previews, reviewed sign-out and guest continuation.
+- Added separate local demo-state machine for sync loading/success/pending/offline/failure/retry/reconnect; no network/account service or activity changes. All related screens label simulations.
+- Added ten meaningful demo lifecycle tests: 54 total passed; build passed. Browser verified account and sync branches, reset preview, name persistence and unchanged activity points. See prototypes/hi-fi/iteration-04.md.
+- Preserved earlier source stages. No remote push, deployment, real credentials, live email or cloud upload.
+
+
+## 2026-12-04 — Hi-fi iteration05 (core experience and guarded presentation)
+
+- Added state-specific focus/break/activity presentation, movement timer scene and planned-time reached state without auto-credit; prioritized primary study controls.
+- Added saved-activity receipt with confirmed duration/category, separate daily/weekly updates, contribution, optional stage crossing and reduced-motion-aware effects. Save scrolls to the new receipt.
+- Added earned-stage companion looks, greeting/quiet expressions, labeled future previews and unchanged pet-off/no-punishment rules.
+- Added unified header Demo panel with unfinished-activity guards and no-credit timer shortcuts; kept previous collapsed walkthrough controls.
+- 66 tests and build passed; browser verified focus/quiet/delayed/due/activity states, genuine saved stage crossing using reverted QA data, light backup/pet-off receipt, companion previews and Demo guards. Source-only package checks documented in iteration-05.md. No remote push or release.
+
+## 2026-12-04 — Publish Hi-fi source for classmate review
+
+- User explicitly authorized uploading the completed prototype to the existing group repository.
+- Uploaded all 32 changed/new iteration05 files to `codex/hifi-foundation-2026-12-04`; fetched the remote source and verified its complete tree matches local iteration05 exactly at `171ca7245b72d7f1024037088f4a301e122f547a`.
+- Added branch-specific clone/run instructions and superseding publication status. Main's grayscale V2 and previous stages remain preserved. No merge, public deployment or market-release claim.
+
+
+## 2026-12-04 — App view and Presentation layouts
+
+- User approved keeping both desktop layouts and requested GitHub synchronization. App view is the default; Presentation retains brand storytelling. Below-phone controls switch without remounting the app.
+- Retained edge-to-edge phone layout and hid outer controls on phone widths. Adjusted proportional desktop fitting to reserve room for the selector.
+- Browser verified both desktop layouts and unchanged existing Home records/totals. 66 tests and build passed; physical-phone and assistive-technology checks remain unverified.

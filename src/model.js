@@ -105,7 +105,9 @@ function validDate(day) {
 }
 export function recordDateError(day, today) {
   if (!validDate(day)) return "Enter a valid activity date.";
-  return day > today ? "Choose today or an earlier date for completed activity." : "";
+  return day > today
+    ? "Choose today or an earlier date for completed activity."
+    : "";
 }
 export function scheduleErrors(day, time, today, now = new Date()) {
   const errors = {};
@@ -115,7 +117,8 @@ export function scheduleErrors(day, time, today, now = new Date()) {
     errors.time = "Enter a valid time.";
   else if (
     day === today &&
-    time < `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
+    time <
+      `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
   )
     errors.time = "Choose the current time or a later time today.";
   return errors;
@@ -127,7 +130,11 @@ export function releaseSavedActivity(state) {
     active: null,
     study:
       state.active.category === "study" && state.study.status === "on-break"
-        ? { ...state.study, status: "paused", remaining: state.prefs.interval * 60 }
+        ? {
+            ...state.study,
+            status: "paused",
+            remaining: state.prefs.interval * 60,
+          }
         : state.study,
   };
 }
@@ -180,12 +187,4 @@ export function tick(state, delta = 1) {
   if (study.remaining === 0 && study.reminders === "delayed")
     study = { ...study, reminders: "on" };
   return { ...state, study, active };
-}
-export function readState() {
-  try {
-    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (s?.version === 1 && Array.isArray(s.records) && Array.isArray(s.plans))
-      return s;
-  } catch {}
-  return initialState();
 }

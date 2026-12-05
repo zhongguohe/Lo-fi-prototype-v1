@@ -1,3 +1,11 @@
+# Current architecture addition — Hi-fi 02, 2026-12-04
+
+The runnable app now uses `useLocalApp.js` and `reliability.js` for validated version-1 snapshots, wall-clock reconciliation, prior-checkpoint saves, persistent storage errors and conservative cross-tab conflict detection. `useSessionDraft` persists unfinished plan fields in sessionStorage. Personal Center supports reviewed JSON import/export (import max 5 MB). The old shallow `readState` loader was removed. React/Vite/router and the pure activity/goal model remain. No backend or cloud sync was added. [Full current implementation and limits](../prototypes/hi-fi/iteration-02.md).
+
+The architecture description below is historical unless explicitly unchanged.
+
+---
+
 # Technical architecture
 
 ## Organization

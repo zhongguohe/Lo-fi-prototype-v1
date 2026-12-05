@@ -1,12 +1,24 @@
-# Hi-fi — future phase
+# Current iteration05
 
-Not started. No high-fidelity visual system or implementation has been created for this handoff. Begin only after the group confirms later course requirements, findings from earlier prototypes, and the intended scope.
+[Core experience and presentation verification](../../prototypes/hi-fi/iteration-05.md). [中文演示步骤](demo-walkthrough-zh.md). Distinct timer states, saved receipts, pet looks/interactions and a unified guarded Demo panel are implemented. No live backend is required.
 
-Future records may cover:
+# Current scope — demonstrable high-fidelity prototype
 
-- **Visual Design:** approved visual direction, typography, colors, accessibility decisions.
-- **UI Components:** reusable component rules and states based on the agreed IA.
-- **Interaction Refinements:** evidence-backed usability changes, with differences from prior prototypes recorded.
-- **Evaluation Notes:** actual study methods, observations, limitations, and remaining questions.
+[Iteration04 implementation and verification](../../prototypes/hi-fi/iteration-04.md), [中文演示步骤](demo-walkthrough-zh.md). Account, email/reset and sync now have explicitly simulated interactions. Live services are not currently required.
 
-Preserve the distinction between study breaks and moderate exercise, optional pet control and no missed-day punishment. Do not interpret this placeholder as authorization to create Hi-fi screens now.
+# Current iteration 03
+
+[Setup, plans and history: implementation and verification](../../prototypes/hi-fi/iteration-03.md). Existing visual/reliability work remains. No new backend or release.
+
+# Current Hi-fi iteration 02
+
+See [current reliability implementation and verification](../../prototypes/hi-fi/iteration-02.md). The first visual iteration is preserved below as history. The project remains local, without a production backend or release.
+
+# Hi-fi — active first iteration
+
+As of 2026-12-04, the user explicitly requested the move from grayscale Lo-fi V2 to Hi-fi, with a market-ready app as the longer-term goal. The first local implementation is complete; shared source is in `src/`.
+
+- [Implementation, visual system and verification](../../prototypes/hi-fi/README.md)
+- [Step-by-step product roadmap (Chinese)](product-roadmap-zh.md)
+
+Earlier source documents and grayscale stage records remain historical evidence. No participant findings, group vote, cloud backend, real notification reliability, public release or app-store availability is claimed.
