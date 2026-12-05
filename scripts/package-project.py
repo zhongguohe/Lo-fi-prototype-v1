@@ -7,7 +7,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / 'outputs' / 'SI684-Health-Technology-LoFiV1.zip'
+OUTPUT = ROOT / 'outputs' / 'MoveMore-HiFi-Iteration05.zip'
 PREFIX = 'SI684-Health-Technology/'
 ROOT_FILES = ['AGENTS.md', 'README.md', 'PROJECT_STATUS.md', 'CHANGELOG.md',
               '.gitignore', 'package.json', 'package-lock.json', 'index.html']

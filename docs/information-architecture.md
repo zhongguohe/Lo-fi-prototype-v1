@@ -1,3 +1,15 @@
+# Hi-fi iteration04 ancillary account routes — 2026-12-04
+
+Personal Center now links to `/account` and simulated `/account/signin`, `/account/signup`, `/account/reset`, `/account/sync`. Auth mock forms hide bottom tabs; account overview/sync retain the original four tabs. These routes work without making demo sign-in a gate to study or existing activity data. All account/cloud states are explicitly simulated. [Current scope](../prototypes/hi-fi/iteration-04.md).
+
+# Current Hi-fi navigation refinements — 2026-12-04
+
+Setup uses three internal steps within `/setup` (rhythm, goal/pet, review), not three new routes. Exercise keeps `/exercise` and now offers Upcoming and Past plans; upcoming groups show only populated in-progress/overdue/today/future sections. History retains `/history` with name/category/date filters. Four tabs, header Personal Center, plan/backup/detail/activity/confirmation routes remain. [Iteration03 verification](../prototypes/hi-fi/iteration-03.md).
+
+Earlier IA below describes the original baseline where superseded.
+
+---
+
 # Current information architecture
 
 This describes the inspected React implementation, not every future idea in the original documents. The unmodified source IA text is retained in [original-documents/extracts/information-architecture.md](original-documents/extracts/information-architecture.md).

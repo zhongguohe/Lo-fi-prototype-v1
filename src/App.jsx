@@ -29,11 +29,15 @@ import {
   Pause,
   Play,
   Check,
-  Cat,
+  Leaf,
+  CalendarDays,
+  Footprints,
+  Coffee,
+  Bell,
+  BellOff,
   X,
 } from "lucide-react";
 import {
-  STORAGE_KEY,
   uid,
   dateKey,
   minutes,
@@ -48,11 +52,37 @@ import {
   stats,
   saveRecord,
   tick,
-  readState,
 } from "./model";
+import { MoveMark, MovementArt, PetArt, WeeklyActivity } from "./Visuals";
+import { useLocalApp, useSessionDraft, PLAN_DRAFT_KEY } from "./useLocalApp";
+import { parseImport, downloadJson, clearPlanDrafts } from "./reliability";
+import {
+  planCollections,
+  filterRecords,
+  loadSetupDraft,
+  SETUP_DRAFT_KEY,
+} from "./planning";
+import {
+  DemoAccountProvider,
+  DemoAccountCard,
+  AccountPage,
+  AuthPage,
+  SyncPage,
+} from "./DemoAccount";
+import {
+  studyPresentation,
+  activityPresentation,
+  presentationAction,
+} from "./experience";
+import { ActivityReceipt, PetCompanion } from "./Experience";
 const Context = createContext();
 const useApp = () => useContext(Context);
 const titles = {
+  "/account": ["A01", "Your account"],
+  "/account/signin": ["A02", "Sign in"],
+  "/account/signup": ["A03", "Create an account"],
+  "/account/reset": ["A04", "Password reset"],
+  "/account/sync": ["A05", "Sync preview"],
   "/setup": ["P01", "Initial Setup"],
   "/": ["P02", "Home"],
   "/study/settings": ["P03", "Study Settings"],
@@ -68,7 +98,7 @@ const titles = {
   "/personal": ["P15", "Personal Center"],
 };
 const fmtTime = (n) =>
-  `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+  `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
 const displayDate = (d) =>
   new Date(`${d}T12:00:00`).toLocaleDateString("en-US", {
     month: "short",
@@ -190,11 +220,13 @@ function ActivityFields({ draft, setDraft, category = false }) {
         <Field label="Activity Category">
           <select
             value={draft.category}
-            onChange={(e) => setDraft({
-              ...draft,
-              category: e.target.value,
-              intensity: e.target.value === "exercise" ? "" : "Light",
-            })}
+            onChange={(e) =>
+              setDraft({
+                ...draft,
+                category: e.target.value,
+                intensity: e.target.value === "exercise" ? "" : "Light",
+              })
+            }
           >
             <option value="study">Study Break</option>
             <option value="exercise">Planned Exercise</option>
@@ -237,6 +269,18 @@ function ActivityFields({ draft, setDraft, category = false }) {
   );
 }
 function App() {
+  const [calendarNow, setCalendarNow] = useState(() => new Date());
+  useEffect(() => {
+    const update = () => setCalendarNow(new Date());
+    const id = setInterval(update, 60000);
+    window.addEventListener("focus", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener("focus", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
   const [previewScale, setPreviewScale] = useState(() =>
     Math.min(1, (window.innerHeight - 72) / 844),
   );
@@ -248,36 +292,20 @@ function App() {
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
   }, []);
-  const [state, setState] = useState(readState),
-    [modal, setModal] = useState(null),
-    [notice, setNotice] = useState(""),
-    [planDraft, setPlanDraft] = useState(null);
+  const { state, setState, problem, retrySave, recover, downloadRaw } =
+    useLocalApp();
+  const [modal, setModal] = useState(null),
+    [notice, setNotice] = useState("");
+  const [planDraft, setPlanDraft, draftError] = useSessionDraft(PLAN_DRAFT_KEY);
+  const blocked = ["corrupt", "conflict"].includes(problem?.kind);
   const nav = useNavigate(),
     location = useLocation(),
     content = useRef();
   const patchPrefs = (values) =>
     setState((s) => ({ ...s, prefs: { ...s.prefs, ...values } }));
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      setNotice("Your browser could not save data. Keep this tab open.");
-    }
-  }, [state]);
-  useEffect(() => {
-    const id = setInterval(
-      () =>
-        setState((s) =>
-          s.study.status === "studying" || s.active?.status === "running"
-            ? tick(s)
-            : s,
-        ),
-      1000,
-    );
-    return () => clearInterval(id);
-  }, []);
-  useEffect(() => {
     if (
+      !problem &&
       state.study.status === "studying" &&
       state.study.reminders === "on" &&
       state.prefs.notifications &&
@@ -287,10 +315,13 @@ function App() {
       location.pathname !== "/study/settings"
     )
       setModal({ type: "reminder" });
-  }, [state, modal, location.pathname]);
+  }, [state, modal, location.pathname, problem]);
   useEffect(() => {
     content.current?.scrollTo(0, 0);
   }, [location.pathname]);
+  useEffect(() => {
+    if (state.active?.status === "saved") content.current?.scrollTo(0, 0);
+  }, [state.active?.status]);
   useEffect(() => {
     if (notice) {
       const id = setTimeout(() => setNotice(""), 6000);
@@ -313,11 +344,7 @@ function App() {
   const startActivity = (category, plan = null, backup = false) => {
     if (state.active && state.active.status !== "saved") {
       setModal(null);
-      nav(
-        state.active.status === "pending"
-          ? "/confirm"
-          : "/activity",
-      );
+      nav(state.active.status === "pending" ? "/confirm" : "/activity");
       return;
     }
     setState((previous) => {
@@ -419,6 +446,8 @@ function App() {
     planDraft,
     setPlanDraft,
     nextPlans,
+    calendarNow,
+    storageProblem: problem,
   };
   let [pageId, title] =
     titles[location.pathname] ||
@@ -433,10 +462,27 @@ function App() {
             ? "Add Activity"
             : "Record Details",
         ]);
-  const hideNav = ["/setup", "/activity", "/confirm"].includes(
-    location.pathname,
-  );
+  const hideNav = [
+    "/setup",
+    "/activity",
+    "/confirm",
+    "/account/signin",
+    "/account/signup",
+    "/account/reset",
+  ].includes(location.pathname);
   function back() {
+    if (location.pathname.startsWith("/account")) {
+      nav(
+        location.pathname === "/account"
+          ? state.setup
+            ? "/personal"
+            : "/"
+          : location.pathname === "/account/reset"
+            ? "/account/signin"
+            : "/account",
+      );
+      return;
+    }
     if (location.pathname === "/activity") {
       setModal({ type: "leave-activity" });
       return;
@@ -478,196 +524,599 @@ function App() {
   }
   return (
     <Context.Provider value={ctx}>
-      <div className="desktop">
-        <div
-          className="phone-stage"
-          style={{ "--preview-scale": previewScale }}
-        >
-          <div className="phone">
-            <header className="header">
-              <div className="brand">
-                <BookOpen size={18} />
-                <span>MOVE MORE</span>
-                <span className="lofi">LO-FI V2</span>
-              </div>
-              <div className="header-row">
-                {location.pathname !== "/" &&
-                  location.pathname !== "/setup" && (
+      <DemoAccountProvider
+        records={state.records}
+        plans={state.plans}
+        prefs={state.prefs}
+      >
+        <div className="desktop">
+          <aside className="preview-story" aria-label="About Move More">
+            <div className="preview-brand">
+              <MoveMark size={36} /> move more.
+            </div>
+            <span className="preview-tag">MADE FOR STUDENT LIFE</span>
+            <h2>
+              Find your rhythm.
+              <br />
+              <em>
+                Make room
+                <br />
+                to move.
+              </em>
+            </h2>
+            <p>
+              A focused mind. A little fresh air.
+              <br />
+              Small moments that fit into your day.
+            </p>
+            <div className="preview-chips">
+              <span>
+                <BookOpen size={17} /> Study
+              </span>
+              <span>
+                <Footprints size={17} /> Move
+              </span>
+              <span>
+                <Leaf size={17} /> Grow
+              </span>
+            </div>
+            <span className="preview-footnote">
+              HIGH-FIDELITY · INTERACTIVE PROTOTYPE
+              <br />
+              Interactive mobile web app
+            </span>
+          </aside>
+          <div
+            className="phone-stage"
+            style={{ "--preview-scale": previewScale }}
+          >
+            <div className="phone">
+              <header className="header">
+                <div className="brand">
+                  <MoveMark size={27} />
+                  <span>
+                    move more<span className="brand-dot">.</span>
+                  </span>
+                  {state.setup && (
                     <button
-                      className="icon-button"
-                      aria-label="Back"
-                      onClick={back}
+                      type="button"
+                      className="demo-trigger"
+                      disabled={blocked}
+                      aria-label="Open demo controls"
+                      onClick={() => setModal({ type: "presentation" })}
                     >
-                      <ArrowLeft size={21} />
+                      <Play size={12} />
+                      Demo
                     </button>
                   )}
-                <div className="heading">
-                  <span className="eyebrow">{pageId} / SI684</span>
-                  <h1>{title}</h1>
                 </div>
-                {location.pathname !== "/setup" && (
-                  <button
-                    className="avatar"
-                    aria-label="Personal Center"
-                    onClick={() =>
-                      location.pathname === "/activity"
-                        ? setModal({ type: "leave-activity" })
-                        : leaveSavedActivity("/personal")
-                    }
-                  >
-                    {state.prefs.avatar === "icon" ? (
-                      <UserRound size={20} />
-                    ) : (
-                      state.prefs.avatar
+                <div className="header-row">
+                  {location.pathname !== "/" &&
+                    location.pathname !== "/setup" && (
+                      <button
+                        className="icon-button"
+                        aria-label="Back"
+                        onClick={back}
+                      >
+                        <ArrowLeft size={21} />
+                      </button>
                     )}
-                  </button>
-                )}
-              </div>
-            </header>
-            <main
-              ref={content}
-              className={`content ${hideNav ? "no-nav" : ""}`}
-            >
-              {notice && (
-                <div role="status" className="notice">
-                  {notice}
+                  <div className="heading">
+                    <span className="eyebrow">
+                      {location.pathname === "/"
+                        ? "YOUR DAILY SPACE"
+                        : "YOUR MOVEMENT SPACE"}
+                    </span>
+                    <h1>{title}</h1>
+                  </div>
+                  {location.pathname !== "/setup" && (
+                    <button
+                      className="avatar"
+                      aria-label="Personal Center"
+                      onClick={() =>
+                        location.pathname === "/activity"
+                          ? setModal({ type: "leave-activity" })
+                          : leaveSavedActivity("/personal")
+                      }
+                    >
+                      {state.prefs.avatar === "icon" ? (
+                        <UserRound size={20} />
+                      ) : (
+                        state.prefs.avatar
+                      )}
+                    </button>
+                  )}
                 </div>
-              )}
-              <Routes>
-                <Route path="/setup" element={<Setup />} />
-                {!state.setup ? (
-                  <Route path="*" element={<Navigate to="/setup" replace />} />
+              </header>
+              <main
+                ref={content}
+                className={`content ${hideNav ? "no-nav" : ""}`}
+              >
+                {(state.records.some((r) => r.id.startsWith("sample-")) ||
+                  state.plans.some((p) => p.id.startsWith("sample-"))) && (
+                  <p className="sample-banner">
+                    Sample data included · Reset in Personal Center → Device &
+                    Data
+                  </p>
+                )}
+                {problem?.kind === "unavailable" && (
+                  <div className="storage-alert" role="alert">
+                    <strong>Changes are not saved on this browser.</strong>
+                    <p>
+                      You can keep using this session. Export your data before
+                      closing it.
+                    </p>
+                    <Button secondary onClick={retrySave}>
+                      Try Saving Again
+                    </Button>
+                    <Button
+                      secondary
+                      onClick={() =>
+                        downloadJson(
+                          { ...state, exportedAt: new Date().toISOString() },
+                          `MoveMore-data-${dateKey()}.json`,
+                        )
+                      }
+                    >
+                      Export Current Data
+                    </Button>
+                  </div>
+                )}
+                {draftError && (
+                  <p className="storage-alert" role="alert">
+                    Your plan draft could not be saved. Keep this tab open until
+                    you save the plan.
+                  </p>
+                )}
+                {state.timerNotice && !blocked && (
+                  <div className="notice" role="status">
+                    <p>{state.timerNotice}</p>
+                    <Button
+                      secondary
+                      onClick={() =>
+                        setState((s) => ({ ...s, timerNotice: null }))
+                      }
+                    >
+                      Got It
+                    </Button>
+                  </div>
+                )}
+                {blocked ? (
+                  <section className="storage-recovery" role="alert">
+                    <span className="stat-icon">
+                      <Settings size={23} />
+                    </span>
+                    <h2>
+                      {problem.kind === "conflict"
+                        ? "Your data changed in another tab"
+                        : "Let's recover your saved data"}
+                    </h2>
+                    <p>
+                      {problem.kind === "conflict"
+                        ? "To avoid overwriting newer records, editing is paused here. Close the other Move More tab, then load the latest data."
+                        : "Your saved file could not be opened. It has not been overwritten. You can download it or restore a previous local backup."}
+                    </p>
+                    {problem.message && <p>{problem.message}</p>}
+                    <Button
+                      secondary
+                      onClick={() =>
+                        downloadJson(
+                          downloadRaw() || "{}",
+                          `MoveMore-recovery-${dateKey()}.json`,
+                        )
+                      }
+                    >
+                      Download Saved File
+                    </Button>
+                    {problem.kind === "conflict" && (
+                      <Button
+                        secondary
+                        onClick={() =>
+                          downloadJson(
+                            { ...state, exportedAt: new Date().toISOString() },
+                            `MoveMore-unsaved-session-${dateKey()}.json`,
+                          )
+                        }
+                      >
+                        Export This Tab's Data
+                      </Button>
+                    )}
+                    {problem.kind === "conflict" ? (
+                      <Button onClick={() => window.location.reload()}>
+                        Load Latest Data
+                      </Button>
+                    ) : (
+                      <>
+                        {problem.backupAvailable && (
+                          <Button
+                            onClick={() => {
+                              setPlanDraft(null);
+                              try {
+                                clearPlanDrafts(window.sessionStorage);
+                                window.sessionStorage.removeItem(
+                                  SETUP_DRAFT_KEY,
+                                );
+                              } catch {}
+                              recover(true);
+                            }}
+                          >
+                            Restore Previous Backup
+                          </Button>
+                        )}
+                        <Button
+                          secondary
+                          onClick={() => {
+                            setPlanDraft(null);
+                            try {
+                              clearPlanDrafts(window.sessionStorage);
+                              window.sessionStorage.removeItem(SETUP_DRAFT_KEY);
+                            } catch {}
+                            recover(false);
+                          }}
+                        >
+                          Start Fresh · Keep Recovery Copy
+                        </Button>
+                      </>
+                    )}
+                  </section>
                 ) : (
                   <>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/study" element={<Study />} />
-                    <Route path="/study/settings" element={<StudySettings />} />
-                    <Route path="/activity" element={<Activity />} />
-                    <Route path="/confirm" element={<Confirmation />} />
-                    <Route path="/exercise" element={<Plans />} />
-                    <Route
-                      path="/plan/new"
-                      element={<PlanEditor key="new" />}
-                    />
-                    <Route
-                      path="/plan/:id/edit"
-                      element={<PlanEditor key={location.pathname} />}
-                    />
-                    <Route path="/backup" element={<Backup />} />
-                    <Route path="/plan/:id" element={<PlanDetails />} />
-                    <Route path="/progress" element={<Progress />} />
-                    <Route path="/history" element={<History />} />
-                    <Route
-                      path="/record/:id"
-                      element={<Record key={location.pathname} />}
-                    />
-                    <Route path="/pet" element={<Pet />} />
-                    <Route path="/personal" element={<Personal />} />
-                    <Route path="*" element={<Navigate to="/" replace />} />
+                    {notice && (
+                      <div role="status" className="notice">
+                        {notice}
+                      </div>
+                    )}
+                    <Routes>
+                      <Route path="/setup" element={<Setup />} />
+                      <Route path="/account" element={<AccountPage />} />
+                      <Route
+                        path="/account/signin"
+                        element={
+                          <AuthPage
+                            key="signin"
+                            mode="signin"
+                            nickname={state.prefs.nickname}
+                          />
+                        }
+                      />
+                      <Route
+                        path="/account/signup"
+                        element={
+                          <AuthPage
+                            key="signup"
+                            mode="signup"
+                            nickname={state.prefs.nickname}
+                          />
+                        }
+                      />
+                      <Route
+                        path="/account/reset"
+                        element={
+                          <AuthPage
+                            key="reset"
+                            mode="reset"
+                            nickname={state.prefs.nickname}
+                          />
+                        }
+                      />
+                      <Route path="/account/sync" element={<SyncPage />} />
+                      {!state.setup ? (
+                        <Route
+                          path="*"
+                          element={<Navigate to="/setup" replace />}
+                        />
+                      ) : (
+                        <>
+                          <Route path="/" element={<Home />} />
+                          <Route path="/study" element={<Study />} />
+                          <Route
+                            path="/study/settings"
+                            element={<StudySettings />}
+                          />
+                          <Route path="/activity" element={<Activity />} />
+                          <Route path="/confirm" element={<Confirmation />} />
+                          <Route path="/exercise" element={<Plans />} />
+                          <Route
+                            path="/plan/new"
+                            element={<PlanEditor key="new" />}
+                          />
+                          <Route
+                            path="/plan/:id/edit"
+                            element={<PlanEditor key={location.pathname} />}
+                          />
+                          <Route path="/backup" element={<Backup />} />
+                          <Route path="/plan/:id" element={<PlanDetails />} />
+                          <Route path="/progress" element={<Progress />} />
+                          <Route path="/history" element={<History />} />
+                          <Route
+                            path="/record/:id"
+                            element={<Record key={location.pathname} />}
+                          />
+                          <Route path="/pet" element={<Pet />} />
+                          <Route path="/personal" element={<Personal />} />
+                          <Route
+                            path="*"
+                            element={<Navigate to="/" replace />}
+                          />
+                        </>
+                      )}
+                    </Routes>
                   </>
                 )}
-              </Routes>
-            </main>
-            {!hideNav && state.setup && (
-              <nav className="bottom-nav" aria-label="Main navigation">
-                {[
-                  ["/", HomeIcon, "Home"],
-                  ["/study", BookOpen, "Study"],
-                  ["/exercise", Dumbbell, "Exercise"],
-                  ["/progress", BarChart3, "Progress"],
-                ].map(([to, Icon, label]) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    end={to === "/"}
-                    className={({ isActive }) =>
-                      isActive ||
-                      (to === "/exercise" &&
-                        location.pathname.startsWith("/plan")) ||
-                      (to === "/progress" &&
-                        ["/history", "/pet"].includes(location.pathname))
-                        ? "selected"
-                        : ""
-                    }
-                  >
-                    <Icon size={21} />
-                    <span>{label}</span>
-                  </NavLink>
-                ))}
-              </nav>
-            )}
-            {modal && <Modal key={modal.type} />}
+              </main>
+              {!hideNav && !blocked && state.setup && (
+                <nav className="bottom-nav" aria-label="Main navigation">
+                  {[
+                    ["/", HomeIcon, "Home"],
+                    ["/study", BookOpen, "Study"],
+                    ["/exercise", Dumbbell, "Exercise"],
+                    ["/progress", BarChart3, "Progress"],
+                  ].map(([to, Icon, label]) => (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      end={to === "/"}
+                      className={({ isActive }) =>
+                        isActive ||
+                        (to === "/exercise" &&
+                          location.pathname.startsWith("/plan")) ||
+                        (to === "/progress" &&
+                          ["/history", "/pet"].includes(location.pathname))
+                          ? "selected"
+                          : ""
+                      }
+                    >
+                      <Icon size={21} />
+                      <span>{label}</span>
+                    </NavLink>
+                  ))}
+                </nav>
+              )}
+              {modal && !blocked && <Modal key={modal.type} />}
+            </div>
           </div>
+          <p className="desktop-caption">
+            Move More · Hi-fi 05 · Local interactive demo
+          </p>
         </div>
-        <p className="desktop-caption">
-          SI684 · 390 × 844 · Preview {Math.round(previewScale * 100)}%
-        </p>
-      </div>
+      </DemoAccountProvider>
     </Context.Provider>
+  );
+}
+function StepProgress({ steps, current, label = "Setup progress" }) {
+  return (
+    <ol className="step-progress" aria-label={label}>
+      {steps.map((label, i) => (
+        <li
+          key={label}
+          className={i <= current ? "reached" : ""}
+          aria-current={i === current ? "step" : undefined}
+        >
+          <span aria-hidden="true">
+            {i < current ? <Check size={12} /> : i + 1}
+          </span>
+          <strong>{label}</strong>
+        </li>
+      ))}
+    </ol>
   );
 }
 function Setup() {
   const { state, setState, nav } = useApp();
-  const [d, setD] = useState({ ...state.prefs, petChoice: "" });
+  const [savedSetup] = useState(() => {
+    try {
+      return loadSetupDraft(window.sessionStorage, state.prefs);
+    } catch {
+      return loadSetupDraft(null, state.prefs);
+    }
+  });
+  const [step, setStep] = useState(savedSetup.step);
+  const [d, setD] = useState(savedSetup.draft);
+  const [draftError, setDraftError] = useState(false);
+  useEffect(() => {
+    if (state.setup) return;
+    try {
+      window.sessionStorage.setItem(
+        SETUP_DRAFT_KEY,
+        JSON.stringify({ step, draft: d }),
+      );
+      setDraftError(false);
+    } catch {
+      setDraftError(true);
+    }
+  }, [step, d, state.setup]);
+  const heading = useRef();
+  useEffect(() => {
+    heading.current?.focus();
+  }, [step]);
+  function finish() {
+    const { petChoice, ...preferences } = d;
+    setState((s) => ({
+      ...s,
+      setup: true,
+      prefs: {
+        ...s.prefs,
+        ...preferences,
+        nickname: d.nickname.trim() || "Student",
+        pet: petChoice === "yes",
+      },
+      study: { ...s.study, remaining: Number(d.interval) * 60 },
+    }));
+    try {
+      window.sessionStorage.removeItem(SETUP_DRAFT_KEY);
+    } catch {}
+    nav("/");
+  }
+  if (state.setup) return <Navigate to="/" replace />;
   return (
-    <>
-      <p className="intro">Make room for movement.</p>
-      <p>
-        Set a study rhythm and a weekly exercise goal that work for you. You can
-        change these later.
-      </p>
+    <div className="setup-flow">
+      <StepProgress
+        steps={["Your rhythm", "Your goals", "Ready to go"]}
+        current={step}
+      />
+      <div className="setup-heading">
+        <span className="eyebrow">STEP {step + 1} OF 3</span>
+        <h2 ref={heading} tabIndex={-1}>
+          {
+            [
+              "Find your own rhythm.",
+              "Make it feel like you.",
+              "A little balance, your way.",
+            ][step]
+          }
+        </h2>
+        <p className="subtle">
+          {
+            [
+              "A study rhythm that leaves room to move. Change it anytime.",
+              "Choose a manageable goal and the company you'd like along the way.",
+              "Here's your starting point. You can adjust everything later.",
+            ][step]
+          }
+        </p>
+      </div>
+      {draftError && (
+        <p role="alert" className="storage-alert">
+          Your setup draft could not be saved. Keep this tab open until you
+          finish.
+        </p>
+      )}
       <Form
+        key={step}
         onSubmit={(e) => {
           e.preventDefault();
-          setState((s) => ({
-            ...s,
-            setup: true,
-            prefs: { ...s.prefs, ...d, pet: d.petChoice === "yes" },
-            study: { ...s.study, remaining: Number(d.interval) * 60 },
-          }));
-          nav("/");
+          if (step < 2) setStep(step + 1);
+          else finish();
         }}
       >
-        <PreferenceFields draft={d} setDraft={setD} />
-        <Field label="Weekly Exercise Goal (minutes)">
-          <input
-            required
-            type="number"
-            min="1"
-            max="3000"
-            value={d.goal}
-            onChange={(e) => setD({ ...d, goal: Number(e.target.value) })}
-          />
-        </Field>
-        <p className="hint">
-          Counts confirmed moderate planned exercise. Start with a goal that
-          feels manageable.
-        </p>
-        <Field label="Would you like to show a virtual pet?">
-          <select
-            required
-            value={d.petChoice}
-            onChange={(e) => setD({ ...d, petChoice: e.target.value })}
-          >
-            <option value="">Choose a preference</option>
-            <option value="yes">Yes, show my pet</option>
-            <option value="no">No, just show my progress</option>
-          </select>
-        </Field>
-        <Card title="How records work">
-          <p>
-            Review and confirm your activity before it counts. This prototype
-            uses self-reported records. No device is required.
-          </p>
-          <p className="hint">
-            {state.records.length || state.plans.length
-              ? "Sample activities and one plan are included for classroom testing. Reset to an empty start in Personal Center → Device & Data."
-              : "You are starting with no activity records or exercise plans. You can load sample data in Personal Center → Device & Data."}
-          </p>
-        </Card>
-        <Button type="submit">Save & Continue</Button>
+        {step === 0 && (
+          <>
+            <Field label="What should we call you?">
+              <input
+                autoComplete="nickname"
+                maxLength={30}
+                placeholder="Your name (optional)"
+                value={d.nickname === "Student" ? "" : d.nickname}
+                onChange={(e) => setD({ ...d, nickname: e.target.value })}
+              />
+            </Field>
+            <div className="rhythm-preview">
+              <BookOpen size={22} />
+              <span>
+                <strong>{d.interval || "—"} min focus</strong>
+                <span>{d.duration || "—"} min to move</span>
+              </span>
+              <Leaf size={23} />
+            </div>
+            <PreferenceFields draft={d} setDraft={setD} />
+            <p className="hint">
+              Reminders appear in the app. They never record activity for you.
+            </p>
+          </>
+        )}
+        {step === 1 && (
+          <>
+            <Card className="goal-start">
+              <span className="stat-icon">
+                <Dumbbell size={22} />
+              </span>
+              <h3>Room for movement outside study.</h3>
+              <p className="hint">
+                Your weekly goal counts confirmed moderate planned exercise.
+                Study breaks have their own totals.
+              </p>
+              <Field label="Weekly Exercise Goal (minutes)">
+                <input
+                  required
+                  type="number"
+                  min="1"
+                  max="3000"
+                  value={d.goal}
+                  onChange={(e) => setD({ ...d, goal: Number(e.target.value) })}
+                />
+              </Field>
+            </Card>
+            <Field label="Would you like to show a virtual pet?">
+              <select
+                required
+                value={d.petChoice}
+                onChange={(e) => setD({ ...d, petChoice: e.target.value })}
+              >
+                <option value="">Choose a preference</option>
+                <option value="yes">Yes, show my pet</option>
+                <option value="no">No, just show my progress</option>
+              </select>
+            </Field>
+            <div className="companion-choice">
+              {d.petChoice === "yes" ? <PetArt compact /> : <Leaf size={31} />}
+              <div>
+                <strong>
+                  {d.petChoice === "yes"
+                    ? "A companion, without pressure."
+                    : "Progress at your own pace."}
+                </strong>
+                <p className="hint">
+                  Rest days never remove saved progress. The pet is always
+                  optional.
+                </p>
+              </div>
+            </div>
+          </>
+        )}
+        {step === 2 && (
+          <>
+            <div className="setup-ready-art">
+              <MovementArt />
+            </div>
+            <Card title="Your starting rhythm">
+              <Row label="Name" value={d.nickname.trim() || "Student"} />
+              <Row
+                label="Study / break"
+                value={`${d.interval} / ${d.duration} min`}
+              />
+              <Row label="Break activity" value={d.activity} />
+              <Row label="Weekly exercise goal" value={`${d.goal} min`} />
+              <Row
+                label="Virtual pet"
+                value={d.petChoice === "yes" ? "On" : "Off"}
+              />
+            </Card>
+            <p className="local-data-note">
+              <Check size={17} />
+              You review every activity before it counts. Your data stays on
+              this browser, with export and import in Personal Center.
+            </p>
+          </>
+        )}
+        <Button type="submit">
+          {step === 2 ? "Start my day" : "Continue"}
+        </Button>
+        {step > 0 && (
+          <Button secondary onClick={() => setStep(step - 1)}>
+            Back
+          </Button>
+        )}
       </Form>
-    </>
+      {step === 2 && (
+        <details className="demo">
+          <summary>Just exploring?</summary>
+          <p>Sample activities are optional and clearly labeled.</p>
+          <Button
+            secondary
+            onClick={() => {
+              const sample = initialState(true);
+              setState((s) => ({
+                ...s,
+                records: sample.records,
+                plans: sample.plans,
+              }));
+            }}
+          >
+            Load Sample Data
+          </Button>
+        </details>
+      )}
+    </div>
   );
 }
 function PreferenceFields({ draft: d, setDraft }) {
@@ -712,17 +1161,31 @@ function Home() {
   const next = nextPlans[0];
   return (
     <>
-      <p className="eyebrow">{displayDate(today)}</p>
-      <p className="intro">Hi, {state.prefs.nickname}.</p>
-      <p className="subtle">A little movement, on your terms.</p>
+      <div className="home-greeting">
+        <p className="eyebrow">
+          {new Date(`${today}T12:00:00`).toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "short",
+            day: "numeric",
+          })}
+        </p>
+        <h2>
+          Hi,{" "}
+          {state.prefs.nickname === "Student" ? "there" : state.prefs.nickname}{" "}
+          <span className="greeting-sun" aria-hidden="true">
+            ✳
+          </span>
+        </h2>
+        <p className="subtle">Let's make a little room to move.</p>
+      </div>
       {state.active && (
-        <Card title="Activity to finish">
+        <Card title="Pick up where you left off">
           <p>
             {state.active.activity} ·{" "}
             {state.active.status === "saved"
-              ? "Saved — ready to continue"
+              ? "Saved"
               : state.active.status === "pending"
-                ? "Pending confirmation"
+                ? "Ready to review"
                 : state.active.status}
           </p>
           <LinkButton
@@ -736,69 +1199,125 @@ function Home() {
           </LinkButton>
         </Card>
       )}
-      <div className="stat-grid">
-        <Card>
-          <span>Today's Study Breaks</span>
-          <strong className="stat">{summary.todayBreaks}</strong>
-          <span className="hint">confirmed breaks</span>
+      <section className="focus-hero">
+        <div className="hero-copy">
+          <span className="pill">
+            <span className="live-dot" />
+            {state.study.status === "idle"
+              ? "YOUR NEXT SMALL STEP"
+              : studyStatus(state)}
+          </span>
+          <h2>
+            Focus now.
+            <br />
+            Feel better later.
+          </h2>
+          <p>
+            {state.prefs.interval} min of focus.
+            <br />
+            {state.prefs.duration} min to reset.
+          </p>
+        </div>
+        <MovementArt />
+        <Button onClick={() => nav("/study")}>
+          <Play size={17} fill="currentColor" />
+          {state.study.status === "idle" ? "Let's study" : "Return to study"}
+        </Button>
+      </section>
+      <div className="section-heading">
+        <h2>Your movement</h2>
+        <button className="text-button" onClick={() => nav("/progress")}>
+          View progress
+        </button>
+      </div>
+      <div className="stat-grid home-stats">
+        <Card className="break-stat">
+          <span className="stat-icon">
+            <Footprints size={19} />
+          </span>
+          <strong className="stat">
+            {summary.todayBreaks}
+            <small> {summary.todayBreaks === 1 ? "break" : "breaks"}</small>
+          </strong>
+          <span>Study breaks today</span>
         </Card>
-        <Card>
-          <span>Weekly Exercise Minutes</span>
+        <Card className="exercise-stat">
+          <span className="stat-icon">
+            <Dumbbell size={19} />
+          </span>
           <strong className="stat">
             {summary.moderate}
-            <small> / {goal}</small>
+            <small> / {goal} min</small>
           </strong>
-          <span className="hint">moderate exercise</span>
+          <span>Moderate exercise this week</span>
+          <div className="mini-meter">
+            <i
+              style={{
+                width: `${Math.min(100, (summary.moderate / goal) * 100)}%`,
+              }}
+            />
+          </div>
         </Card>
       </div>
-      {summary.todayBreaks === 0 &&
-        !state.records.some((r) => r.date === today) && (
-          <p className="notice">
-            {state.records.length
-              ? "No activity recorded today. Your previous progress is still here."
-              : "No activity records yet. Complete a break or add a manual record to begin."}
-          </p>
-        )}
-      <Card title="Current Study Status">
-        <Badge>{studyStatus(state)}</Badge>
-        <p>
-          {state.prefs.interval}-minute study interval · {state.prefs.duration}
-          -minute break
-        </p>
-        <LinkButton to="/study">
-          {state.study.status === "idle"
-            ? "Open Study Session"
-            : "View Study Session"}
-        </LinkButton>
-      </Card>
-      <Card title="Next Planned Exercise">
-        {next ? (
-          <>
-            <h3>{next.activity}</h3>
-            <p>
-              {displayDate(next.date)} · {next.time} · {next.duration} min
+      <div className="section-heading">
+        <h2>On your schedule</h2>
+        <button className="text-button" onClick={() => nav("/plan/new")}>
+          <Plus size={16} />
+          Add plan
+        </button>
+      </div>
+      {next ? (
+        <button
+          className="card next-plan"
+          onClick={() => nav(`/plan/${next.id}`)}
+        >
+          <span className="plan-icon">
+            <CalendarDays size={23} />
+          </span>
+          <span>
+            <strong>{next.activity}</strong>
+            <span className="hint">
+              {next.date === today ? "Today" : displayDate(next.date)} ·{" "}
+              {next.time} · {next.duration} min
+            </span>
+            <span className="backup-note">
+              A backup is ready if plans change
+            </span>
+          </span>
+          <ChevronRight size={20} />
+        </button>
+      ) : (
+        <section className="card next-plan">
+          <span className="plan-icon">
+            <CalendarDays size={23} />
+          </span>
+          <div>
+            <h3>A little plan, a little easier.</h3>
+            <p className="hint">
+              Choose a time to move, with a backup for busy days.
             </p>
-            <Badge>{next.status}</Badge>
-            <Button secondary onClick={() => nav(`/plan/${next.id}`)}>
-              View Exercise Plan <ChevronRight size={16} />
-            </Button>
-          </>
-        ) : (
-          <>
-            <Empty>No exercise planned yet.</Empty>
-            <LinkButton to="/plan/new">Create Exercise Plan</LinkButton>
-          </>
-        )}
-      </Card>
-      <Card title="Progress Preview">
-        <Row label="Total Growth Points" value={summary.total} />
-        <p className="hint">
-          Study breaks and moderate exercise are tracked separately.
-        </p>
-        <LinkButton secondary to="/progress">
-          View Progress
-        </LinkButton>
-      </Card>
+            <button className="text-button" onClick={() => nav("/plan/new")}>
+              Create your first plan
+            </button>
+          </div>
+        </section>
+      )}
+      {state.prefs.pet && (
+        <button className="pet-preview" onClick={() => nav("/pet")}>
+          <PetArt compact stage={summary.stage} />
+          <span>
+            <span className="eyebrow">GROW AT YOUR OWN PACE</span>
+            <strong>Your little companion</strong>
+            <span className="hint">
+              Stage {summary.stage} · {summary.next} points to grow
+            </span>
+          </span>
+          <ChevronRight size={19} />
+        </button>
+      )}
+      <p className="home-footer">
+        <Leaf size={14} /> Small steps count. Rest days belong here, too.
+      </p>
     </>
   );
 }
@@ -852,47 +1371,54 @@ function Study() {
   const { state, setState, setModal, studyRound, nav } = useApp();
   const s = state.study;
   const running = s.status === "studying";
+  const presentation = studyPresentation(state);
+  const StateIcon =
+    presentation.tone === "paused"
+      ? Pause
+      : presentation.tone === "break"
+        ? Coffee
+        : presentation.tone === "due"
+          ? Bell
+          : presentation.tone === "quiet"
+            ? BellOff
+            : BookOpen;
   return (
-    <>
-      <Badge>{studyStatus(state)}</Badge>
-      <div className="timer-box">
-        <BookOpen size={32} />
-        <p>Study time</p>
-        <strong className="timer">{fmtTime(s.seconds)}</strong>
+    <div className={`study-experience state-${presentation.tone}`}>
+      <span className="state-pill">
+        <StateIcon size={15} />
+        {presentation.label}
+      </span>
+      <div className="study-intro">
+        <h2>{presentation.title}</h2>
+        <p className="subtle">{presentation.description}</p>
+      </div>
+      <div
+        className={`timer-box focus-timer state-${presentation.tone} ${running ? "is-running" : ""}`}
+      >
+        <div
+          className="timer-ring"
+          style={{
+            "--timer-progress": `${Math.min(100, Math.max(0, 100 - (s.remaining / (state.prefs.interval * 60)) * 100))}%`,
+          }}
+        >
+          <div className="timer-center">
+            <StateIcon size={25} />
+            <p>STUDY TIME</p>
+            <strong className="timer">{fmtTime(s.seconds)}</strong>
+            <span className="hint">
+              {running
+                ? "In your focus time"
+                : s.status === "idle"
+                  ? "Ready when you are"
+                  : studyStatus(state)}
+            </span>
+          </div>
+        </div>
         <p>
-          {state.prefs.interval} min study / {state.prefs.duration} min break
+          {state.prefs.interval} min focus <span> / </span>{" "}
+          {state.prefs.duration} min break
         </p>
       </div>
-      <Card title="Next Break Reminder">
-        <strong>
-          {s.status === "idle"
-            ? "Start a session to set a reminder"
-            : s.status === "on-break"
-              ? "Your break is in progress"
-              : s.reminders === "paused"
-                ? "Paused for this session"
-                : !state.prefs.notifications
-                  ? "Notifications are turned off"
-                  : `${fmtTime(s.remaining)} remaining`}
-        </strong>
-        {running && s.reminders !== "paused" && state.prefs.notifications && (
-          <p className="hint">
-            Next reminder:{" "}
-            {new Date(Date.now() + s.remaining * 1000).toLocaleTimeString(
-              "en-US",
-              { hour: "numeric", minute: "2-digit" },
-            )}
-            {s.reminders === "delayed" ? " · Delayed" : ""}
-          </p>
-        )}
-        <p className="hint">
-          {s.status === "paused"
-            ? "Study time and the reminder countdown are both paused."
-            : s.reminders === "paused"
-              ? "Study time continues while reminders are paused."
-              : "Your preferred break: " + state.prefs.activity}
-        </p>
-      </Card>
       {s.status === "idle" ? (
         <Button onClick={studyRound}>
           <Play size={17} />
@@ -947,15 +1473,47 @@ function Study() {
           )}
         </>
       )}
-      <LinkButton secondary to="/study/settings">
-        <Settings size={16} />
-        Break Settings
-      </LinkButton>
-      {s.status !== "idle" && (
-        <Button secondary onClick={() => setModal({ type: "end-study" })}>
-          End Study Session
-        </Button>
-      )}
+      <Card title="Next Break Reminder">
+        <strong>
+          {s.status === "idle"
+            ? "Start a session to set a reminder"
+            : s.status === "on-break"
+              ? "Your break is in progress"
+              : s.reminders === "paused"
+                ? "Paused for this session"
+                : !state.prefs.notifications
+                  ? "Notifications are turned off"
+                  : `${fmtTime(s.remaining)} remaining`}
+        </strong>
+        {running && s.reminders !== "paused" && state.prefs.notifications && (
+          <p className="hint">
+            Next reminder:{" "}
+            {new Date(Date.now() + s.remaining * 1000).toLocaleTimeString(
+              "en-US",
+              { hour: "numeric", minute: "2-digit" },
+            )}
+            {s.reminders === "delayed" ? " · Delayed" : ""}
+          </p>
+        )}
+        <p className="hint">
+          {s.status === "paused"
+            ? "Study time and the reminder countdown are both paused."
+            : s.reminders === "paused"
+              ? "Study time continues while reminders are paused."
+              : "Your preferred break: " + state.prefs.activity}
+        </p>
+      </Card>
+      <div className="study-tools">
+        <LinkButton secondary to="/study/settings">
+          <Settings size={16} />
+          Break Settings
+        </LinkButton>
+        {s.status !== "idle" && (
+          <Button secondary onClick={() => setModal({ type: "end-study" })}>
+            End Study Session
+          </Button>
+        )}
+      </div>
       <details className="demo">
         <summary>Prototype time controls</summary>
         <p>For testing only. No need to wait for a full study interval.</p>
@@ -985,7 +1543,7 @@ function Study() {
       <p className="hint">
         Reminders appear inside this prototype while it is open.
       </p>
-    </>
+    </div>
   );
 }
 function Activity() {
@@ -1000,43 +1558,60 @@ function Activity() {
     );
   if (["pending", "saved"].includes(a.status))
     return <Navigate to="/confirm" replace />;
+  const presentation = activityPresentation(a),
+    MovementIcon = a.category === "study" ? Footprints : Dumbbell;
   return (
-    <>
-      <Badge>
-        {categoryName(a.category)}
-        {a.usingBackup ? " · Backup" : ""}
-      </Badge>
-      <Card>
-        <Field label="Activity Type">
-          <input
-            maxLength={70}
-            value={a.activity}
-            onChange={(e) =>
-              setState((s) => ({
-                ...s,
-                active: { ...s.active, activity: e.target.value },
-              }))
-            }
-          />
-        </Field>
-        <Row label="Planned Duration" value={`${a.planned} min`} />
-        <Row
-          label="Activity Status"
-          value={
-            a.status === "running"
-              ? "Activity In Progress"
-              : a.status === "paused"
-                ? "Activity Paused"
-                : "Ready to start"
-          }
-        />
-      </Card>
-      <div className="timer-box">
-        <Dumbbell size={32} />
-        <p>Elapsed time</p>
-        <strong className="timer">{fmtTime(a.seconds)}</strong>
-        <p>Confirm your actual time afterward.</p>
+    <div
+      className={`activity-experience state-${presentation.tone} activity-${a.category}`}
+    >
+      <span className="state-pill">
+        {a.status === "paused" ? (
+          <Pause size={15} />
+        ) : (
+          <MovementIcon size={15} />
+        )}{" "}
+        {presentation.label}
+      </span>
+      <div className="activity-intro">
+        <span className="eyebrow">
+          {categoryName(a.category)}
+          {a.usingBackup ? " · BACKUP PLAN" : ""}
+        </span>
+        <h2>{presentation.title}</h2>
+        <p>{presentation.description}</p>
       </div>
+      <section
+        className={`activity-timer-scene ${a.status === "running" ? "is-moving" : ""}`}
+      >
+        <div className="movement-orbit" aria-hidden="true">
+          <span>
+            <MovementIcon size={32} />
+          </span>
+          <i />
+          <i />
+        </div>
+        <h3>{a.activity || "Your activity"}</h3>
+        <p className="timer-label">ELAPSED ACTIVITY TIME</p>
+        <strong className="timer">{fmtTime(a.seconds)}</strong>
+        <div
+          className="activity-time-meter"
+          role="progressbar"
+          aria-label="Elapsed time toward planned duration"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(presentation.progress)}
+        >
+          <div style={{ width: `${presentation.progress}%` }} />
+        </div>
+        <span className="activity-duration-note">
+          {a.planned} min planned ·{" "}
+          {a.status === "paused"
+            ? "timer paused"
+            : presentation.reached
+              ? "time reached, not yet recorded"
+              : "your pace, your movement"}
+        </span>
+      </section>
       <Button
         disabled={!a.activity.trim()}
         onClick={() =>
@@ -1052,6 +1627,7 @@ function Activity() {
           }))
         }
       >
+        {a.status === "running" ? <Pause size={17} /> : <Play size={17} />}{" "}
         {a.status === "running"
           ? "Pause Activity"
           : a.status === "paused"
@@ -1059,22 +1635,55 @@ function Activity() {
             : "Start Activity"}
       </Button>
       <Button
-        secondary
+        secondary={!presentation.reached}
         disabled={a.seconds === 0}
         onClick={() => finishActivity(false)}
       >
+        <Check size={17} />
         Finish Activity
       </Button>
-      <Button
-        secondary
-        disabled={a.seconds === 0}
-        onClick={() => setModal({ type: "end-early" })}
-      >
-        End Early
-      </Button>
-      <Button secondary onClick={() => setModal({ type: "discard" })}>
-        No Activity / Discard
-      </Button>
+      <details className="activity-options">
+        <summary>Activity details and other options</summary>
+        <Card>
+          <Field label="Activity Type">
+            <input
+              maxLength={70}
+              value={a.activity}
+              onChange={(e) =>
+                setState((s) => ({
+                  ...s,
+                  active: { ...s.active, activity: e.target.value },
+                }))
+              }
+            />
+          </Field>
+          <Row label="Planned Duration" value={`${a.planned} min`} />
+          <Row
+            label="Activity Status"
+            value={
+              a.status === "running"
+                ? "Activity In Progress"
+                : a.status === "paused"
+                  ? "Activity Paused"
+                  : "Ready to start"
+            }
+          />
+        </Card>
+        <Button
+          secondary
+          disabled={a.seconds === 0}
+          onClick={() => setModal({ type: "end-early" })}
+        >
+          End Early
+        </Button>
+        <Button secondary onClick={() => setModal({ type: "discard" })}>
+          No Activity / Discard
+        </Button>
+      </details>
+      <p className="activity-save-note">
+        <Check size={15} />
+        Finishing takes you to review. Only saved activity counts.
+      </p>
       <details className="demo">
         <summary>Prototype time controls</summary>
         <p>
@@ -1089,11 +1698,19 @@ function Activity() {
           Advance Activity 1 Minute
         </Button>
       </details>
-    </>
+    </div>
   );
 }
 function Confirmation() {
-  const { state, setState, nav, setModal, summary, studyRound, today, leaveSavedActivity } = useApp();
+  const {
+    state,
+    setState,
+    nav,
+    setModal,
+    studyRound,
+    today,
+    leaveSavedActivity,
+  } = useApp();
   const a = state.active;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(a ? { ...a } : null);
@@ -1127,7 +1744,9 @@ function Confirmation() {
     };
     setState((s) => {
       const saved = saveRecord(s, record);
-      return saved === s ? s : { ...saved, active: { ...record, status: "saved" } };
+      return saved === s
+        ? s
+        : { ...saved, active: { ...record, status: "saved" } };
     });
     setEditing(false);
   };
@@ -1135,27 +1754,13 @@ function Confirmation() {
     <>
       {a.status === "saved" ? (
         <>
-          <div className="feedback">
-            <Check size={32} />
-            <h2>Activity saved</h2>
-            <h3>{a.activity}</h3>
-            <p>{a.duration} min · {categoryName(a.category)}</p>
-            <p>+{a.duration} Growth Point{a.duration === 1 ? "" : "s"}</p>
-            <p>
-              {summary.total} total points
-              {state.prefs.pet ? ` · Stage ${summary.stage}` : ""}
-            </p>
-          </div>
-          <p>
-            Your {categoryName(a.category).toLowerCase()} record has been added
-            once.
-          </p>
-          {a.category === "exercise" && a.intensity === "Light" && (
-            <p className="hint">
-              This activity adds to your cumulative progress. Light activity does
-              not add to your weekly moderate exercise minutes.
-            </p>
-          )}
+          <ActivityReceipt
+            record={state.records.find((r) => r.id === a.id) || a}
+            records={state.records}
+            today={today}
+            goal={goalFor(state)}
+            pet={state.prefs.pet}
+          />
           {a.category === "study" ? (
             <Button
               onClick={() => {
@@ -1202,7 +1807,12 @@ function Confirmation() {
           )}
         </>
       ) : (
-        <Form onSubmit={save} validate={() => editing ? { date: recordDateError(draft.date, today) } : {}}>
+        <Form
+          onSubmit={save}
+          validate={() =>
+            editing ? { date: recordDateError(draft.date, today) } : {}
+          }
+        >
           <Badge>Activity Pending Confirmation</Badge>
           <p>Check what you actually did. Nothing counts until you save.</p>
           {editing ? (
@@ -1211,9 +1821,11 @@ function Confirmation() {
             <Card>
               <Row label="Activity Type" value={draft.activity} />
               <Row label="Actual Duration" value={`${draft.duration} min`} />
-              {draft.category === "exercise"
-                ? <IntensityField draft={draft} setDraft={setDraft} />
-                : <Row label="Intensity" value={draft.intensity} />}
+              {draft.category === "exercise" ? (
+                <IntensityField draft={draft} setDraft={setDraft} />
+              ) : (
+                <Row label="Intensity" value={draft.intensity} />
+              )}
               <Row label="Record Source" value={draft.source} />
               <Row label="Completion Status" value={draft.completion} />
               <Row label="Category" value={categoryName(draft.category)} />
@@ -1253,83 +1865,171 @@ function Confirmation() {
   );
 }
 function Plans() {
-  const { state, goal, summary } = useApp();
-  const groups = [
-    ["Planned Exercises", ["Planned", "In Progress"]],
-    ["Rescheduled Exercises", ["Rescheduled"]],
-    ["Completed Exercises", ["Completed", "Ended Early"]],
-    ["Skipped Exercises", ["Skipped"]],
-  ];
+  const { state, goal, summary, today, nav, planDraft, calendarNow } = useApp();
+  const [view, setView] = useState("upcoming");
+  const { upcoming, history, groups } = planCollections(
+    state.plans,
+    today,
+    calendarNow,
+  );
   return (
     <>
-      <Card title="Weekly Exercise Goal">
-        <Row
-          label="Moderate exercise"
-          value={`${summary.moderate} / ${goal} min`}
-        />
+      <section className="exercise-overview">
+        <div className="split">
+          <span className="eyebrow">THIS WEEK</span>
+          <span className="stat-icon">
+            <Dumbbell size={21} />
+          </span>
+        </div>
+        <h2>Make movement fit.</h2>
+        <p>
+          <strong>{summary.moderate}</strong>
+          <span> / {goal} min of moderate exercise</span>
+        </p>
         <Meter value={summary.moderate} max={goal} label="minutes" />
         {state.prefs.scheduledGoal && (
           <p className="hint">
-            Goal from {displayDate(state.prefs.scheduledGoal.week)}:{" "}
-            {state.prefs.scheduledGoal.value} min/week
+            Next goal: {state.prefs.scheduledGoal.value} min from{" "}
+            {displayDate(state.prefs.scheduledGoal.week)}.
           </p>
         )}
-      </Card>
-      <LinkButton to="/plan/new">
-        <Plus size={17} />
-        Create Exercise Plan
-      </LinkButton>
-      {groups.map(([title, statuses]) => (
-        <section key={title} className="section">
-          <h2>{title}</h2>
-          {state.plans.filter((p) => statuses.includes(p.status)).length ? (
-            state.plans
-              .filter((p) => statuses.includes(p.status))
-              .map((p) => <PlanCard key={p.id} plan={p} />)
-          ) : (
-            <Empty>No {title.toLowerCase()} yet.</Empty>
-          )}
+      </section>
+      <Button onClick={() => nav("/plan/new")}>
+        <Plus size={18} />
+        {planDraft ? "Continue Your Draft" : "Create Exercise Plan"}
+      </Button>
+      {planDraft && (
+        <p className="draft-note">
+          Unfinished draft: {planDraft.activity || "Untitled activity"}. It has
+          not been added to your schedule.
+        </p>
+      )}
+      <div className="segmented" role="group" aria-label="Plan list">
+        <button
+          aria-pressed={view === "upcoming"}
+          onClick={() => setView("upcoming")}
+        >
+          Upcoming <span>{upcoming.length}</span>
+        </button>
+        <button
+          aria-pressed={view === "history"}
+          onClick={() => setView("history")}
+        >
+          Past plans <span>{history.length}</span>
+        </button>
+      </div>
+      {view === "upcoming" ? (
+        groups.length ? (
+          groups.map((group) => (
+            <section className="plan-group" key={group.key}>
+              <div className="section-heading">
+                <h2>{group.label}</h2>
+                <span className="hint">{group.plans.length}</span>
+              </div>
+              {group.key === "overdue" && (
+                <p className="hint overdue-copy">
+                  These times have passed. Open a plan to reschedule, use its
+                  backup, or skip it. No activity is assumed.
+                </p>
+              )}
+              {group.plans.map((p) => (
+                <PlanCard
+                  key={p.id}
+                  plan={p}
+                  overdue={group.key === "overdue"}
+                />
+              ))}
+            </section>
+          ))
+        ) : (
+          <section className="plans-empty">
+            <CalendarDays size={35} />
+            <h3>A little plan makes room.</h3>
+            <p>Choose a time to move and a simpler backup for a busy day.</p>
+            <p className="hint">
+              A plan earns credit only after you confirm what you did.
+            </p>
+          </section>
+        )
+      ) : history.length ? (
+        <>
+          <p className="hint history-note">
+            Completed, ended early, and skipped plans. Dates below show their
+            planned schedules.
+          </p>
+          {history.map((p) => (
+            <PlanCard key={p.id} plan={p} />
+          ))}
+        </>
+      ) : (
+        <section className="plans-empty">
+          <Check size={35} />
+          <h3>Your past plans will live here.</h3>
+          <p>
+            Finish or skip a plan to see it here. Nothing disappears from your
+            activity history.
+          </p>
         </section>
-      ))}
+      )}
     </>
   );
 }
-function PlanCard({ plan: p }) {
-  const { nav } = useApp();
+function PlanCard({ plan: p, overdue = false }) {
+  const { nav, today } = useApp();
   return (
-    <button className="card plan-card" onClick={() => nav(`/plan/${p.id}`)}>
+    <button
+      className={`card plan-card enhanced-plan ${overdue ? "overdue-plan" : ""}`}
+      onClick={() => nav(`/plan/${p.id}`)}
+    >
+      <span className="plan-icon">
+        <Dumbbell size={21} />
+      </span>
       <div>
-        <h3>{p.activity}</h3>
+        <div className="split">
+          <h3>{p.activity}</h3>
+          <ChevronRight size={18} />
+        </div>
         <p>
-          {displayDate(p.date)} · {p.time} · {p.duration} min
+          {p.date === today ? "Today" : displayDate(p.date)} · {p.time} ·{" "}
+          {p.duration} min
         </p>
-        <Badge>{p.status}</Badge>
+        <span className="plan-status-row">
+          <Badge>{p.status}</Badge>
+          <span className="backup-note">
+            Backup: {p.backup} · {p.backupDuration} min
+          </span>
+        </span>
       </div>
-      <ChevronRight size={20} />
     </button>
   );
 }
 function PlanEditor() {
-  const { state, today, nav, setState, planDraft, setPlanDraft } = useApp();
+  const { state, today, nav, setState, planDraft, setPlanDraft, setNotice } =
+    useApp();
   const path = useLocation().pathname;
   const editing = path.endsWith("/edit");
   const id = path.split("/")[2];
   const existing = state.plans.find((p) => p.id === id);
-  const [d, setD] = useState(() => {
-    const openedAt = new Date();
-    return editing
-      ? existing
-      : planDraft || {
-          activity: "Brisk walk",
-          date: today,
-          time: `${String(openedAt.getHours()).padStart(2, "0")}:${String(openedAt.getMinutes()).padStart(2, "0")}`,
-          duration: 20,
-          backup: "Indoor stretching",
-          backupDuration: 10,
-          barrier: "",
-        };
-  });
-  if (!d) return <Empty>Plan not found.</Empty>;
+  const [editDraft, setEditDraft, editDraftError] = useSessionDraft(
+    `movemore:edit-plan:${id}`,
+    (() => {
+      const openedAt = new Date();
+      return editing
+        ? existing
+        : planDraft || {
+            activity: "Brisk walk",
+            date: today,
+            time: `${String(openedAt.getHours()).padStart(2, "0")}:${String(openedAt.getMinutes()).padStart(2, "0")}`,
+            duration: 20,
+            backup: "Indoor stretching",
+            backupDuration: 10,
+            barrier: "",
+          };
+    })(),
+  );
+  const d = editing ? editDraft : planDraft || editDraft;
+  const setD = editing ? setEditDraft : setPlanDraft;
+  if (!d || (editing && !existing)) return <Empty>Plan not found.</Empty>;
   const change = (k, v) => setD({ ...d, [k]: v });
   return (
     <Form
@@ -1345,8 +2045,23 @@ function PlanEditor() {
         if (editing) {
           setState((s) => ({
             ...s,
-            plans: s.plans.map((p) => (p.id === id ? clean : p)),
+            plans: s.plans.map((p) =>
+              p.id === id
+                ? {
+                    ...p,
+                    activity: clean.activity,
+                    date: clean.date,
+                    time: clean.time,
+                    duration: clean.duration,
+                    backup: clean.backup,
+                    backupDuration: clean.backupDuration,
+                    barrier: clean.barrier,
+                  }
+                : p,
+            ),
           }));
+          setEditDraft(null);
+          setNotice("Plan updated. Your saved activity records are unchanged.");
           nav(`/plan/${id}`);
         } else {
           setPlanDraft(clean);
@@ -1354,6 +2069,23 @@ function PlanEditor() {
         }
       }}
     >
+      {editDraftError && (
+        <p className="storage-alert" role="alert">
+          Your draft could not be saved. Keep this tab open.
+        </p>
+      )}
+      {!editing && (
+        <StepProgress
+          label="Plan progress"
+          steps={["Your plan", "Your backup"]}
+          current={0}
+        />
+      )}
+      <p className="draft-note">
+        {editing
+          ? "Draft saved in this tab until you choose Save Changes."
+          : "Step 1 of 2 · Draft saved in this tab as you type."}
+      </p>
       <p>
         {editing
           ? "Update your original plan and backup."
@@ -1399,6 +2131,22 @@ function PlanEditor() {
           onChange={(e) => change("duration", e.target.value)}
         />
       </Field>
+      <div
+        className="duration-choices"
+        role="group"
+        aria-label="Duration shortcuts"
+      >
+        {[10, 20, 30].map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-pressed={Number(d.duration) === n}
+            onClick={() => change("duration", n)}
+          >
+            {n} min
+          </button>
+        ))}
+      </div>
       {editing && (
         <>
           <h2>Backup Plan</h2>
@@ -1410,7 +2158,8 @@ function PlanEditor() {
         secondary
         type="button"
         onClick={() => {
-          setPlanDraft(null);
+          if (editing) setEditDraft(null);
+          else setPlanDraft(null);
           nav(editing ? `/plan/${id}` : "/exercise");
         }}
       >
@@ -1455,7 +2204,14 @@ function BackupFields({ draft: d, setDraft }) {
   );
 }
 function Backup() {
-  const { planDraft: d, setPlanDraft: setD, setState, nav, today } = useApp();
+  const {
+    planDraft: d,
+    setPlanDraft: setD,
+    setState,
+    nav,
+    today,
+    setNotice,
+  } = useApp();
   if (!d)
     return (
       <>
@@ -1468,7 +2224,10 @@ function Backup() {
       validate={() => {
         const errors = scheduleErrors(d.date, d.time, today);
         return Object.keys(errors).length
-          ? { backup: "Your planned time has passed. Go Back and choose a new time." }
+          ? {
+              backup:
+                "Your planned time has passed. Go Back and choose a new time.",
+            }
           : {};
       }}
       onSubmit={(e) => {
@@ -1482,9 +2241,20 @@ function Backup() {
         };
         setState((s) => ({ ...s, plans: [...s.plans, plan] }));
         setD(null);
+        setNotice(
+          "Plan saved with a backup. Credit is added only after you confirm completed activity.",
+        );
         nav(`/plan/${plan.id}`);
       }}
     >
+      <StepProgress
+        label="Plan progress"
+        steps={["Your plan", "Your backup"]}
+        current={1}
+      />
+      <p className="draft-note">
+        Step 2 of 2 · Draft saved in this tab as you type.
+      </p>
       <Card title="Your Original Plan">
         <p>
           {d.activity} · {d.duration} min
@@ -1587,7 +2357,7 @@ function PlanDetails() {
         <>
           <p className="notice">
             {p.status === "Skipped"
-              ? "This plan was skipped. No activity or growth points were added."
+              ? "This plan was skipped. No activity or movement points were added."
               : "Your confirmed activity is saved in Activity History."}
           </p>
           <LinkButton secondary to="/history">
@@ -1602,10 +2372,19 @@ function PlanDetails() {
   );
 }
 function Progress() {
-  const { summary, goal, state } = useApp();
+  const { summary, goal, state, today } = useApp();
   return (
     <>
-      <p>Two kinds of movement. One view of your progress.</p>
+      <div className="progress-intro">
+        <span className="stat-icon">
+          <Leaf size={22} />
+        </span>
+        <h2>Every little bit adds up.</h2>
+        <p className="subtle">Your pace. Your progress.</p>
+      </div>
+      <Card title="Your week in movement">
+        <WeeklyActivity records={state.records} today={today} />
+      </Card>
       <Card title="Study Breaks">
         <Row label="Study Breaks Completed" value={summary.breaks} />
         <Row
@@ -1626,8 +2405,8 @@ function Progress() {
           breaks stay separate.
         </p>
       </Card>
-      <Card title="Cumulative Growth">
-        <Row label="Total Growth Points" value={summary.total} />
+      <Card title="Movement Points">
+        <Row label="Total Earned Points" value={summary.total} />
         {state.prefs.pet ? (
           <Row label="Pet Growth Stage" value={`Stage ${summary.stage}`} />
         ) : (
@@ -1652,48 +2431,126 @@ function Progress() {
 }
 function History() {
   const { state, nav } = useApp();
-  const [filter, setFilter] = useState("all");
-  const list = state.records
-    .filter((r) => filter === "all" || r.category === filter)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const [filter, setFilter] = useState("all"),
+    [query, setQuery] = useState(""),
+    [from, setFrom] = useState(""),
+    [to, setTo] = useState("");
+  const rangeError = from && to && from > to;
+  const list = rangeError
+    ? []
+    : filterRecords(state.records, { category: filter, query, from, to });
+  const filtered = filter !== "all" || query.trim() || from || to;
+  const clear = () => {
+    setFilter("all");
+    setQuery("");
+    setFrom("");
+    setTo("");
+  };
   return (
     <>
-      <Field label="Filter Activity Type">
-        <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-          <option value="all">All Activities</option>
-          <option value="study">Study Breaks</option>
-          <option value="exercise">Planned Exercise</option>
-        </select>
-      </Field>
+      <p className="history-intro">
+        A record of what you actually did. Every entry can be corrected.
+      </p>
       <LinkButton to="/record/new">
         <Plus size={17} />
         Add Manual Record
       </LinkButton>
-      {list.length ? (
-        list.map((r) => (
-          <button
-            key={r.id}
-            className="card history-card"
-            onClick={() => nav(`/record/${r.id}`)}
-          >
-            <div className="split">
-              <Badge>{categoryName(r.category)}</Badge>
-              <ChevronRight size={17} />
-            </div>
-            <h3>{r.activity}</h3>
-            <p>
-              {displayDate(r.date)} · {r.duration} min · {r.intensity}
-            </p>
-            <span className="hint">
-              {r.source} · {r.completion}
-            </span>
+      <Field label="Search activities">
+        <input
+          type="search"
+          maxLength={70}
+          placeholder="Try walk or stretching"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </Field>
+      <details className="history-filters">
+        <summary>
+          Filter by type or date
+          {filter !== "all" || from || to ? " · Active" : ""}
+        </summary>
+        <Field label="Filter Activity Type">
+          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <option value="all">All Activities</option>
+            <option value="study">Study Breaks</option>
+            <option value="exercise">Planned Exercise</option>
+          </select>
+        </Field>
+        <div className="date-range">
+          <Field label="From date">
+            <input
+              type="date"
+              value={from}
+              onInput={(e) => setFrom(e.currentTarget.value)}
+              onChange={(e) => setFrom(e.target.value)}
+            />
+          </Field>
+          <Field label="To date">
+            <input
+              type="date"
+              value={to}
+              onInput={(e) => setTo(e.currentTarget.value)}
+              onChange={(e) => setTo(e.target.value)}
+            />
+          </Field>
+        </div>
+        {rangeError && (
+          <p className="field-error" role="alert">
+            Choose an end date on or after the start date.
+          </p>
+        )}
+      </details>
+      <div className="section-heading">
+        <span className="hint" role="status">
+          {list.length} {list.length === 1 ? "activity" : "activities"}
+          {filtered ? " found" : " recorded"}
+        </span>
+        {filtered && (
+          <button className="text-button" onClick={clear}>
+            Clear filters
           </button>
-        ))
-      ) : (
-        <Empty>
-          No records found. Confirm an activity or add a manual record.
-        </Empty>
-      )}
+        )}
+      </div>
+      {list.length
+        ? list.map((r) => (
+            <button
+              key={r.id}
+              className="card history-card"
+              onClick={() => nav(`/record/${r.id}`)}
+            >
+              <div className="split">
+                <Badge>{categoryName(r.category)}</Badge>
+                <ChevronRight size={17} />
+              </div>
+              <h3>{r.activity}</h3>
+              <p>
+                {displayDate(r.date)} · {r.duration} min · {r.intensity}
+              </p>
+              <span className="hint">
+                {r.source} · {r.completion}
+              </span>
+            </button>
+          ))
+        : !rangeError && (
+            <section className="plans-empty">
+              <BookOpen size={31} />
+              <h3>
+                {filtered
+                  ? "No matching activities."
+                  : "Your first small step starts here."}
+              </h3>
+              <p>
+                {filtered
+                  ? "Try another activity name or adjust your filters."
+                  : "Confirm a completed activity or add a manual record to start your history."}
+              </p>
+              {filtered && (
+                <Button secondary onClick={clear}>
+                  Show All Activities
+                </Button>
+              )}
+            </section>
+          )}
     </>
   );
 }
@@ -1783,7 +2640,7 @@ function Record() {
               value={categoryName(record.category)}
             />
             <Row label="Record Source" value={record.source} />
-            <Row label="Growth Points" value={record.duration} />
+            <Row label="Movement Points" value={record.duration} />
             <Row label="Completion Status" value={record.completion} />
           </Card>
           <Button onClick={() => setEditing(true)}>Edit</Button>
@@ -1805,52 +2662,133 @@ function Pet() {
         onChange={(v) => patchPrefs({ pet: v })}
       />
       {state.prefs.pet ? (
-        <>
-          <div className="pet-placeholder">
-            <Cat size={94} strokeWidth={1} />
-            <span>Virtual pet placeholder</span>
-          </div>
-          <Card title={`Current Growth Stage: ${summary.stage}`}>
-            <Row label="Total Growth Points" value={summary.total} />
-            <Meter
-              value={round(summary.total % 30)}
-              max={30}
-              label="points earned this stage"
-            />
-            <p>
-              {summary.next} more points to Stage {summary.stage + 1}.
-            </p>
-          </Card>
-        </>
+        <PetCompanion summary={summary} />
       ) : (
-        <Card title="Pet Disabled">
+        <section className="card pet-disabled-state">
+          <Leaf size={35} />
+          <h2>Make this space your own.</h2>
           <p>
-            Your activities and {summary.total} growth points are still saved.
-            Turn your pet back on whenever you like.
+            Your companion is hidden. Your activities and {summary.total}{" "}
+            movement points are still saved.
           </p>
-        </Card>
+          <p className="hint">
+            Turn your companion back on whenever you like. Your progress will be
+            waiting.
+          </p>
+        </section>
       )}
-      <Card title="Growth Explanation">
-        <p>
-          Each confirmed minute adds 1 growth point. Every 30 points unlocks the
-          next stage.
-        </p>
-        <p>
-          Correcting a record updates its contribution. Missing a day never
-          removes points or harms your pet.
-        </p>
-        <p className="hint">Decorations are not part of this prototype.</p>
-      </Card>
       <LinkButton secondary to="/progress">
         Back to Progress
       </LinkButton>
     </>
   );
 }
+function ImportBackup() {
+  const { state, setState, setNotice, nav, storageProblem, setPlanDraft } =
+    useApp();
+  const [candidate, setCandidate] = useState(null),
+    [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [ack, setAck] = useState(false);
+  const input = useRef();
+  async function choose(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setError("");
+    setCandidate(null);
+    setAck(false);
+    setBusy(true);
+    try {
+      if (file.size > 5 * 1024 * 1024)
+        throw new Error("Choose a Move More JSON file smaller than 5 MB.");
+      setCandidate({ state: parseImport(await file.text()), name: file.name });
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="import-backup">
+      <input
+        ref={input}
+        type="file"
+        accept=".json,application/json"
+        onChange={choose}
+        hidden
+        aria-label="Choose Move More backup"
+      />
+      <Button
+        secondary
+        disabled={busy || !!storageProblem}
+        onClick={() => input.current.click()}
+      >
+        {busy ? "Checking backup…" : "Import a Backup"}
+      </Button>
+      <p className="hint">
+        You will review the file before replacing current data. Imported timers
+        stay paused.
+      </p>
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+      {candidate && (
+        <section className="import-review" aria-label="Review backup">
+          <h3>Review backup</h3>
+          <p className="hint">{candidate.name}</p>
+          <Row
+            label="Saved activities"
+            value={candidate.state.records.length}
+          />
+          <Row label="Exercise plans" value={candidate.state.plans.length} />
+          <p>
+            This replaces your current {state.records.length} activities and{" "}
+            {state.plans.length} plans. Download your current data first if you
+            want a separate copy. Unfinished activities and plan drafts are
+            replaced too.
+          </p>
+          <label className="restore-check">
+            <input
+              type="checkbox"
+              checked={ack}
+              onChange={(e) => setAck(e.target.checked)}
+            />
+            I understand this replaces the data on this browser.
+          </label>
+          <Button
+            disabled={!ack}
+            onClick={() => {
+              setState(parseImport(JSON.stringify(candidate.state)));
+              setPlanDraft(null);
+              try {
+                clearPlanDrafts(window.sessionStorage);
+                window.sessionStorage.removeItem(SETUP_DRAFT_KEY);
+              } catch {}
+              setCandidate(null);
+              setNotice(
+                "Backup restored. Your timers are paused and activity totals have been recalculated.",
+              );
+              nav(candidate.state.setup ? "/progress" : "/setup");
+            }}
+          >
+            Restore This Backup
+          </Button>
+          <Button secondary onClick={() => setCandidate(null)}>
+            Cancel Import
+          </Button>
+        </section>
+      )}
+    </div>
+  );
+}
 function Personal() {
   const { state, setState, goal, patchPrefs, setModal, nav } = useApp();
   return (
     <>
+      <DemoAccountCard />
       <Card title="Profile">
         <div className="profile">
           <span className="avatar large">
@@ -1862,7 +2800,7 @@ function Personal() {
           </span>
           <div>
             <h3>{state.prefs.nickname}</h3>
-            <p className="hint">Local demo profile · no account</p>
+            <p className="hint">Your space for a little more movement</p>
           </div>
         </div>
         <Button secondary onClick={() => setModal({ type: "profile" })}>
@@ -1923,6 +2861,24 @@ function Personal() {
           Open Virtual Pet
         </LinkButton>
       </Card>
+      <Card title="Your Data">
+        <p className="hint">
+          Saved on this browser. Export a copy of your plans, preferences, and
+          activity records anytime.
+        </p>
+        <Button
+          secondary
+          onClick={() =>
+            downloadJson(
+              { ...state, exportedAt: new Date().toISOString() },
+              `MoveMore-data-${dateKey()}.json`,
+            )
+          }
+        >
+          Export My Data
+        </Button>
+        <ImportBackup />
+      </Card>
       <Card title="Device & Data Information">
         <p>
           {state.prefs.device ? "Demo device connected" : "No device connected"}
@@ -1977,6 +2933,7 @@ function Modal() {
   }, [m.type]);
   const closeable = !["reminder", "later", "pause-reminders"].includes(m.type);
   const headings = {
+    presentation: "Demo controls",
     reminder: "Time for a study break",
     later: "Remind Me Later",
     "pause-reminders": "Pause reminders?",
@@ -1999,7 +2956,13 @@ function Modal() {
       ...s,
       plans: s.plans.map((p) => (p.id === m.plan.id ? { ...p, ...values } : p)),
     }));
+  const { setPlanDraft } = useApp();
   const restore = (examples) => {
+    setPlanDraft(null);
+    try {
+      clearPlanDrafts(window.sessionStorage);
+      window.sessionStorage.removeItem(SETUP_DRAFT_KEY);
+    } catch {}
     setState(initialState(examples));
     close();
     nav("/setup");
@@ -2042,14 +3005,150 @@ function Modal() {
             </button>
           )}
         </div>
+        {m.type === "presentation" && (
+          <div className="presentation-panel">
+            <p className="demo-panel-note">
+              Presentation shortcuts · local simulation. Finish and confirm
+              activities yourself to update progress.
+            </p>
+            <div className="presentation-counts">
+              <span>{state.records.length} saved activities</span>
+              <span>{stats(state.records, today).total} movement points</span>
+            </div>
+            <section className="presentation-group">
+              <h3>
+                <BookOpen size={17} />
+                Study and breaks
+              </h3>
+              <Button
+                disabled={
+                  !state.prefs.notifications ||
+                  (!!state.active && state.active.status !== "saved")
+                }
+                onClick={() => {
+                  setState((s) => presentationAction(s, "reminder"));
+                  nav("/study");
+                  setModal({ type: "reminder" });
+                }}
+              >
+                Preview Break Reminder
+              </Button>
+              {!state.prefs.notifications && (
+                <p className="hint">
+                  Enable in-app reminders in Personal Center to try this.
+                </p>
+              )}
+              {state.active && state.active.status !== "saved" && (
+                <p className="hint">
+                  Finish or discard your current activity before starting
+                  another break.
+                </p>
+              )}
+              <Button
+                secondary
+                disabled={
+                  state.study.status !== "studying" ||
+                  (!!state.active && state.active.status !== "saved")
+                }
+                onClick={() => {
+                  setState((s) => presentationAction(s, "study-forward"));
+                  close();
+                  nav("/study");
+                }}
+              >
+                Advance Study by 5 Minutes
+              </Button>
+              <Button
+                secondary
+                onClick={() => {
+                  close();
+                  nav("/study");
+                }}
+              >
+                Open Study Session
+              </Button>
+            </section>
+            <section className="presentation-group">
+              <h3>
+                <Footprints size={17} />
+                Activity walkthrough
+              </h3>
+              <Button
+                secondary
+                disabled={state.active?.status !== "running"}
+                onClick={() => {
+                  setState((s) => presentationAction(s, "activity-forward"));
+                  close();
+                  nav("/activity");
+                }}
+              >
+                Advance Activity by 1 Minute
+              </Button>
+              {state.active && (
+                <Button
+                  secondary
+                  onClick={() => {
+                    close();
+                    nav(
+                      ["pending", "saved"].includes(state.active.status)
+                        ? "/confirm"
+                        : "/activity",
+                    );
+                  }}
+                >
+                  Return to Current Activity
+                </Button>
+              )}
+              <p className="hint">
+                Time shortcuts never add records or points automatically.
+              </p>
+            </section>
+            <section className="presentation-group">
+              <h3>
+                <Leaf size={17} />
+                More to explore
+              </h3>
+              <div className="presentation-links">
+                <Button
+                  secondary
+                  onClick={() => {
+                    close();
+                    nav("/pet");
+                  }}
+                >
+                  Companion Looks
+                </Button>
+                <Button
+                  secondary
+                  onClick={() => {
+                    close();
+                    nav("/account/sync");
+                  }}
+                >
+                  Sync Scenarios
+                </Button>
+              </div>
+              <p className="hint">
+                Companion looks include labeled previews. Sync scenarios are
+                simulated.
+              </p>
+            </section>
+          </div>
+        )}
         {m.type === "reminder" && (
           <>
+            <div className="break-reminder-art">
+              <MovementArt />
+              <span className="eyebrow">A LITTLE ROOM TO RESET</span>
+            </div>
             <p>
               Step away for {state.prefs.duration} minutes of{" "}
               {state.prefs.activity.toLowerCase()}, or choose a time that works
               better.
             </p>
-            <Button onClick={() => startActivity("study")}>Prepare Break</Button>
+            <Button onClick={() => startActivity("study")}>
+              Prepare Break
+            </Button>
             <Button secondary onClick={() => setModal({ type: "later" })}>
               Remind Later
             </Button>
@@ -2317,7 +3416,9 @@ function Modal() {
           <Form
             onSubmit={(e) => {
               e.preventDefault();
-              setState((s) => updateWeeklyGoal(s, d.value, d.when || "next", today));
+              setState((s) =>
+                updateWeeklyGoal(s, d.value, d.when || "next", today),
+              );
               close();
             }}
           >
@@ -2420,7 +3521,7 @@ function Modal() {
         )}
         {m.type === "help" && (
           <>
-            <p>SI684 Low-Fidelity Prototype V2</p>
+            <p>Move More · High-fidelity iteration 01</p>
             <p>
               Take adjustable study breaks, plan exercise with a backup, and
               review your cumulative progress.

@@ -1,9 +1,87 @@
 # Project status
 
-**Last updated:** 2026-11-23 (America/New_York)
+**Last updated:** 2026-12-04 (America/Detroit)
 
-**Current project phase:** Grayscale Lo-fi V2 — selected for submission
-**Current task:** user authorized preserving the color edition on its own branch and using reviewed grayscale V2 on main through PR #1. Color preservation is Implemented and Verified: remote `codex/color-prototype-2026-11-23` equals original main39dae0d. Product files match reviewed457e138; color behavior/artifacts remain on the preserved branch. See [branch decision](docs/lo-fi-v2/branch-decision-2026-11-23.md). Earlier owner-only merge and local-only statements below are historical.
+**Current project phase:** Hi-fi iteration05 — core experience and presentation
+**Current task:** user requested the proposed core-experience improvements and continued adjustment. Implemented distinct study/activity states, richer activity receipt, stage-based companion looks/interactions and a unified guarded Demo panel. Existing activity credit and optional-pet rules remain. No GitHub push, backend or release.
+
+## Hi-fi iteration05 — 2026-12-04
+
+| Area | Status | Actual evidence |
+| --- | --- | --- |
+| Study/focus/paused/due/delayed/quiet presentation | Implemented and Verified | Browser state walkthrough and internal screenshots; pure priority tests |
+| Activity ready/running/paused/reached state and preserved confirmation | Implemented and Verified | Browser3-minute target reached without auto-save; paused/resumed; Finish→review→save |
+| Separate receipt totals/contribution/stage feedback | Implemented and Verified | Browser3+28=31 points, two study breaks, zero weekly moderate, stage1→2; Light backup +1 with no moderate credit; automated past/current-week branches |
+| Companion looks, greeting/rest, future previews and pet off | Implemented and Verified | Browser actual stage vs preview, interactions unchanged points, off retains points; threshold tests |
+| Unified Demo panel and unfinished-activity guards | Implemented and Verified | Browser guards/time-forward retained one record/3 points; pure no-credit guard tests |
+| Reduced motion / complete assistive-tech matrix | Implemented but Unverified | Reduced-motion CSS/source exists; no OS/device/screen-reader audit |
+| Regression/package | Implemented and Verified | 66 tests and production build passed; extracted-package evidence in iteration05 handoff |
+| Real accounts/cloud/push | Not Implemented | Intentionally outside current prototype scope |
+
+[Iteration05 full changes and checks](prototypes/hi-fi/iteration-05.md). Browser QA exported/restored the original local test snapshot; synthetic confirmation inputs were reverted. Earlier phase sections remain historical evidence. The prototype is demonstrable, not production-certified.
+
+## Hi-fi iteration 04 — 2026-12-04
+
+| Area | Status | Actual evidence |
+| --- | --- | --- |
+| Demo signup/signin/loading/error retry | Implemented and Verified | Browser shared required-name error, loading, account overview, forced failed login and successful retry |
+| Demo account name and sign-out | Implemented and Verified | Browser changed name, refreshed to retain it, reviewed sign-out; no real credentials collected |
+| Demo reset-email/password walkthrough | Implemented and Verified | Browser mock email → local preview link → fixed new password → explicitly simulated completion |
+| Simulated sync success/loading/failure/offline/reconnect | Implemented and Verified | Browser all named states; actual local counts remain displayed; no records changed |
+| Simulation does not earn activity credit | Implemented and Verified | Automated state-machine tests and browser original one 3-minute break/3 points/zero moderate minutes after account walkthrough |
+| Regression/build/source package | Implemented and Verified | 54 tests and build passed; extracted-package verification recorded in iteration04 handoff |
+| Live auth, email, cloud upload/device sync | Not Implemented | Intentionally unnecessary for the user-approved prototype scope |
+| Physical devices/assistive technology/participants | Implemented but Unverified | No new device/user matrix |
+
+[Full implementation/verification](prototypes/hi-fi/iteration-04.md) and [Chinese demo walkthrough](docs/hi-fi/demo-walkthrough-zh.md). The new demo state is separate from real activity data and stays within the browser tab. Prior production-goal/real-cloud next steps below are historical proposals superseded by the latest user clarification.
+
+## Hi-fi iteration 03 — 2026-12-04
+
+| Area | Status | Evidence and scope |
+| --- | --- | --- |
+| Three-step setup, explicit choices, review and refresh | Implemented and Verified | Browser required pet-choice validation; refresh at review retained name/rhythm/goal/pet; final save opened app. Automated invalid-draft gating |
+| Upcoming/past plans, contextual empty states | Implemented and Verified | Browser two existing plans, empty past list, fresh empty upcoming list; unit tests cover overdue/in-progress/date ordering without credit |
+| Process steps, duration shortcut, save and skip feedback | Implemented and Verified | Browser 10-minute shortcut → backup summary → save feedback → skip → retained past plan with zero moderate minutes |
+| Name/category/date history filters | Implemented and Verified | Browser missing query, clear, inverted-date error, corrected same-day category results; automated combined inclusive filters |
+| Calendar refresh while idle | Implemented but Unverified | Minute/focus/visibility refresh wired; no timed boundary walkthrough |
+| Regression/package checks | Implemented and Verified | 44 tests and production build passed; extracted-package result in iteration03 handoff |
+| Devices/accessibility/real users | Implemented but Unverified | No physical-device or screen-reader matrix; no participant findings |
+| Accounts/cloud/push/release | Not Implemented | Still planned |
+
+[Full iteration03 scope and verification](prototypes/hi-fi/iteration-03.md). Browser QA used developer-created disposable records; exported before setup reset and restored afterward. Historical stage sections below remain evidence, not current product claims.
+
+## Hi-fi iteration 02 — 2026-12-04
+
+| Area | Status | Evidence and scope |
+| --- | --- | --- |
+| Clock reconciliation and pause semantics | Implemented and Verified | Automated elapsed/paused/delayed/legacy/backward/long-gap cases; browser fully navigated away and returned, 00:15 → 00:20 |
+| New/backup/edit plan drafts after refresh | Implemented and Verified | Browser refreshed all three forms and retained edits; save clears draft, original plan status preserved |
+| JSON round-trip restore | Implemented and Verified | Actual browser export → file picker → reviewed summary → acknowledged restore; one 3-minute break remained one record with 3 points |
+| Storage validation, backup and corruption/denial/quota paths | Implemented and Verified | Automated fixtures; fault UI source inspection only, not browser fault injection |
+| Multi-tab change detection and blocking | Implemented and Verified | Browser second tab triggered conflict screen; close/reload restored latest; automated stale-write refusal. Not an atomic multiwriter transaction |
+| Export session and retry after failure | Implemented but Unverified | Source exists; browser denied/quota UI not injected |
+| Checks and packaging | Implemented and Verified | 36 tests and production build passed; extracted-package result recorded in iteration-02 handoff |
+| Physical phones, lockscreen, screen readers | Implemented but Unverified | No device/accessibility matrix completed |
+| Accounts, sync, reliable push and market release | Not Implemented | Next-stage work |
+
+See [iteration 02](prototypes/hi-fi/iteration-02.md) for exact implementation, safeguards and remaining limits. One prior valid local snapshot is retained; draft storage is tab-scoped. K02/K03/K06 are improved in this local branch as specified above, not proof of all-platform reliability. Historical first-iteration/V2/V1 sections below are retained.
+
+## Hi-fi iteration 01 — 2026-12-04
+
+| Area | Status | Actual evidence |
+| --- | --- | --- |
+| Visual system, Home, Study, shared pages/controls | Implemented and Verified | Production build plus browser screenshots/flow walkthrough; 390 × 844 logical frame retained |
+| Real-record weekly chart, separate categories | Implemented and Verified | Browser saved a break then corrected its duration to 3; chart/totals showed one break, 3 minutes/points, zero moderate exercise |
+| Empty first-run and explicit sample loading | Implemented and Verified | Browser first-run showed no records/plans; existing `initialState(true)` remains for explicit sample loading; sample banner source inspected |
+| Exercise original/backup plan | Implemented and Verified | Browser created 18:30 plan with stretching backup; details and Home updated; no extra points |
+| Pet illustration and optional control | Implemented and Verified | Browser pet off retained 3 points; on restored illustration |
+| JSON export | Partially Implemented | Browser completed download; contents not independently parsed; no restore/import |
+| Saved settings/records after refresh | Implemented and Verified | Browser Home refresh retained nickname, saved break, plan and pet |
+| Existing model/validation regressions | Implemented and Verified | 22 automated tests passed; production build passed |
+| Physical phones, accessibility audit, background timing | Implemented but Unverified | No physical-device matrix, screen-reader audit or background timing test |
+| Accounts, cloud sync, real push, release | Not Implemented | Future staged work, not part of iteration 01 |
+
+Full scope and developer verification: [Hi-fi handoff](prototypes/hi-fi/README.md). [Chinese roadmap](docs/hi-fi/product-roadmap-zh.md). A complete pre-edit grayscale source archive is retained at `outputs/MoveMore-LoFiV2-before-hifi.zip`. Prior V1 archive preservation evidence remains below. No participant results or group vote were invented. Historical known issue K02 (fixed-interval timing), K03 draft refresh, K06 storage validation and other production limits remain unless explicitly superseded by older V2 fixes below.
 
 ## Current V2 status — 2026-11-20
 

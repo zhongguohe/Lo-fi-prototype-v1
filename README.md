@@ -1,3 +1,47 @@
+# Move More — High-fidelity interactive prototype, iteration05
+
+**Current 2026-12-04:** Clearer focus/paused/break/reminder states; new movement timer scene; detailed saved-activity receipt; three earned companion looks with greeting/quiet interactions and labeled previews; unified guarded **Demo** controls in the app header. Existing planning, local persistence and simulated account features remain.
+
+Run `npm ci`, then `npm run dev`. [Current changes and 66-test/browser verification](prototypes/hi-fi/iteration-05.md). [中文演示步骤](docs/hi-fi/demo-walkthrough-zh.md). Activity contributes only after confirmation; pet previews/interactions and timer shortcuts never add points. Real account/cloud operation is not required for this user-approved prototype. No GitHub push or release.
+
+Earlier stage notes below remain as history.
+
+---
+
+# Move More — High-fidelity interactive prototype, iteration04
+
+**Current scope (2026-12-04):** The user clarified that a complete demonstrable prototype is sufficient; real account/cloud operation is unnecessary. Added simulated sign-in/signup, editable demo name, password-reset/email preview and success/loading/offline/error/retry sync states. No live credentials, network upload or account isolation. The existing study/planning/history/local-data features remain functional.
+
+Run `npm ci`, then `npm run dev`. Personal Center → Explore Demo Account. [Demo walkthrough (中文)](docs/hi-fi/demo-walkthrough-zh.md). [Implementation, 54 tests, browser verification and limits](prototypes/hi-fi/iteration-04.md). No GitHub push, public deployment or app-store release.
+
+Older stage descriptions below are retained as history.
+
+---
+
+# Move More — High-fidelity iteration 03
+
+**Current 2026-12-04:** Three-step setup with same-tab refresh recovery; grouped upcoming/past exercise plans and draft continuation; clearer planning feedback; activity search and date/category filters. Original category/confirmation/pet rules and iteration02 reliability remain. Run `npm ci` then `npm run dev`. [Current behavior, tests and limits](prototypes/hi-fi/iteration-03.md).
+
+44 automated tests and the production build pass. Source remains local on the dedicated Hi-fi branch; no account/backend/cloud notifications or public release. Earlier README sections below are retained stage history.
+
+---
+
+# Move More — High-fidelity iteration 02
+
+**Current as of 2026-12-04:** The second local iteration adds elapsed-time timer recovery, refresh-safe plan drafts, validated storage with recovery/checkpoints, JSON import review and conflict detection between tabs. First-iteration visuals remain. Run `npm ci`, then `npm run dev`; see [iteration-02 implementation and checks](prototypes/hi-fi/iteration-02.md).
+
+Use one tab for editing. Drafts survive refresh in that tab; saved plans/records persist on this browser. Export backups from Personal Center. Accounts, cloud sync, real push and a public release remain future work. Historical sections below remain as version evidence.
+
+---
+
+# Move More — High-fidelity iteration 01
+
+**Current as of 2026-12-04:** The user requested a step-by-step upgrade from the grayscale V2 toward a market-ready product. The runnable `src/` now implements the first Hi-fi iteration on local branch `codex/hifi-foundation-2026-12-04`. Start with `npm ci` then `npm run dev`. No cloud account, real push delivery, GitHub push or public release is included in this iteration.
+
+See [Hi-fi implementation and verification](prototypes/hi-fi/README.md), [the product roadmap](docs/hi-fi/product-roadmap-zh.md), and [project status](PROJECT_STATUS.md). The historical README below describes the retained grayscale baseline; its stage statements do not describe the current local Hi-fi branch.
+
+---
+
 # SI684 Health Technology — Grayscale Lo-fi V2
 
 ## Current version decision — 2026-11-23
