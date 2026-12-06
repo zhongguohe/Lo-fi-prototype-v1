@@ -74,7 +74,7 @@ import {
   activityPresentation,
   presentationAction,
 } from "./experience";
-import { ActivityReceipt, PetCompanion } from "./Experience";
+import { ActivityReceipt, PetCompanion } from "./Experience.jsx";
 const Context = createContext();
 const useApp = () => useContext(Context);
 const titles = {
