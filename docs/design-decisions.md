@@ -80,3 +80,43 @@ User requested new plans default to today and the time the editor opens, without
 ### 2026-11-20 — Publication authorized
 
 After the walkthrough discussion, the user accepted the remaining contents and explicitly requested committing/pushing Valen_branch and opening a PR to main. Required backup behavior is retained. The owner/teammates handle code review, task walkthrough and merge; no merge or deployment is authorized by this request.
+
+
+## 2026-12-04 — User requests Hi-fi and a market-ready direction
+
+The user explicitly requested a step-by-step upgrade to high fidelity with an eventual mature, market-ready app. This supersedes grayscale-only C04 for the active local Hi-fi branch. C01/C02/C03/C05/C06/C07/C09/C10 remain: student target, three intervention components, four tabs, separate study/exercise statistics, confirmed activity only, optional pet, American English validation, mobile logical canvas. Original grayscale source and research documents are retained.
+
+Forest green, lime and peach with simple original SVG artwork are implementation choices for iteration 01, not a recorded group vote. New browsers now start empty rather than default sample data (supersedes A09 for first-run); users can deliberately load samples. Weekly chart is derived from saved eligible records; no invented trend data. JSON export provides a portable copy but no import/restore yet. Current iteration retains browser-only storage and fixed-interval prototype timers; backend/notifications/release remain planned, not implemented.
+
+
+## 2026-12-04 — Hi-fi iteration 02 reliability
+
+User said to continue after the first implementation and its reliability plan. Running timers now reconcile wall-clock elapsed time on update/return/reload; user transitions reconcile before changes. A missing/negative anchor or absence over six hours pauses with review notice; it does not invent activity or award credit. This six-hour guard is a product safeguard, not a health recommendation. Backup imports intentionally pause active timers.
+
+New/backup/edit plan drafts persist in sessionStorage (same-tab refresh, no guaranteed close-tab recovery). Local data uses strict whole-snapshot version-1 validation, legacy numeric duration normalization, one previous valid checkpoint and an unreadable-data recovery slot. Import is a reviewed replacement, not a merge; duplicate IDs and malformed data are rejected. Multi-tab stale-byte/storage-event detection blocks editing rather than silently merging; localStorage check/write remains non-atomic. Existing intervention, category split, activity confirmation, pet and mobile-canvas decisions remain. No cloud or production claim follows from these local checks.
+
+
+## 2026-12-04 — Hi-fi iteration 03 interaction refinement
+
+User requested continuing after iteration02. Setup now has three validated steps and a final review; pet preference stays explicit and setup earns nothing. Setup drafts are tab-scoped, validated and whitelisted; configured users do not rerun setup through its raw route.
+
+Exercise lists use upcoming/past views instead of repeated empty groups. Overdue is a display grouping only: a passed schedule does not change plan status or activity totals. In-progress activities have priority over overdue classification. History entries retain their original categories, with inclusive date/name filtering. Planning shortcuts do not imply sensed or predicted exercise intensity. All three original intervention components, confirmation-only credit, optional pet and the mobile canvas remain. No health outcomes, group vote, participants, account provisioning or production release is inferred.
+
+
+## 2026-12-04 — Scope clarification: interactive prototype is sufficient
+
+The user said “可以不实际使用 做出来就行” and accepted simulated login/signup/settings/sync. Current goal is therefore a complete demonstrable Hi-fi prototype, superseding a requirement to implement real cloud/accounts next. Added routes are ancillary account presentation, not a new intervention or fifth main tab. Credentials are fixed fictional read-only strings; no real passwords/emails are collected or sent. Mock account state uses tab-local sessionStorage separately from existing activity data. All sync outcomes are explicitly labeled simulations. Guest use and unchanged local activity/history after logout are intentional; no actual user-data isolation is claimed. Reset-email/password steps are previews only. No external deployment or GitHub push is authorized by this clarification.
+
+
+## 2026-12-04 — Iteration05 core experience and presentation
+
+User accepted the proposed improvements and asked to continue adjusting. Study/activity state is now expressed through copy, icons and palettes together. Reaching suggested elapsed time is display-only; user confirmation remains mandatory. Saved receipt derives category/date-specific contribution and optional real stage crossing from eligible saved records.
+
+Pet looks map to existing earned stages1/2/4; later stages retain the final look. Greeting/quiet are transient; previews are explicitly labeled and do not unlock, earn, consume or remove points. Pet-off hides stage/art on receipts while retaining records. Original SVG drawings are extended in source; no external image dependency. Reduced-motion CSS disables new effects.
+
+Header Demo controls provide labeled local timer shortcuts and route links. They cannot overwrite an unfinished activity or add credit. Existing intervention, separate category rules, user population, storage schema, 30-point stage parameter and four main tabs remain. No health outcomes, participant findings, public deployment or production assurance is inferred.
+
+
+## 2026-12-04 — Two outer preview layouts
+
+The user explicitly approved retaining a centered default App view for hands-on review and the original brand-plus-phone Presentation layout. The selector is outside the mobile product, changes only React presentation state, and does not navigate or remount screens. Refresh defaults to App view. Phone widths hide outer presentation controls and retain the full viewport app; narrower tablets hide the story for space. No product feature, reward rule, or additional intervention is introduced.
