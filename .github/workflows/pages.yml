@@ -31,7 +31,25 @@ jobs:
         run: npm run build
         env:
           DEPLOY_BASE_PATH: /${{ github.event.repository.name }}/
-      - name: Upload only the built app
+      - name: Check out the reviewed high-fidelity prototype
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: a328395a92675b7297529bf7c351b45a785455a0
+          path: hifi-source
+          persist-credentials: false
+      - name: Test and build the separate high-fidelity demo
+        working-directory: hifi-source
+        run: |
+          # Each demo has independent local records, even on the same domain.
+          sed -i '1s/si684-wireframe-v1/si684-movemore-hifi-v1/' src/model.js
+          npm ci
+          npm test
+          npm run build
+          mkdir -p ../dist/hifi
+          cp -R dist/. ../dist/hifi/
+        env:
+          DEPLOY_BASE_PATH: /${{ github.event.repository.name }}/hifi/
+      - name: Upload both built demos
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
