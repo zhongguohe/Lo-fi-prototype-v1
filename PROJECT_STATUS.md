@@ -1,3 +1,11 @@
+# Registration-free public demo — 2026-12-09
+
+**Implemented and Verified (local build):** Removed the demo account, signup, sign-in, password reset, mock email, and sync screens from the runnable prototype. An artifact check passed on the repository-path production build, including the existing `/hifi/` entry point; all 66 regression tests passed. The study, planning, progress, companion, and local activity storage use the same core app and storage logic.
+
+**Implemented but Unverified (public host):** No deployment or browser-warning clearance was verified as part of these local changes. The warning's specific cause has not been confirmed. Earlier account walkthroughs and verification below are retained as historical records.
+
+---
+
 # Dual preview layouts — 2026-12-04 (America/Detroit)
 
 User authorized retaining both layouts and synchronizing the code to the existing GitHub Hi-fi branch. Default App view centers the phone; Presentation restores the brand panel. Controls sit outside the app and change presentation state only. Small phone widths retain the full viewport layout. **Implemented and Verified:** developer browser checked both desktop modes and unchanged Home totals across switching; 66 regression tests and production build pass. **Implemented but Unverified:** physical-phone layout and assistive technology; responsive rules were inspected, not tested on a physical device. No new activity credit or intervention behavior.

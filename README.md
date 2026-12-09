@@ -1,6 +1,6 @@
 # Move More — SI 684 high-fidelity prototype
 
-[Open the interactive prototype](https://zhongguohe.github.io/Lo-fi-prototype-v1/). The previously shared `/hifi/` link opens the same app. This is a course prototype: accounts and syncing are simulated, and activity data stays in the browser.
+[Open the interactive prototype](https://zhongguohe.github.io/Lo-fi-prototype-v1/). The previously shared `/hifi/` link opens the same app. This is a course prototype. No sign-in is needed, and activity data stays in the browser.
 
 The current `main` branch is the high-fidelity version. The notes below document earlier iterations and branch decisions.
 

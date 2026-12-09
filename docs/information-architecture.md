@@ -1,3 +1,7 @@
+# Registration-free public demo — 2026-12-09
+
+Personal Center continues to expose local preferences and data management. Retired `/account*` hash routes use the existing fallback to setup (new browsers) or Home (initialized browsers). Earlier simulated account documentation below is retained as stage history.
+
 # Hi-fi iteration04 ancillary account routes — 2026-12-04
 
 Personal Center now links to `/account` and simulated `/account/signin`, `/account/signup`, `/account/reset`, `/account/sync`. Auth mock forms hide bottom tabs; account overview/sync retain the original four tabs. These routes work without making demo sign-in a gate to study or existing activity data. All account/cloud states are explicitly simulated. [Current scope](../prototypes/hi-fi/iteration-04.md).

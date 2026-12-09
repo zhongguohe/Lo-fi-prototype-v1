@@ -1,3 +1,9 @@
+# Registration-free public demo — 2026-12-09
+
+The course demo continues to feature study, exercise planning, progress, and the optional companion. The simulated account, credential, password-reset, mock email, and sync interfaces are no longer part of the runnable app. The earlier iteration descriptions below are retained as stage history.
+
+---
+
 # Current iteration05 — core experience and presentation
 
 [Study/break states, receipts, companion and Demo panel](iteration-05.md). The current scope remains a high-fidelity interactive prototype; previous local data/account simulation work remains. Older stage notes follow.

@@ -1,5 +1,9 @@
 # Design decision register
 
+## 2026-12-09 — Registration-free course demo
+
+After the user reported a browser warning on the shared demo, remove the simulation-only account, credential, password-reset, mock email, and sync interfaces. Keep the public entry points, original interventions, and browser-local data handling. The reports do not establish which feature triggered the browser warning. Earlier account design artifacts document prior iterations and are not part of the public app.
+
 ## 2026-11-23 — Preserve color edition; main uses grayscale V2
 
 The user reported the final group decision to submit reviewed grayscale V2, then explicitly directed preserving the color edition on its own branch and keeping main's grayscale V1→V2 progression. Remote `codex/color-prototype-2026-11-23` preserves the complete color tree/history at39dae0d. Conflict resolution selects reviewed grayscale product files at457e138 with current version-routing documentation. Both histories are retained through merge ancestry; no force push, history rewrite or silent integration of color-only features. Earlier instructions to leave merge to the owner are superseded by this task.

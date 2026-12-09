@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09 — Make the public Hi-fi demo registration-free
+
+- Removed mock credential, reset email, account, and sync screens from the runnable prototype while keeping local activity and the existing GitHub Pages paths.
+- Added a deployment check to prevent retired credential UI from appearing in the public build.
+- Production build and 66 automated tests passed locally. Public deployment and warning clearance were not verified.
+
 ## 2026-11-23 — Select grayscale V2 and preserve color edition
 
 - User authorized keeping main's runnable product on reviewed grayscale V2 and preserving the color iteration separately.

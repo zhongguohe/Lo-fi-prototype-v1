@@ -63,13 +63,6 @@ import {
   SETUP_DRAFT_KEY,
 } from "./planning";
 import {
-  DemoAccountProvider,
-  DemoAccountCard,
-  AccountPage,
-  AuthPage,
-  SyncPage,
-} from "./DemoAccount";
-import {
   studyPresentation,
   activityPresentation,
   presentationAction,
@@ -78,11 +71,6 @@ import { ActivityReceipt, PetCompanion } from "./Experience.jsx";
 const Context = createContext();
 const useApp = () => useContext(Context);
 const titles = {
-  "/account": ["A01", "Your account"],
-  "/account/signin": ["A02", "Sign in"],
-  "/account/signup": ["A03", "Create an account"],
-  "/account/reset": ["A04", "Password reset"],
-  "/account/sync": ["A05", "Sync preview"],
   "/setup": ["P01", "Initial Setup"],
   "/": ["P02", "Home"],
   "/study/settings": ["P03", "Study Settings"],
@@ -467,23 +455,8 @@ function App() {
     "/setup",
     "/activity",
     "/confirm",
-    "/account/signin",
-    "/account/signup",
-    "/account/reset",
   ].includes(location.pathname);
   function back() {
-    if (location.pathname.startsWith("/account")) {
-      nav(
-        location.pathname === "/account"
-          ? state.setup
-            ? "/personal"
-            : "/"
-          : location.pathname === "/account/reset"
-            ? "/account/signin"
-            : "/account",
-      );
-      return;
-    }
     if (location.pathname === "/activity") {
       setModal({ type: "leave-activity" });
       return;
@@ -525,11 +498,7 @@ function App() {
   }
   return (
     <Context.Provider value={ctx}>
-      <DemoAccountProvider
-        records={state.records}
-        plans={state.plans}
-        prefs={state.prefs}
-      >
+      <>
         <div className={`desktop preview-${previewMode}`}>
           <aside className="preview-story" aria-label="About Move More">
             <div className="preview-brand">
@@ -564,7 +533,7 @@ function App() {
             <span className="preview-footnote">
               HIGH-FIDELITY · INTERACTIVE PROTOTYPE
               <br />
-              Interactive mobile web app
+              Interactive mobile web app · No sign-in needed
             </span>
           </aside>
           <div
@@ -769,38 +738,6 @@ function App() {
                     )}
                     <Routes>
                       <Route path="/setup" element={<Setup />} />
-                      <Route path="/account" element={<AccountPage />} />
-                      <Route
-                        path="/account/signin"
-                        element={
-                          <AuthPage
-                            key="signin"
-                            mode="signin"
-                            nickname={state.prefs.nickname}
-                          />
-                        }
-                      />
-                      <Route
-                        path="/account/signup"
-                        element={
-                          <AuthPage
-                            key="signup"
-                            mode="signup"
-                            nickname={state.prefs.nickname}
-                          />
-                        }
-                      />
-                      <Route
-                        path="/account/reset"
-                        element={
-                          <AuthPage
-                            key="reset"
-                            mode="reset"
-                            nickname={state.prefs.nickname}
-                          />
-                        }
-                      />
-                      <Route path="/account/sync" element={<SyncPage />} />
                       {!state.setup ? (
                         <Route
                           path="*"
@@ -887,7 +824,7 @@ function App() {
             </button>
           </div>
         </div>
-      </DemoAccountProvider>
+      </>
     </Context.Provider>
   );
 }
@@ -976,7 +913,7 @@ function Setup() {
         <p className="subtle">
           {
             [
-              "A study rhythm that leaves room to move. Change it anytime.",
+              "Set a study rhythm that leaves room to move. No sign-in needed.",
               "Choose a manageable goal and the company you'd like along the way.",
               "Here's your starting point. You can adjust everything later.",
             ][step]
@@ -2796,7 +2733,9 @@ function Personal() {
   const { state, setState, goal, patchPrefs, setModal, nav } = useApp();
   return (
     <>
-      <DemoAccountCard />
+      <Card title="About this prototype">
+        <p className="hint">No sign-in is needed. Activity and preferences stay in this browser.</p>
+      </Card>
       <Card title="Profile">
         <div className="profile">
           <span className="avatar large">
@@ -3126,19 +3065,9 @@ function Modal() {
                 >
                   Companion Looks
                 </Button>
-                <Button
-                  secondary
-                  onClick={() => {
-                    close();
-                    nav("/account/sync");
-                  }}
-                >
-                  Sync Scenarios
-                </Button>
               </div>
               <p className="hint">
-                Companion looks include labeled previews. Sync scenarios are
-                simulated.
+                Companion looks include labeled previews.
               </p>
             </section>
           </div>
