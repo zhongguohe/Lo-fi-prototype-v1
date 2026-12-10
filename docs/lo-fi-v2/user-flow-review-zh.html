@@ -2,64 +2,64 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SI684 协作说明与用户流程</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#202833;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}header{background:#152b39;color:#fff;padding:28px 34px}h1{font-size:26px;margin:0 0 8px}header p{margin:0;color:#d6e1e8}.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1800px;margin:auto}nav{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px;border-right:1px solid #d7dce2}nav a{display:block;color:#294c60;text-decoration:none;padding:9px 12px;font-size:14px;border-radius:5px}nav a:hover,nav a.active{background:#dce8ee}main{min-width:0;padding:26px 36px 100px}section{scroll-margin-top:22px;margin-bottom:44px;background:#fff;padding:24px 28px;border:1px solid #dce1e6;border-radius:8px}h2{font-size:21px;margin:0 0 16px}h3{font-size:18px}p{margin:12px 0}code{background:#edf2f5;padding:1px 4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace;background:#f4f6f8;padding:16px}.diagram{overflow:auto;max-height:82vh;padding:18px 0;min-height:100px}.diagram svg{max-width:none!important;height:auto;display:block;margin:0 auto}.diagram-toolbar{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;font-size:13px;padding:6px 12px;background:#fff;border:1px solid #b7c6d0;border-radius:4px;cursor:pointer}button:hover{background:#e9f0f4}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #dce1e6;vertical-align:top}th{background:#eef3f6;white-space:nowrap}.note{font-size:13px;color:#536473}#render-status{display:inline-block;margin-top:12px;font-size:13px}nav .section-title{font-size:12px;letter-spacing:.08em;color:#677d89;padding:12px}a{color:#235c7d}.bullet{padding-left:12px}@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;height:auto;max-height:240px;border-bottom:1px solid #ccd6dd}main{padding:15px}section{padding:18px 16px}header{padding:22px}}@media print{nav,.diagram-toolbar,#render-status{display:none}.layout{display:block}header{background:white;color:black}header p{color:black}main{padding:0}section{break-before:page;border:0;padding:0}.diagram{max-height:none;overflow:visible}.diagram svg{max-width:100%!important}table{font-size:10px}}
-</style></head><body><header><h1>SI684｜V2变更与用户流程对照</h1><p>先查看已实现的V2变化，再参考完整V1流程 · 2026-11-20</p><div id="render-status">正在加载流程图</div></header><div class="layout"><nav aria-label="流程目录"><div class="section-title">文档目录</div><a href="#v2section1">V2｜本轮变更位置</a><a href="#v2section3">V2｜计划运动的确认与保存</a><a href="#v2section5">V2｜保存后衔接下一项任务</a><a href="#v2section7">V2｜返回与日期限制</a><a href="#section1">V1参考｜协作背景与分工</a><a href="#section3">V1参考｜主要走查任务</a><a href="#section5">V1参考｜问题反馈格式</a><a href="#section7">V1参考｜变更说明格式</a><a href="#section9">V1参考｜流程图阅读说明</a><a href="#F00">V1参考｜F00｜首次进入、初始化与设置</a><a href="#F01">V1参考｜F01｜首页入口与全局导航</a><a href="#F02">V1参考｜F02｜学习设置、开始、暂停、继续与结束</a><a href="#F03">V1参考｜F03｜休息提醒、延后、暂停与恢复提醒</a><a href="#F04">V1参考｜F04｜共用活动：准备、计时、暂停、提前结束与丢弃</a><a href="#F05">V1参考｜F05｜实际确认、编辑、保存与离开反馈</a><a href="#F06">V1参考｜F06｜创建、填写备用、返回与编辑运动计划</a><a href="#F07">V1参考｜F07｜查看、执行、备用、改期、跳过与计划状态</a><a href="#F08">V1参考｜F08｜进度、历史筛选、详情、纠错与手动补录</a><a href="#F09">V1参考｜F09｜宠物启用、关闭、成长与普通反馈</a><a href="#F10">V1参考｜F10｜个人资料、每周目标与全局偏好</a><a href="#F11">V1参考｜F11｜课堂演示、设备说明、模拟时间与数据重置</a><a href="#F12">V1参考｜F12｜顶部返回、离开、刷新与缺少前置数据</a><a href="#F13">V1参考｜F13｜共享表单验证与弹窗关闭规则</a><a href="#section39">V1参考｜详细检查清单（扩展参考）</a><a href="#section41">V1参考｜已知问题到流程、用例和代码的映射</a><a href="#section43">V1参考｜详细变更记录模板</a><a href="#section45">V1参考｜版本维护约定</a><a href="agent-review-notes-en.md">English agent review notes</a><a href="user-flow-baseline-zh.md">V1文字版基线</a></nav><main><section id="v2section1"><h2>V2｜本轮变更位置</h2><div class="table-wrap"><table><thead><tr><th>流程位置</th><th>V2行为</th><th>组员复查</th></tr></thead><tbody><tr><td>F01-07</td><td>首页未开始学习时使用Open Study Session</td><td>点击进入学习页，再明确开始计时</td></tr><tr><td>F03-05</td><td>提醒使用Prepare Break</td><td>进入活动准备页后计时仍为0</td></tr><tr><td>F04-03 / F05-12</td><td>已保存活动离开反馈后释放任务，休息后的学习暂停</td><td>查看进度后可以开始新运动</td></tr><tr><td>F05-02/03</td><td>计划运动在确认页直接必选Actual intensity</td><td>不选不能保存；Light/Moderate按选择统计</td></tr><tr><td>F05-07</td><td>保存反馈先展示活动名称、实际时长和类别</td><td>轻量运动有说明；宠物关闭不显示Stage</td></tr><tr><td>F06-09</td><td>顶部与底部Back都保留备用输入</td><td>往返上一步后输入一致</td></tr><tr><td>F07-07</td><td>计划详情使用Prepare Activity</td><td>进入准备页，Start Activity才开始计时</td></tr><tr><td>F07-11/12</td><td>改期不能在过去；新建/编辑计划也检查日期时间</td><td>过去日期和当天过去时间均有错误提示</td></tr><tr><td>F08-10/11</td><td>实际补录不能填未来日期；运动强度必须明确选择</td><td>不合法值不会增加记录或积分</td></tr><tr><td>F09-03</td><td>本阶段已积累与升级剩余明确分开</td><td>38总分时显示8/30和剩余22</td></tr><tr><td>F10-06</td><td>当前生效目标不因下一预约回退</td><td>生效90后再预约120，当前仍90</td></tr></tbody></table></div></section><section id="v2section3"><h2>V2｜计划运动的确认与保存</h2><div class="diagram-toolbar"><button data-zoom="-1">缩小</button><button data-zoom="0">适合宽度</button><button data-zoom="1">放大</button><button data-source>图源</button></div><div class="diagram"><pre class="mermaid">flowchart TD
-  v2a[&quot;F07-07 Prepare Activity&quot;] --&gt; v2b[&quot;F04-05 活动准备，尚未计时&quot;]
-  v2b --&gt;|&quot;Start Activity&quot;| v2c[&quot;F04-07 活动计时&quot;]
-  v2c --&gt;|&quot;Finish Activity或提前结束后审核&quot;| v2d[&quot;F05-02 查看实际活动，直接选择Actual intensity&quot;]
-  v2d --&gt; v2e{&quot;已选择Light或Moderate，日期和时长有效？&quot;}
-  v2e --&gt;|&quot;否&quot;| v2f[&quot;英文字段提示，不保存或加分&quot;]
+</style></head><body><header><h1>SI684｜V2变更与用户流程对照</h1><p>先查看已实现的V2变化，再参考完整V1流程 · 2026-11-20</p><div id="render-status">正在加载流程图</div></header><div class="layout"><nav aria-label="流程目录"><div class="section-title">文档目录</div><a href="#v2section1">V2｜Changes in This Iteration</a><a href="#v2section3">V2｜Confirming and Saving Planned Exercise</a><a href="#v2section5">V2｜Starting Another Task After Saving</a><a href="#v2section7">V2｜Returning to a Draft and Validating Dates</a><a href="#section1">V1参考｜协作背景与分工</a><a href="#section3">V1参考｜主要走查任务</a><a href="#section5">V1参考｜问题反馈格式</a><a href="#section7">V1参考｜变更说明格式</a><a href="#section9">V1参考｜流程图阅读说明</a><a href="#F00">V1参考｜F00｜首次进入、初始化与设置</a><a href="#F01">V1参考｜F01｜首页入口与全局导航</a><a href="#F02">V1参考｜F02｜学习设置、开始、暂停、继续与结束</a><a href="#F03">V1参考｜F03｜休息提醒、延后、暂停与恢复提醒</a><a href="#F04">V1参考｜F04｜共用活动：准备、计时、暂停、提前结束与丢弃</a><a href="#F05">V1参考｜F05｜实际确认、编辑、保存与离开反馈</a><a href="#F06">V1参考｜F06｜创建、填写备用、返回与编辑运动计划</a><a href="#F07">V1参考｜F07｜查看、执行、备用、改期、跳过与计划状态</a><a href="#F08">V1参考｜F08｜进度、历史筛选、详情、纠错与手动补录</a><a href="#F09">V1参考｜F09｜宠物启用、关闭、成长与普通反馈</a><a href="#F10">V1参考｜F10｜个人资料、每周目标与全局偏好</a><a href="#F11">V1参考｜F11｜课堂演示、设备说明、模拟时间与数据重置</a><a href="#F12">V1参考｜F12｜顶部返回、离开、刷新与缺少前置数据</a><a href="#F13">V1参考｜F13｜共享表单验证与弹窗关闭规则</a><a href="#section39">V1参考｜详细检查清单（扩展参考）</a><a href="#section41">V1参考｜已知问题到流程、用例和代码的映射</a><a href="#section43">V1参考｜详细变更记录模板</a><a href="#section45">V1参考｜版本维护约定</a><a href="agent-review-notes-en.md">English agent review notes</a><a href="user-flow-baseline-zh.md">V1文字版基线</a></nav><main><section id="v2section1"><h2>V2｜Changes in This Iteration</h2><div class="table-wrap"><table><thead><tr><th>Flow step</th><th>V2 behavior</th><th>What to check</th></tr></thead><tbody><tr><td>F01-07</td><td>Home shows <code>Open Study Session</code> before a study session starts.</td><td>Open the study page and confirm that the timer starts only after selecting <code>Start Studying</code>.</td></tr><tr><td>F03-05</td><td>The break reminder offers <code>Prepare Break</code>.</td><td>Open the activity preparation screen and confirm that the timer still shows zero.</td></tr><tr><td>F04-03 / F05-12</td><td>Leaving the saved-activity screen clears the active task. After a study break, the study session pauses.</td><td>Select <code>View Progress</code>, then start a new exercise activity.</td></tr><tr><td>F05-02/03</td><td>Planned exercise requires an <code>Actual intensity</code> selection directly on the confirmation screen.</td><td>Try saving with the field blank. Then verify the progress totals after saving <code>Light</code> and <code>Moderate</code> exercise separately.</td></tr><tr><td>F05-07</td><td>The saved-activity screen shows the activity name, actual duration, and category first.</td><td>Look for an explanation when a light activity is saved. Turn off the pet and confirm that the stage is hidden.</td></tr><tr><td>F06-09</td><td>Both the header and footer <code>Back</code> controls preserve the backup plan fields.</td><td>Use each <code>Back</code> control, then return to the backup step and confirm that the entered values are still there.</td></tr><tr><td>F07-07</td><td>Plan Details offers <code>Prepare Activity</code>.</td><td>Open the preparation screen. Confirm that the timer starts only after selecting <code>Start Activity</code>.</td></tr><tr><td>F07-11/12</td><td>Creating, editing, or rescheduling a plan checks its date and time.</td><td>Try a past date and a time earlier today. Both should show a validation error.</td></tr><tr><td>F08-10/11</td><td>Manual entries for completed activity accept dates up to today. Exercise entries require an explicit intensity selection.</td><td>Confirm that invalid entries leave the record count and point total unchanged.</td></tr><tr><td>F09-03</td><td>The pet shows points earned in the current stage and points needed for the next stage separately.</td><td>At 38 total points, confirm that the display shows 8 of 30 points for this stage and 22 points to the next stage.</td></tr><tr><td>F10-06</td><td>Scheduling a future weekly goal preserves the goal already in effect.</td><td>Once the 90-minute goal takes effect, schedule 120 minutes for the next week. Confirm that the current goal remains 90 minutes.</td></tr></tbody></table></div></section><section id="v2section3"><h2>V2｜Confirming and Saving Planned Exercise</h2><div class="diagram-toolbar"><button data-zoom="-1">缩小</button><button data-zoom="0">适合宽度</button><button data-zoom="1">放大</button><button data-source>图源</button></div><div class="diagram"><pre class="mermaid">flowchart TD
+  v2a[&quot;F07-07 Prepare Activity&quot;] --&gt; v2b[&quot;F04-05 Get ready with the timer at zero&quot;]
+  v2b --&gt;|&quot;Start Activity&quot;| v2c[&quot;F04-07 Time the activity&quot;]
+  v2c --&gt;|&quot;Finish Activity or end early and review&quot;| v2d[&quot;F05-02 Review actual activity and choose Actual intensity&quot;]
+  v2d --&gt; v2e{&quot;Is Light or Moderate selected, with a valid date and duration?&quot;}
+  v2e --&gt;|&quot;No&quot;| v2f[&quot;Show field errors in English. Save nothing and award no points.&quot;]
   v2f --&gt; v2d
-  v2e --&gt;|&quot;是&quot;| v2g[&quot;F05-06 保存一次，重算进度&quot;]
-  v2g --&gt; v2h[&quot;F05-07 先显示活动名称、实际时长和类别，再显示点数&quot;]
-  v2h --&gt;|&quot;Light&quot;| v2i[&quot;解释仅加入累积进度，不增加周中等强度分钟&quot;]
-  v2h --&gt;|&quot;Moderate&quot;| v2j[&quot;本周的计划运动计入周分钟&quot;]
-  v2i --&gt; v2k[&quot;F05-12 查看进度后可开始另一活动&quot;]
+  v2e --&gt;|&quot;Yes&quot;| v2g[&quot;F05-06 Save once and recalculate progress&quot;]
+  v2g --&gt; v2h[&quot;F05-07 Show activity name, actual duration, and category before points&quot;]
+  v2h --&gt;|&quot;Light&quot;| v2i[&quot;Explain that Light adds to cumulative progress and contributes 0 minutes to the weekly moderate total&quot;]
+  v2h --&gt;|&quot;Moderate&quot;| v2j[&quot;Count this week&#x27;s planned exercise toward weekly moderate minutes&quot;]
+  v2i --&gt; v2k[&quot;F05-12 View Progress, then start another activity&quot;]
   v2j --&gt; v2k</pre></div><pre class="source" hidden>flowchart TD
-  v2a[&quot;F07-07 Prepare Activity&quot;] --&gt; v2b[&quot;F04-05 活动准备，尚未计时&quot;]
-  v2b --&gt;|&quot;Start Activity&quot;| v2c[&quot;F04-07 活动计时&quot;]
-  v2c --&gt;|&quot;Finish Activity或提前结束后审核&quot;| v2d[&quot;F05-02 查看实际活动，直接选择Actual intensity&quot;]
-  v2d --&gt; v2e{&quot;已选择Light或Moderate，日期和时长有效？&quot;}
-  v2e --&gt;|&quot;否&quot;| v2f[&quot;英文字段提示，不保存或加分&quot;]
+  v2a[&quot;F07-07 Prepare Activity&quot;] --&gt; v2b[&quot;F04-05 Get ready with the timer at zero&quot;]
+  v2b --&gt;|&quot;Start Activity&quot;| v2c[&quot;F04-07 Time the activity&quot;]
+  v2c --&gt;|&quot;Finish Activity or end early and review&quot;| v2d[&quot;F05-02 Review actual activity and choose Actual intensity&quot;]
+  v2d --&gt; v2e{&quot;Is Light or Moderate selected, with a valid date and duration?&quot;}
+  v2e --&gt;|&quot;No&quot;| v2f[&quot;Show field errors in English. Save nothing and award no points.&quot;]
   v2f --&gt; v2d
-  v2e --&gt;|&quot;是&quot;| v2g[&quot;F05-06 保存一次，重算进度&quot;]
-  v2g --&gt; v2h[&quot;F05-07 先显示活动名称、实际时长和类别，再显示点数&quot;]
-  v2h --&gt;|&quot;Light&quot;| v2i[&quot;解释仅加入累积进度，不增加周中等强度分钟&quot;]
-  v2h --&gt;|&quot;Moderate&quot;| v2j[&quot;本周的计划运动计入周分钟&quot;]
-  v2i --&gt; v2k[&quot;F05-12 查看进度后可开始另一活动&quot;]
-  v2j --&gt; v2k</pre></section><section id="v2section5"><h2>V2｜保存后衔接下一项任务</h2><div class="diagram-toolbar"><button data-zoom="-1">缩小</button><button data-zoom="0">适合宽度</button><button data-zoom="1">放大</button><button data-source>图源</button></div><div class="diagram"><pre class="mermaid">flowchart TD
-  nexta[&quot;F05-07 活动已保存&quot;] --&gt;|&quot;View Progress或进入个人中心&quot;| nextb[&quot;释放已保存任务，保留记录&quot;]
-  nextb --&gt; nextc{&quot;刚完成的是学习休息？&quot;}
-  nextc --&gt;|&quot;是&quot;| nextd[&quot;学习暂停，保留已学时长&quot;]
-  nextc --&gt;|&quot;否&quot;| nexte[&quot;原学习状态保留&quot;]
-  nextd --&gt; nextf[&quot;F07-07 打开另一计划，Prepare Activity&quot;]
+  v2e --&gt;|&quot;Yes&quot;| v2g[&quot;F05-06 Save once and recalculate progress&quot;]
+  v2g --&gt; v2h[&quot;F05-07 Show activity name, actual duration, and category before points&quot;]
+  v2h --&gt;|&quot;Light&quot;| v2i[&quot;Explain that Light adds to cumulative progress and contributes 0 minutes to the weekly moderate total&quot;]
+  v2h --&gt;|&quot;Moderate&quot;| v2j[&quot;Count this week&#x27;s planned exercise toward weekly moderate minutes&quot;]
+  v2i --&gt; v2k[&quot;F05-12 View Progress, then start another activity&quot;]
+  v2j --&gt; v2k</pre></section><section id="v2section5"><h2>V2｜Starting Another Task After Saving</h2><div class="diagram-toolbar"><button data-zoom="-1">缩小</button><button data-zoom="0">适合宽度</button><button data-zoom="1">放大</button><button data-source>图源</button></div><div class="diagram"><pre class="mermaid">flowchart TD
+  nexta[&quot;F05-07 Activity saved&quot;] --&gt;|&quot;View Progress or open Personal Center&quot;| nextb[&quot;Clear the active task and keep the saved record&quot;]
+  nextb --&gt; nextc{&quot;Was this a study break?&quot;}
+  nextc --&gt;|&quot;Yes&quot;| nextd[&quot;Pause the study session and keep the elapsed study time&quot;]
+  nextc --&gt;|&quot;No&quot;| nexte[&quot;Keep the previous study session state&quot;]
+  nextd --&gt; nextf[&quot;F07-07 Open another plan and select Prepare Activity&quot;]
   nexte --&gt; nextf
-  nextf --&gt; nextg[&quot;新活动准备页，不返回旧保存反馈&quot;]
-  nextd --&gt;|&quot;返回Study并Resume Study&quot;| nexth[&quot;继续学习与提醒计时&quot;]</pre></div><pre class="source" hidden>flowchart TD
-  nexta[&quot;F05-07 活动已保存&quot;] --&gt;|&quot;View Progress或进入个人中心&quot;| nextb[&quot;释放已保存任务，保留记录&quot;]
-  nextb --&gt; nextc{&quot;刚完成的是学习休息？&quot;}
-  nextc --&gt;|&quot;是&quot;| nextd[&quot;学习暂停，保留已学时长&quot;]
-  nextc --&gt;|&quot;否&quot;| nexte[&quot;原学习状态保留&quot;]
-  nextd --&gt; nextf[&quot;F07-07 打开另一计划，Prepare Activity&quot;]
+  nextf --&gt; nextg[&quot;Open the preparation screen for the new activity&quot;]
+  nextd --&gt;|&quot;Return to Study and select Resume Study&quot;| nexth[&quot;Resume the study timer and the reminder countdown&quot;]</pre></div><pre class="source" hidden>flowchart TD
+  nexta[&quot;F05-07 Activity saved&quot;] --&gt;|&quot;View Progress or open Personal Center&quot;| nextb[&quot;Clear the active task and keep the saved record&quot;]
+  nextb --&gt; nextc{&quot;Was this a study break?&quot;}
+  nextc --&gt;|&quot;Yes&quot;| nextd[&quot;Pause the study session and keep the elapsed study time&quot;]
+  nextc --&gt;|&quot;No&quot;| nexte[&quot;Keep the previous study session state&quot;]
+  nextd --&gt; nextf[&quot;F07-07 Open another plan and select Prepare Activity&quot;]
   nexte --&gt; nextf
-  nextf --&gt; nextg[&quot;新活动准备页，不返回旧保存反馈&quot;]
-  nextd --&gt;|&quot;返回Study并Resume Study&quot;| nexth[&quot;继续学习与提醒计时&quot;]</pre></section><section id="v2section7"><h2>V2｜返回与日期限制</h2><div class="diagram-toolbar"><button data-zoom="-1">缩小</button><button data-zoom="0">适合宽度</button><button data-zoom="1">放大</button><button data-source>图源</button></div><div class="diagram"><pre class="mermaid">flowchart TD
-  drafta[&quot;F06-05 填写备用方案&quot;] --&gt;|&quot;顶部或页面内Back&quot;| draftb[&quot;F06-08/09 保留备用输入，返回原计划&quot;]
+  nextf --&gt; nextg[&quot;Open the preparation screen for the new activity&quot;]
+  nextd --&gt;|&quot;Return to Study and select Resume Study&quot;| nexth[&quot;Resume the study timer and the reminder countdown&quot;]</pre></section><section id="v2section7"><h2>V2｜Returning to a Draft and Validating Dates</h2><div class="diagram-toolbar"><button data-zoom="-1">缩小</button><button data-zoom="0">适合宽度</button><button data-zoom="1">放大</button><button data-source>图源</button></div><div class="diagram"><pre class="mermaid">flowchart TD
+  drafta[&quot;F06-05 Fill in the backup plan&quot;] --&gt;|&quot;Header or in-page Back&quot;| draftb[&quot;F06-08/09 Return to the original plan with backup entries preserved&quot;]
   draftb --&gt;|&quot;Next&quot;| drafta
-  plana[&quot;F07-11 选择新的计划时间&quot;] --&gt; planb{&quot;今天或未来，且不是当天过去时间？&quot;}
-  planb --&gt;|&quot;是&quot;| planc[&quot;F07-12 保存改期，不增加活动进度&quot;]
-  planb --&gt;|&quot;否&quot;| pland[&quot;字段错误，保留输入供修改&quot;]
-  recorda[&quot;F08-10 补录实际活动&quot;] --&gt; recordb{&quot;活动日期为今天或以前？&quot;}
-  recordb --&gt;|&quot;是&quot;| recordc[&quot;继续检查强度与实际时长后保存&quot;]
-  recordb --&gt;|&quot;否&quot;| recordd[&quot;字段错误，不提前获得进度&quot;]</pre></div><pre class="source" hidden>flowchart TD
-  drafta[&quot;F06-05 填写备用方案&quot;] --&gt;|&quot;顶部或页面内Back&quot;| draftb[&quot;F06-08/09 保留备用输入，返回原计划&quot;]
+  plana[&quot;F07-11 Choose a new date and time for the plan&quot;] --&gt; planb{&quot;Is the new date and time at or after now?&quot;}
+  planb --&gt;|&quot;Yes&quot;| planc[&quot;F07-12 Save the new schedule with zero activity credit&quot;]
+  planb --&gt;|&quot;No&quot;| pland[&quot;Show a field error and preserve the values for correction&quot;]
+  recorda[&quot;F08-10 Enter a completed activity manually&quot;] --&gt; recordb{&quot;Is the activity dated today or earlier?&quot;}
+  recordb --&gt;|&quot;Yes&quot;| recordc[&quot;Validate intensity and actual duration before saving&quot;]
+  recordb --&gt;|&quot;No&quot;| recordd[&quot;Show a field error and award no activity credit&quot;]</pre></div><pre class="source" hidden>flowchart TD
+  drafta[&quot;F06-05 Fill in the backup plan&quot;] --&gt;|&quot;Header or in-page Back&quot;| draftb[&quot;F06-08/09 Return to the original plan with backup entries preserved&quot;]
   draftb --&gt;|&quot;Next&quot;| drafta
-  plana[&quot;F07-11 选择新的计划时间&quot;] --&gt; planb{&quot;今天或未来，且不是当天过去时间？&quot;}
-  planb --&gt;|&quot;是&quot;| planc[&quot;F07-12 保存改期，不增加活动进度&quot;]
-  planb --&gt;|&quot;否&quot;| pland[&quot;字段错误，保留输入供修改&quot;]
-  recorda[&quot;F08-10 补录实际活动&quot;] --&gt; recordb{&quot;活动日期为今天或以前？&quot;}
-  recordb --&gt;|&quot;是&quot;| recordc[&quot;继续检查强度与实际时长后保存&quot;]
-  recordb --&gt;|&quot;否&quot;| recordd[&quot;字段错误，不提前获得进度&quot;]</pre>
-<p>来源：当前源码、22项自动测试及本轮开发者浏览器走查。课堂反馈、真实手机及完整无障碍验证仍待补充。</p></section><section id="section1"><h2>V1参考｜协作背景与分工</h2><p>本次工作基于共同仓库中已有的 v1 原型，在 <code>Valen_branch</code> 上完成 lo-fi v2 作业的修改。分支提交后，组员检查更新内容并进行用户任务走查，再按小组约定合并。</p>
+  plana[&quot;F07-11 Choose a new date and time for the plan&quot;] --&gt; planb{&quot;Is the new date and time at or after now?&quot;}
+  planb --&gt;|&quot;Yes&quot;| planc[&quot;F07-12 Save the new schedule with zero activity credit&quot;]
+  planb --&gt;|&quot;No&quot;| pland[&quot;Show a field error and preserve the values for correction&quot;]
+  recorda[&quot;F08-10 Enter a completed activity manually&quot;] --&gt; recordb{&quot;Is the activity dated today or earlier?&quot;}
+  recordb --&gt;|&quot;Yes&quot;| recordc[&quot;Validate intensity and actual duration before saving&quot;]
+  recordb --&gt;|&quot;No&quot;| recordd[&quot;Show a field error and award no activity credit&quot;]</pre>
+<p>This document draws on the V2 source code, 22 automated tests, and the developer&#x27;s browser walkthrough for this iteration. Classroom feedback, testing on physical phones, and a full accessibility review are still pending.</p></section><section id="section1"><h2>V1参考｜协作背景与分工</h2><p>本次工作基于共同仓库中已有的 v1 原型，在 <code>Valen_branch</code> 上完成 lo-fi v2 作业的修改。分支提交后，组员检查更新内容并进行用户任务走查，再按小组约定合并。</p>
 <p>代码审查由负责的组员及其 agent 完成。用户任务走查主要检查流程是否连贯、操作结果是否符合预期，以及活动记录和进度是否一致。组员优先检查本次修改涉及的任务，并完整体验一次学习休息和计划运动流程；61项详细检查作为进一步排查的参考。</p>
 <p>下方流程图记录修改前的 v1；任务表列出预期结果，其中部分仍对应已知问题。v2实施后，更新说明将列出实际改动和重点复查任务。</p></section><section id="section3"><h2>V1参考｜主要走查任务</h2><p>获取 <code>Valen_branch</code> 的最新代码并启动本地网页，确认当前分支和提交版本。走查可使用示例数据或自建测试记录；重置前确认本地数据可以清除。环境准备可交由各自的 agent 完成。</p>
 <div class="table-wrap"><table><thead><tr><th>用户任务</th><th>操作步骤</th><th>预期结果</th></tr></thead><tbody><tr><td>1. 完成首次设置</td><td>设置学习和运动偏好，选择是否显示宠物，点击 Save &amp; Continue</td><td>进入首页；再次打开时保留设置</td></tr><tr><td>2. 完成学习休息</td><td>首页 → Study → Start Studying；展开 Prototype time controls → Simulate Next Reminder → Start Break → Start Activity → Finish Activity → Save Activity</td><td>提醒、活动和确认页面衔接正常；保存后才计入休息记录</td></tr><tr><td>3. 延后休息提醒</td><td>提醒出现时选择 Remind Later，再选5或10分钟</td><td>返回学习页并显示新的提醒时间；延后操作不计为活动</td></tr><tr><td>4. 暂停与恢复</td><td>分别操作 Pause Study／Resume Study 和 Pause Reminders／Resume Reminders</td><td>暂停学习会停止学习计时；仅暂停提醒时学习计时继续</td></tr><tr><td>5. 创建运动计划</td><td>Exercise → Create Exercise Plan → 填写活动和时间 → Next → 填写备用活动 → Save Plan</td><td>计划保存并显示在列表中；创建计划不增加运动分钟</td></tr><tr><td>6. 返回修改备用方案</td><td>填写备用活动后返回上一步，再点击 Next；分别检查顶部和页面内的 Back</td><td>两种返回方式均保留已输入内容</td></tr><tr><td>7. 调整受阻的运动计划</td><td>计划详情 → I Can&#x27;t Do This Now；分别操作 Use Backup、Reschedule，以及取消或确认 Skip</td><td>备用活动可以执行；改期更新计划时间；跳过不扣除历史进度，也不计为完成</td></tr><tr><td>8. 连续完成不同活动</td><td>保存活动 → View Progress → 进入另一项运动并开始</td><td>正常进入新活动，不返回上一条活动的保存页面</td></tr><tr><td>9. 更正活动记录</td><td>Progress → View Activity History → 记录 → Edit → 修改时长 → Save；另检查取消编辑</td><td>统计按更正后的记录更新，无重复计分；取消保留原记录</td></tr><tr><td>10. 检查日期限制</td><td>补录实际活动时选择未来日期；运动改期时选择过去时间</td><td>未来活动不计为已完成；过去的计划时间有明确提示或限制</td></tr><tr><td>11. 查看进度与切换宠物</td><td>查看两类活动的进度；在宠物页关闭后重新开启</td><td>两类活动分别统计，数字含义明确；宠物开关不影响记录和累计进度</td></tr><tr><td>12. 调整目标与检查导航</td><td>调整周目标，检查其生效时间；检查页面返回、取消与切换</td><td>目标按所选时间生效；操作无阻断、意外输入丢失或结果不一致</td></tr></tbody></table></div>

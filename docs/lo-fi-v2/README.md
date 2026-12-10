@@ -2,7 +2,7 @@
 
 - [第一批变更说明与走查](iteration-01-zh.md): implemented repairs, verification and remaining issues.
 - [核心交互方案](interaction-proposals-zh.md): user approved and locally implemented.
-- [V2流程变化](flow-changes-v2-zh.md): current changes mapped to stable V1 flow IDs.
+- [V2 user flow changes (English)](flow-changes-v2-zh.md) maps the November 20 changes to stable V1 flow IDs.
 
 ## V1 baseline for V2 review — 2026-11-20
 
