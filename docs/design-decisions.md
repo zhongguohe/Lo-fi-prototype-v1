@@ -1,5 +1,9 @@
 # Design decision register
 
+## 2026-12-10 — Keep the public prototype browser-local
+
+The site now identifies the student project on entry, drops the name prompt from setup, and retires the simulated device connection. A display nickname remains optional in Personal Center. Production pages use Content Security Policy to restrict resource loading and block application network connections and native form submissions. Version 1 backups retain compatibility with the historical device preference. The Search Console report gave no sample URLs, so the specific trigger remains unknown.
+
 ## 2026-12-09 — Registration-free course demo
 
 After the user reported a browser warning on the shared demo, remove the simulation-only account, credential, password-reset, mock email, and sync interfaces. Keep the public entry points, original interventions, and browser-local data handling. The reports do not establish which feature triggered the browser warning. Earlier account design artifacts document prior iterations and are not part of the public app.

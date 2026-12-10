@@ -1,3 +1,13 @@
+# Browser-local public prototype — 2026-12-10 (America/Detroit)
+
+**Implemented and Verified (production build tested in Chromium):** The entry page identifies Move More as an SI 684 student project. Setup no longer asks for a name. Personal Center keeps optional display customization, JSON backups, and sample-data controls. The simulated device connection is retired. Existing version 1 backups still restore. The production page blocks network connections and native form submissions with Content Security Policy.
+
+All 66 automated tests and public artifact checks passed. Chromium verified the first-run setup, a reminder and confirmed study break, plan and backup creation, separate progress totals, optional nickname, JSON export and older-backup restore, and `/hifi/`. The app sent no external requests in those flows, and Chromium blocked the test connection. The previous live build matched the repository build, and checked retired URLs returned 404.
+
+**Implemented but Unverified (Safe Browsing outcome):** Search Console did not provide sample URLs. The original trigger and whether Google will clear the browser warning remain unverified.
+
+---
+
 # Registration-free public demo — 2026-12-09
 
 **Implemented and Verified (local build):** Removed the demo account, signup, sign-in, password reset, mock email, and sync screens from the runnable prototype. An artifact check passed on the repository-path production build, including the existing `/hifi/` entry point; all 66 regression tests passed. The study, planning, progress, companion, and local activity storage use the same core app and storage logic.

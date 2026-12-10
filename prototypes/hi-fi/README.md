@@ -1,3 +1,7 @@
+# Browser-local public prototype — 2026-12-10
+
+Setup identifies Move More as an SI 684 student project and asks for movement preferences. The simulated device connection has been retired. Personal Center offers optional display customization, local JSON backups, and classroom demo controls. See [project status](../../PROJECT_STATUS.md) for verification.
+
 # Registration-free public demo — 2026-12-09
 
 The course demo continues to feature study, exercise planning, progress, and the optional companion. The simulated account, credential, password-reset, mock email, and sync interfaces are no longer part of the runnable app. The earlier iteration descriptions below are retained as stage history.

@@ -24,6 +24,11 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
+.site-introduction {
+  max-width: 34rem;
+  margin: 3rem auto;
+  padding: 0 1.25rem;
+}
 button,
 input,
 select {

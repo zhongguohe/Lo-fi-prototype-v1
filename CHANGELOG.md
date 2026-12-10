@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 — Clarify and harden the public prototype
+
+- Identified the course project on entry, removed the setup name prompt, and retired the simulated device connection. Optional display customization and classroom demo controls remain in Personal Center.
+- Added a production Content Security Policy that blocks network connections and form submissions. Extended the public artifact check to catch the retired device UI.
+- Passed 66 automated tests, the Pages build, and a Chromium walkthrough including study and exercise flows and a version 1 JSON backup round trip.
+
 ## 2026-12-09 — Make the public Hi-fi demo registration-free
 
 - Removed mock credential, reset email, account, and sync screens from the runnable prototype while keeping local activity and the existing GitHub Pages paths.

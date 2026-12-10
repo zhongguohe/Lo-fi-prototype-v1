@@ -1,3 +1,7 @@
+# Browser-local public prototype — 2026-12-10
+
+Setup asks for movement preferences only. An optional display nickname and avatar are available later under Personal Center → Personalize Display. Personal Center also has separate controls for JSON backups and classroom demo data. The public prototype displays its SI 684 course context on first visit.
+
 # Registration-free public demo — 2026-12-09
 
 Personal Center continues to expose local preferences and data management. Retired `/account*` hash routes use the existing fallback to setup (new browsers) or Home (initialized browsers). Earlier simulated account documentation below is retained as stage history.

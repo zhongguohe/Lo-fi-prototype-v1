@@ -53,7 +53,7 @@ These are implementation walkthroughs. They are not evidence from classroom part
 - History filters All / Study Breaks / Planned Exercise and sorts by date; Add Manual Record opens P13 new mode. Explicit Save confirms that self-reported record.
 - Edit Cancel restores the saved record. Record identity is preserved on Save, so its old contribution is replaced.
 - Pet can be re-enabled on P14 or Personal Center; both use the same preference and preserve cumulative data.
-- Device & Data → Prototype data controls → Preview Next Day advances the displayed date only. No new record is created and accumulated points stay. Return to Today's Date reverses the preview offset.
+- Personal Center → Prototype Data Controls → Preview and sample data → Preview Next Day advances the displayed date only. No new record is created and accumulated points stay. Return to Today's Date reverses the preview offset.
 - Reset to Empty Start and Reload Sample Data are explicit prototype-only destructive resets with confirmation; they are not ordinary pet-off behavior.
 
 **Completion state:** corrected record totals or updated display preference; history and ordinary progress remain available.

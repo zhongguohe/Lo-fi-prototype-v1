@@ -1,4 +1,4 @@
-// Fail deployment if the retired account simulations reappear in public output.
+// Fail deployment if retired account or device simulations reappear in public output.
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
@@ -7,6 +7,7 @@ const forbidden = [
   ["retired account routes", /\/account(?:\/|["'#?])/i],
   ["credential fields", /type\s*[:=]\s*["'](?:email|password)["']/i],
   ["mock account, credential or sync UI", /demo-password|demo-new-password|sign in to demo|demo account|mock-email|signout-review|password-visibility|create demo profile|sync scenarios|demo reset email preview|preview reset email|preview password reset/i],
+  ["simulated device connection", /demo device (?:connection|connected)/i],
 ];
 
 async function* filesIn(dir) {
@@ -32,4 +33,5 @@ if (!checked) {
   console.error("No public build files were found.");
   process.exitCode = 1;
 }
-if (!process.exitCode) console.log(`Checked ${checked} public files: no retired account UI or credential fields.`);
+if (!process.exitCode)
+  console.log(`Checked ${checked} public files for retired account and device UI.`);

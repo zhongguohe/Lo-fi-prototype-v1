@@ -605,8 +605,8 @@ function App() {
                 {(state.records.some((r) => r.id.startsWith("sample-")) ||
                   state.plans.some((p) => p.id.startsWith("sample-"))) && (
                   <p className="sample-banner">
-                    Sample data included · Reset in Personal Center → Device &
-                    Data
+                    Sample data included · Reset in Personal Center →
+                    Prototype Data Controls
                   </p>
                 )}
                 {problem?.kind === "unavailable" && (
@@ -913,7 +913,7 @@ function Setup() {
         <p className="subtle">
           {
             [
-              "Set a study rhythm that leaves room to move. No sign-in needed.",
+              "Move More is a University of Michigan SI 684 student project. No account is needed. Your activity and preferences stay in this browser.",
               "Choose a manageable goal and the company you'd like along the way.",
               "Here's your starting point. You can adjust everything later.",
             ][step]
@@ -936,15 +936,6 @@ function Setup() {
       >
         {step === 0 && (
           <>
-            <Field label="What should we call you?">
-              <input
-                autoComplete="nickname"
-                maxLength={30}
-                placeholder="Your name (optional)"
-                value={d.nickname === "Student" ? "" : d.nickname}
-                onChange={(e) => setD({ ...d, nickname: e.target.value })}
-              />
-            </Field>
             <div className="rhythm-preview">
               <BookOpen size={22} />
               <span>
@@ -1014,7 +1005,6 @@ function Setup() {
               <MovementArt />
             </div>
             <Card title="Your starting rhythm">
-              <Row label="Name" value={d.nickname.trim() || "Student"} />
               <Row
                 label="Study / break"
                 value={`${d.interval} / ${d.duration} min`}
@@ -2734,9 +2724,12 @@ function Personal() {
   return (
     <>
       <Card title="About this prototype">
-        <p className="hint">No sign-in is needed. Activity and preferences stay in this browser.</p>
+        <p className="hint">
+          A University of Michigan SI 684 student project. Your activity and
+          preferences stay in this browser.
+        </p>
       </Card>
-      <Card title="Profile">
+      <Card title="Your Display">
         <div className="profile">
           <span className="avatar large">
             {state.prefs.avatar === "icon" ? (
@@ -2751,7 +2744,7 @@ function Personal() {
           </div>
         </div>
         <Button secondary onClick={() => setModal({ type: "profile" })}>
-          Edit Profile
+          Personalize Display
         </Button>
       </Card>
       <Card title="Weekly Exercise Goal">
@@ -2826,12 +2819,10 @@ function Personal() {
         </Button>
         <ImportBackup />
       </Card>
-      <Card title="Device & Data Information">
-        <p>
-          {state.prefs.device ? "Demo device connected" : "No device connected"}
-        </p>
-        <Button secondary onClick={() => setModal({ type: "device" })}>
-          Device & Data
+      <Card title="Classroom Demo">
+        <p className="hint">Preview another day or load sample data.</p>
+        <Button secondary onClick={() => setModal({ type: "prototype-data" })}>
+          Prototype Data Controls
         </Button>
       </Card>
       <LinkButton secondary to="/history">
@@ -2862,7 +2853,11 @@ function Modal() {
   } = useApp();
   const [d, setD] = useState(() =>
     m.type === "profile"
-      ? { nickname: state.prefs.nickname, avatar: state.prefs.avatar }
+      ? {
+          nickname:
+            state.prefs.nickname === "Student" ? "" : state.prefs.nickname,
+          avatar: state.prefs.avatar,
+        }
       : m.type === "goal"
         ? { value: goal, when: "next" }
         : m.type === "reschedule"
@@ -2891,9 +2886,9 @@ function Modal() {
     discard: "Discard this activity?",
     "leave-activity": "Leave this activity?",
     "end-study": "End study session?",
-    profile: "Edit Profile",
+    profile: "Personalize Display",
     goal: "Edit Weekly Goal",
-    device: "Device & Data",
+    "prototype-data": "Prototype Data Controls",
     help: "Help / About",
     reset: "Reset to an empty start?",
     examples: "Load sample data?",
@@ -3319,20 +3314,22 @@ function Modal() {
           <Form
             onSubmit={(e) => {
               e.preventDefault();
-              patchPrefs({ nickname: d.nickname.trim(), avatar: d.avatar });
+              patchPrefs({
+                nickname: d.nickname.trim() || "Student",
+                avatar: d.avatar,
+              });
               close();
             }}
           >
-            <Field label="Nickname">
+            <Field label="Display nickname (optional)">
               <input
-                autoComplete="nickname"
-                required
-                pattern=".*\S.*"
+                autoComplete="off"
                 maxLength={30}
-                value={d.nickname || ""}
+                value={d.nickname}
                 onChange={(e) => setD({ ...d, nickname: e.target.value })}
               />
             </Field>
+            <p className="hint">Your nickname stays in this browser.</p>
             <Field label="Avatar">
               <select
                 value={d.avatar}
@@ -3389,24 +3386,10 @@ function Modal() {
             </Button>
           </Form>
         )}
-        {m.type === "device" && (
+        {m.type === "prototype-data" && (
           <>
-            <p>
-              No real device, permission request, or health data connection is
-              used. Records are stored in this browser only.
-            </p>
-            <Toggle
-              label="Demo Device Connection"
-              checked={state.prefs.device}
-              onChange={(v) => patchPrefs({ device: v })}
-            />
-            <p className="hint">
-              Turning this off stops future demo connection use. It does not
-              delete existing self-reported records. No automatic import is
-              implemented.
-            </p>
             <details className="demo">
-              <summary>Prototype data controls</summary>
+              <summary>Preview and sample data</summary>
               <p>For classroom testing. These controls do not earn points.</p>
               <Button
                 secondary
@@ -3474,9 +3457,8 @@ function Modal() {
               never erase your records.
             </p>
             <p className="hint">
-              No login, push notifications, sensors, sync, or backend. Timer
-              controls and device settings are simulations. Local browser
-              storage keeps your saved data.
+              Your data stays in this browser. The Demo menu lets you preview
+              timers and reminders for a classroom walkthrough.
             </p>
             <Button onClick={close}>Done</Button>
           </>
