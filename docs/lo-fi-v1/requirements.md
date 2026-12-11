@@ -1,6 +1,6 @@
 # Lo-fi V1 requirements baseline
 
-This is a durable summary of the user's supplied V1 implementation instructions, not a claim that all possible future features were developed. Consult PROJECT_STATUS for actual verification and exceptions. Original source text is preserved under `docs/original-documents/`.
+This is a durable summary of the user's supplied V1 implementation instructions, not a claim that all possible future features were developed. Consult PROJECT_STATUS for actual verification and exceptions. English copies of the source documents and links to the originals are available under `docs/original-documents/`.
 
 ## Purpose and priorities
 

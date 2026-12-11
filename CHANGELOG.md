@@ -1,5 +1,9 @@
 # Changelog
 
+## English documentation update
+
+- Translated the Lo-fi and Hi-fi guides, historical flow diagrams, visual review, and Word design documents on `main`. The source provenance page links to the original material.
+
 ## 2026-12-10 — Clarify and harden the public prototype
 
 - Identified the course project on entry, removed the setup name prompt, and retired the simulated device connection. Optional display customization and classroom demo controls remain in Personal Center.

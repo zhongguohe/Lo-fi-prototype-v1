@@ -16,7 +16,7 @@ The course demo continues to feature study, exercise planning, progress, and the
 
 # Current iteration04 — interactive demo scope
 
-[Account and sync simulation: implementation/verification](iteration-04.md). The user does not need these features connected to real services. Prior activity UI and browser persistence remain functional. [中文演示步骤](../../docs/hi-fi/demo-walkthrough-zh.md).
+[Account and sync simulation: implementation/verification](iteration-04.md). The user does not need these features connected to real services. Prior activity UI and browser persistence remain functional. [Demo walkthrough](../../docs/hi-fi/demo-walkthrough-zh.md).
 
 ---
 

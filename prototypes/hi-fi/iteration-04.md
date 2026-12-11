@@ -37,4 +37,4 @@ This deliverable is a complete clickable high-fidelity prototype for these accou
 
 `outputs/MoveMore-HiFi-Iteration04.zip` includes runnable source, retained documentation and tests. The existing source-only allowlist excludes dependencies, builds, local activity/session data and credentials. CRC/per-file hash checks are run when packaging. Fresh extraction passed `npm ci`, all 54 tests and the production build on 2026-12-04. CRC and per-file SHA-256 checks passed.
 
-[Chinese demo walkthrough](../../docs/hi-fi/demo-walkthrough-zh.md).
+[Demo walkthrough](../../docs/hi-fi/demo-walkthrough-zh.md).

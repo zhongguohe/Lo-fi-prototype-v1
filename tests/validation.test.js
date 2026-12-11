@@ -16,7 +16,7 @@ test("required select errors use English regardless of browser locale", () => {
         tagName: "SELECT",
         required: true,
         validity: { valueMissing: true },
-        validationMessage: "请选择一项",
+        validationMessage: "Veuillez sélectionner une option.",
       }),
     ),
     "Please choose an option.",

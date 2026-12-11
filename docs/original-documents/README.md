@@ -1,11 +1,9 @@
 # Original document provenance
 
-Three original DOCX files were supplied by the user earlier in this project. They were not in the project root when maintenance began, but still existed at the previously provided Downloads paths. On 2026-11-07 they were copied here unchanged, retaining their filenames. Originals remain at their original locations. Byte counts and SHA-256 hashes are recorded in `source-manifest.json`.
+The team copied the three supplied Word documents into this repository on November 7, 2026. The [pinned source revision](https://github.com/zhongguohe/Lo-fi-prototype-v1/tree/0da256151231c97a59629f1a79c9b0680d3c1415/docs/original-documents) retains the original files and names.
 
-- `SI684 Lo-fi v1｜信息架构与用户流程（中文版） (2).docx`: source information architecture, flows, page/state/dialog inventory, Personal Center rules, classroom-task guidance.
-- `Design project problem statement.docx`: problem, target population, two behaviors, proposed components, and evaluation framing.
-- `draft_SI684_Causal_Diagrams.docx`: causal hypotheses, draft notes, references, and future questions; not proof of effectiveness or blanket authority to implement every suggestion.
+- [Information Architecture and User Flows](SI684_Lo-fi_V1_Information_Architecture_and_User_Flows.docx) covers the screens, states, dialogs, Personal Center, and classroom tasks. The English copy includes translations of all four diagrams.
+- [Design project problem statement](Design%20project%20problem%20statement.docx) describes the problem, target population, target behaviors, components, and evaluation. The supplied document was already in English.
+- [Causal diagrams draft](draft_SI684_Causal_Diagrams.docx) records design hypotheses, draft notes, references, and questions. The team notes are translated. The original figures were already in English.
 
-`extracts/` preserves the previously read paragraph-text Markdown conversions. The originals retain embedded diagrams and document metadata; the extracts are not a faithful visual render. The maintainer read the text sources, not an independent new analysis of the embedded diagram images. The top-level `docs/problem-statement.md` and `docs/causal-diagrams.md` remain unchanged for compatibility.
-
-The current implementation's [IA](../information-architecture.md), [flows](../user-flows.md), and [decisions](../design-decisions.md) record scope overrides and differences. No missing originals are claimed: all three named files were found and copied. No participant dataset, raw interview notes, or completed walkthrough video was supplied for this archive.
+The [source manifest](source-manifest.json) records file sizes and SHA-256 hashes for the copies and their originals. The [text extracts](extracts/) provide the paragraph text in English. See the current [information architecture](../information-architecture.md), [user flows](../user-flows.md), and [design decisions](../design-decisions.md) for implementation details and differences from the source proposals.

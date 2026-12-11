@@ -10,7 +10,7 @@ Read the repository's `AGENTS.md` and current status before reviewing code. This
 
 ## Review materials
 
-- `user-flow-baseline-zh.md`: Chinese team guide, 12 primary walkthrough tasks, 14 detailed diagrams, and 61 optional investigation cases.
+- `user-flow-baseline-zh.md`: Team guide, 12 primary walkthrough tasks, 14 detailed diagrams, and 61 optional investigation cases.
 - `user-flow-review-zh.html`: generated view with navigation, zoom, and diagram source. Regenerate using `python scripts/build-flow-review.py` after changing the Markdown.
 - `F00`–`F13`: flow identifiers; `F05-12` is a specific step. Preserve existing identifiers when updating a flow.
 - `Txx.yy`: detailed walkthrough case identifiers, not executed test results.
@@ -32,7 +32,7 @@ For code changes, follow repository-required tests and build checks, then inspec
 
 ## Reporting
 
-For teammates, describe the user-visible problem, changed behavior, verification path, and remaining limitations in concise Chinese. Technical details may be recorded separately in English using this structure:
+For teammates, briefly describe the user-visible problem, changed behavior, verification path, and remaining limitations in English. Use this structure for technical details.
 
 ```text
 Change:

@@ -1,505 +1,505 @@
-# Lo-fi v2 协作说明与用户流程（中文版）
+# Lo-fi V2 Collaboration Guide and V1 User Flow Baseline
 
-基线：2026-11-20，`Valen_branch`，产品代码提交 `c22e7a8`。这是当前 v1 的实际行为基线，用于后续 v2 变更对照；不是拟议修复后的理想流程。没有新增功能、真实用户研究或修改产品代码。
+Baseline for November 20, 2026, on `Valen_branch` at product commit `c22e7a8`. This guide records how V1 behaved before the proposed V2 fixes. It documents the prototype as it existed then and includes no new features or participant research.
 
-## 协作背景与分工
+## Collaboration and Review
 
-本次工作基于共同仓库中已有的 v1 原型，在 `Valen_branch` 上完成 lo-fi v2 作业的修改。分支提交后，组员检查更新内容并进行用户任务走查，再按小组约定合并。
+The team uses the existing V1 prototype in the shared repository to prepare the Lo-fi V2 assignment on `Valen_branch`. After the work is committed to the branch, teammates review the changes and walk through user tasks before merging according to the group's agreement.
 
-代码审查由负责的组员及其 agent 完成。用户任务走查主要检查流程是否连贯、操作结果是否符合预期，以及活动记录和进度是否一致。组员优先检查本次修改涉及的任务，并完整体验一次学习休息和计划运动流程；61项详细检查作为进一步排查的参考。
+The teammates responsible for review and their agents inspect the code. During the walkthrough, check that flows are coherent, actions produce the expected outcomes, and activity records agree with progress totals. First check tasks affected by the changes, then complete one study break and one planned exercise from beginning to end. The 61 detailed cases support further investigation.
 
-下方流程图记录修改前的 v1；任务表列出预期结果，其中部分仍对应已知问题。v2实施后，更新说明将列出实际改动和重点复查任务。
+The diagrams describe V1 before the changes. The task table lists expected outcomes, including some affected by known issues. The V2 change notes will identify the implemented changes and the tasks to recheck.
 
-## 主要走查任务
+## Primary Walkthrough Tasks
 
-获取 `Valen_branch` 的最新代码并启动本地网页，确认当前分支和提交版本。走查可使用示例数据或自建测试记录；重置前确认本地数据可以清除。环境准备可交由各自的 agent 完成。
+Get the latest code from `Valen_branch`, run the site locally, and confirm the branch and commit. Use sample data or create test records. Before using reset, make sure the local test data can be cleared. Teammates can ask their agents to prepare their own environments.
 
-| 用户任务 | 操作步骤 | 预期结果 |
+| User task | Steps | Expected result |
 |---|---|---|
-| 1. 完成首次设置 | 设置学习和运动偏好，选择是否显示宠物，点击 Save & Continue | 进入首页；再次打开时保留设置 |
-| 2. 完成学习休息 | 首页 → Study → Start Studying；展开 Prototype time controls → Simulate Next Reminder → Start Break → Start Activity → Finish Activity → Save Activity | 提醒、活动和确认页面衔接正常；保存后才计入休息记录 |
-| 3. 延后休息提醒 | 提醒出现时选择 Remind Later，再选5或10分钟 | 返回学习页并显示新的提醒时间；延后操作不计为活动 |
-| 4. 暂停与恢复 | 分别操作 Pause Study／Resume Study 和 Pause Reminders／Resume Reminders | 暂停学习会停止学习计时；仅暂停提醒时学习计时继续 |
-| 5. 创建运动计划 | Exercise → Create Exercise Plan → 填写活动和时间 → Next → 填写备用活动 → Save Plan | 计划保存并显示在列表中；创建计划不增加运动分钟 |
-| 6. 返回修改备用方案 | 填写备用活动后返回上一步，再点击 Next；分别检查顶部和页面内的 Back | 两种返回方式均保留已输入内容 |
-| 7. 调整受阻的运动计划 | 计划详情 → I Can't Do This Now；分别操作 Use Backup、Reschedule，以及取消或确认 Skip | 备用活动可以执行；改期更新计划时间；跳过不扣除历史进度，也不计为完成 |
-| 8. 连续完成不同活动 | 保存活动 → View Progress → 进入另一项运动并开始 | 正常进入新活动，不返回上一条活动的保存页面 |
-| 9. 更正活动记录 | Progress → View Activity History → 记录 → Edit → 修改时长 → Save；另检查取消编辑 | 统计按更正后的记录更新，无重复计分；取消保留原记录 |
-| 10. 检查日期限制 | 补录实际活动时选择未来日期；运动改期时选择过去时间 | 未来活动不计为已完成；过去的计划时间有明确提示或限制 |
-| 11. 查看进度与切换宠物 | 查看两类活动的进度；在宠物页关闭后重新开启 | 两类活动分别统计，数字含义明确；宠物开关不影响记录和累计进度 |
-| 12. 调整目标与检查导航 | 调整周目标，检查其生效时间；检查页面返回、取消与切换 | 目标按所选时间生效；操作无阻断、意外输入丢失或结果不一致 |
+| 1. Complete Initial Setup | Set study and exercise preferences, decide whether to show the pet, then select Save & Continue. | Home opens. The preferences are saved when the site reopens. |
+| 2. Complete a study break | Home → Study → Start Studying. Expand Prototype time controls → Simulate Next Reminder → Start Break → Start Activity → Finish Activity → Save Activity. | The reminder, activity, and confirmation screens follow in order. The break is counted after it is saved. |
+| 3. Delay a break reminder | When the reminder appears, select Remind Later and choose 5 or 10 minutes. | Study opens with the new reminder time. Delaying a reminder earns no activity credit. |
+| 4. Pause and resume | Try Pause Study and Resume Study, then Pause Reminders and Resume Reminders. | Pausing study stops the study timer. Pausing reminders alone keeps the study timer running. |
+| 5. Create an exercise plan | Exercise → Create Exercise Plan → enter the activity and schedule → Next → enter a backup activity → Save Plan. | The plan appears in the list. Creating it adds no exercise minutes. |
+| 6. Go back to edit a backup | Enter a backup, go back, then select Next. Test both the header and in-page Back buttons. | Both Back controls preserve the entered values. |
+| 7. Handle a disrupted exercise plan | From Plan Details, select I Can't Do This Now. Try Use Backup, Reschedule, and canceling or confirming Skip. | The backup can be started. Rescheduling updates the time. Skipping preserves past progress and earns no completion credit. |
+| 8. Complete two different activities in succession | Save Activity → View Progress → open and start another exercise. | The new activity opens. |
+| 9. Correct an activity record | Progress → View Activity History → open a record → Edit → change the duration → Save. Also try canceling the edit. | Totals reflect the corrected record once. Cancel preserves the original. |
+| 10. Check date limits | Enter a future date for a completed activity. Try a past time when rescheduling exercise. | Future activity earns no completion credit. Past plan times show a clear warning or are blocked. |
+| 11. Review progress and toggle the pet | Review both activity totals. Turn off the pet on its page, then turn it back on. | The activity totals are separate and understandable. The pet setting leaves records and cumulative progress intact. |
+| 12. Change a goal and check navigation | Adjust the weekly goal and verify when it takes effect. Check Back, Cancel, and navigation between pages. | The goal takes effect at the selected time. Navigation works, draft values behave as expected, and results remain consistent. |
 
-走查范围以本次修改为主，并保留两条核心流程的完整检查。可使用模拟时间控件缩短等待；模拟操作仅用于检查原型交互，不作为真实活动完成的证据。
+Focus on this iteration's changes and include a complete walkthrough of each core flow. Simulated time can shorten the wait during testing. Simulating time checks the interaction without providing evidence of real activity.
 
-## 问题反馈格式
+## Issue Report Format
 
-反馈应包含用户任务、操作路径、实际结果和预期结果。必要时附截图，便于复现和定位。
-
-```text
-用户任务：保存休息后开始另一项运动。
-操作路径：Save Activity → View Progress → Exercise → 计划详情 → Start Activity。
-实际结果：返回上一条活动的保存页面。
-预期结果：进入所选运动。
-截图及补充：……
-```
-
-## 变更说明格式
-
-变更说明应交代原问题、调整后的行为和复查方式。以下为拟议修复的说明示例，尚未实施：
+Include the user task, the steps taken, the actual result, and the expected result. Add a screenshot when it helps someone reproduce the issue.
 
 ```text
-改动内容：修复已保存活动阻挡下一项活动的问题。
-原有行为：保存后查看进度，再开始运动时会返回旧的保存页面。
-调整后行为：可以进入新运动，上一条记录保留且只计入一次。
-复查路径：保存休息 → 查看进度 → 打开运动计划 → 开始运动。
-验证状态：待实施及复查。
+User task — Start another exercise after saving a study break.
+Steps — Save Activity → View Progress → Exercise → Plan Details → Start Activity.
+Actual result — The previous activity's saved screen opens.
+Expected result — The selected exercise opens.
+Screenshot and notes —
 ```
 
-完整流程图用于核对行为和追踪修改位置。流程编号与详细检查项供记录维护和进一步排查使用；英文技术交接另见 `agent-review-notes-en.md`。
+## Change Description Format
 
-## 流程图阅读说明
+Describe the original issue, the new behavior, and how to recheck it. This example describes a proposed fix at the baseline stage.
 
-- 先看 F00–F01 理解入口，再看 F02–F07 的学习和运动，最后看 F08–F13 的反馈、设置及异常处理。
-- 每个节点含稳定编号，如 `F05-08`。后续修改保留原编号，新分支追加编号；不要为了排版重排编号。
-- 方框：页面、操作或状态；菱形：条件或选择；双框：调用另一张流程图。红色且写有“问题”的节点表示现状缺陷，不能当作预期验收结果。
-- 图按操作与状态变化拆分。同一页面的每个输入字段在说明中列全；共享活动、确认和验证只画一次，通过跨图入口复用。
-- 来源为 `src/App.jsx`、`src/model.js`、`src/Form.jsx`、`src/validation.js` 和项目说明。除单独标注的 11/18 audit 复现外，其余分支为源码核对，尚未全部重新进行浏览器验证。
-- 应用界面保留英文；这里用中文解释，关键按钮附英文便于定位。`P01–P15` 为原页面编号，`Fxx` 为流程编号，`Txx.yy` 为走查用例。
+```text
+Change — Fix the saved activity that blocks the next activity.
+Before — After saving and viewing progress, starting exercise opens the previous saved screen.
+After — The new exercise opens. The previous record is preserved and counts once.
+Recheck — Save a break → view progress → open an exercise plan → start the exercise.
+Verification status — Implementation and verification pending.
+```
 
-## F00｜首次进入、初始化与设置
+Use the full diagrams to check behavior and locate changes. The flow IDs and detailed cases help track changes and investigate issues. See `agent-review-notes-en.md` for the technical handoff.
 
-入口：第一次打开网站，或明确重置后。输出：保存偏好并进入首页。没有注册、登录、真实设备授权。
+## How to Read the Diagrams
+
+- Start with F00–F01 for entry points, continue to F02–F07 for study and exercise, and use F08–F13 for feedback, settings, and error handling.
+- Each node has a stable ID such as `F05-08`. Keep existing IDs when making changes and assign new IDs to new branches.
+- A box represents a screen, action, or state. A diamond represents a decision. A double box links to another flow. Red nodes labeled **Issue** mark known defects in the baseline.
+- The diagrams are organized around actions and state changes. Screen fields are listed in the notes. Other flows reuse the shared activity, confirmation, and validation diagrams.
+- Sources include `src/App.jsx`, `src/model.js`, `src/Form.jsx`, `src/validation.js`, and the project documentation. The November 18 audit reproductions are identified separately. The other branches were checked in the source and await a full browser walkthrough.
+- Button labels follow the English interface. `P01–P15` are screen IDs, `Fxx` are flow IDs, and `Txx.yy` are walkthrough case IDs.
+
+## F00 — First Visit, Initialization, and Setup
+
+This flow starts when a user opens the site for the first time or confirms a reset. It saves preferences and opens Home. V1 has no registration, sign-in, or live device authorization.
 
 ```mermaid
 flowchart TD
-  f00a["F00-01 打开网站"] --> f00b{"F00-02 本地数据可读取且基础结构符合版本1？"}
-  f00b -->|"是"| f00c["F00-03 恢复设置、计划、记录、学习与活动状态"]
-  f00b -->|"否或读取失败"| f00d["F00-04 加载默认示例数据，setup为未完成"]
-  f00c --> f00e{"F00-05 已完成首次设置？"}
+  f00a["F00-01 Open the site"] --> f00b{"F00-02 Can the local data be read and does it have the version 1 structure?"}
+  f00b -->|"Yes"| f00c["F00-03 Restore preferences, plans, records, and study and activity state"]
+  f00b -->|"No or read failure"| f00d["F00-04 Load the default sample data with setup incomplete"]
+  f00c --> f00e{"F00-05 Is Initial Setup complete?"}
   f00d --> f00e
-  f00e -->|"是"| f00h[["F00-08 首页或当前有效路由，见F01"]]
-  f00e -->|"否"| f00f["F00-06 P01 设置间隔、休息、活动、周目标及宠物选择"]
-  f00f --> f00g[["F00-07 Save & Continue，经F13验证"]]
-  f00g -->|"有效"| f00i["F00-09 保存偏好和初始提醒倒计时，不新增活动积分"]
+  f00e -->|"Yes"| f00h[["F00-08 Open Home or the current valid route. See F01."]]
+  f00e -->|"No"| f00f["F00-06 P01 Set the study interval, break length, activity, weekly goal, and pet preference"]
+  f00f --> f00g[["F00-07 Save & Continue. Validate in F13."]]
+  f00g -->|"Valid"| f00i["F00-09 Save preferences and the initial reminder countdown with zero activity credit"]
   f00i --> f00h
-  f00g -->|"无效"| f00f
+  f00g -->|"Invalid"| f00f
 ```
 
-字段：学习间隔1–180分钟；休息1–60分钟；活动四选一（Short walk／Stretching／Walk to get water／Gentle movement）；周目标1–3000分钟；宠物必须明确选 Yes 或 No。默认45分钟学习、3分钟休息、60分钟周目标均为原型设定。默认示例为3分钟休息、20分钟中等强度运动和一项待执行计划；Empty Reset 则没有这些示例。手动访问 `/setup` 仍会显示设置表单，并要求重新选择宠物。
+Study interval is 1–180 minutes. Break duration is 1–60 minutes. Choose **Short walk**, **Stretching**, **Walk to get water**, or **Gentle movement**. The weekly goal is 1–3,000 minutes. Choose **Yes** or **No** for the pet. The prototype defaults are 45 study minutes, a 3-minute break, and a 60-minute weekly goal. Sample data includes one 3-minute break, 20 minutes of moderate exercise, and one pending plan. **Empty Reset** starts without those samples. Visiting `/setup` directly still opens the form and requires a new pet choice.
 
-## F01｜首页入口与全局导航
+## F01 — Home and Global Navigation
 
 ```mermaid
 flowchart TD
-  f01a["F01-01 P02 首页"] --> f01b["F01-02 查看今日休息、本周运动、累计点数"]
-  f01a --> f01c{"F01-03 是否有活动待继续？"}
-  f01c -->|"有，ready/running/paused"| f01d[["F01-04 Return to Activity，进入F04"]]
-  f01c -->|"有，pending/saved"| f01e[["F01-05 返回确认或保存反馈，进入F05"]]
-  f01c -->|"无"| f01f["F01-06 不显示活动继续卡"]
-  f01a --> f01g[["F01-07 Start Studying或View Study Session，进入F02"]]
-  f01a --> f01h{"F01-08 是否有待执行运动？"}
-  f01h -->|"有"| f01i[["F01-09 View Exercise Plan，进入F07"]]
-  f01h -->|"无"| f01j[["F01-10 Create Exercise Plan，进入F06"]]
-  f01a --> f01k[["F01-11 View Progress，进入F08"]]
-  f01a --> f01l[["F01-12 顶部头像，进入个人中心F10"]]
-  f01a --> f01m["F01-13 底部Home、Study、Exercise、Progress"]
+  f01a["F01-01 P02 Home"] --> f01b["F01-02 View today's study breaks, this week's exercise, and cumulative points"]
+  f01a --> f01c{"F01-03 Is there an activity to resume?"}
+  f01c -->|"Yes, ready/running/paused"| f01d[["F01-04 Return to Activity. Go to F04."]]
+  f01c -->|"Yes, pending/saved"| f01e[["F01-05 Return to confirmation or the saved screen. Go to F05."]]
+  f01c -->|"No"| f01f["F01-06 Hide the return-to-activity card"]
+  f01a --> f01g[["F01-07 Start Studying or View Study Session. Go to F02."]]
+  f01a --> f01h{"F01-08 Is there a pending exercise plan?"}
+  f01h -->|"Yes"| f01i[["F01-09 View Exercise Plan. Go to F07."]]
+  f01h -->|"No"| f01j[["F01-10 Create Exercise Plan. Go to F06."]]
+  f01a --> f01k[["F01-11 View Progress. Go to F08."]]
+  f01a --> f01l[["F01-12 Select the header avatar to open Personal Center. Go to F10."]]
+  f01a --> f01m["F01-13 Bottom navigation for Home, Study, Exercise, and Progress"]
   f01m --> f01g
-  f01m --> f01n[["F01-14 Exercise计划列表，进入F07"]]
+  f01m --> f01n[["F01-14 Open the Exercise plan list. Go to F07."]]
   f01m --> f01k
 ```
 
-说明：首页 Start Studying 当前只导航到学习页，仍需再次按 Start Studying。待执行计划按日期和时间排序，包含 Planned、Rescheduled、In Progress；没有独立逾期分组。今日没有记录时，显示空状态或“之前的进度仍保留”。Setup、Activity、Confirmation 隐藏底部导航；活动页头像不会直接打开个人中心，见F12。
+On V1 Home, **Start Studying** opens Study. Select **Start Studying** there to start the timer. Pending plans are ordered by date and time and include **Planned**, **Rescheduled**, and **In Progress**. V1 has no separate overdue group. With no records today, Home shows an empty state or explains that earlier progress is saved. Setup, Activity, and Confirmation hide the bottom navigation. The avatar on Activity follows the leave-activity flow in F12.
 
-## F02｜学习设置、开始、暂停、继续与结束
+## F02 — Study Settings, Starting, Pausing, Resuming, and Ending
 
 ```mermaid
 flowchart TD
-  f02a["F02-01 P04 学习页"] --> f02b{"F02-02 当前学习状态？"}
-  f02b -->|"idle"| f02c["F02-03 Start Studying，开始学习并设置新提醒间隔"]
-  f02b -->|"studying"| f02d["F02-04 Pause Study，冻结学习与提醒计时"]
-  f02d --> f02e["F02-05 Resume Study，继续两个计时"]
+  f02a["F02-01 P04 Study"] --> f02b{"F02-02 What is the current study state?"}
+  f02b -->|"idle"| f02c["F02-03 Start Studying. Begin study and set a new reminder interval."]
+  f02b -->|"studying"| f02d["F02-04 Pause Study. Freeze both the study timer and reminder countdown."]
+  f02d --> f02e["F02-05 Resume Study. Continue both timers."]
   f02b -->|"paused"| f02e
-  f02b -->|"on-break"| f02f[["F02-06 Return to Break，按活动状态进入F04或F05"]]
-  f02c --> f02g[["F02-07 提醒计时与选择，见F03"]]
+  f02b -->|"on-break"| f02f[["F02-06 Return to Break. Use the activity state to open F04 or F05."]]
+  f02c --> f02g[["F02-07 Reminder timing and choices. See F03."]]
   f02e --> f02g
-  f02a --> f02h["F02-08 Break Settings，P03修改间隔、时长、活动"]
-  f02h --> f02i{"F02-09 保存还是取消？"}
-  f02i -->|"Save，有效"| f02j["F02-10 保存偏好，重置提醒间隔，提醒状态设为on"]
-  f02i -->|"Cancel或顶部Back"| f02a
-  f02i -->|"无效"| f02h
+  f02a --> f02h["F02-08 Break Settings. In P03, edit the interval, duration, and activity."]
+  f02h --> f02i{"F02-09 Save or cancel?"}
+  f02i -->|"Save with valid values"| f02j["F02-10 Save preferences, reset the interval, and set the reminder state to on"]
+  f02i -->|"Cancel or header Back"| f02a
+  f02i -->|"Invalid"| f02h
   f02j --> f02a
-  f02a -->|"非idle时End Study Session"| f02k{"F02-11 结束确认"}
-  f02k -->|"Cancel或关闭"| f02a
-  f02k -->|"确认且无未保存休息"| f02l["F02-12 学习归idle、计时清零、保留已存记录，回首页"]
-  f02k -->|"存在未保存休息"| f02m[["F02-13 转丢弃确认，见F04；丢弃后回暂停学习，需再次结束"]]
+  f02a -->|"End Study Session while active"| f02k{"F02-11 Confirm ending the session"}
+  f02k -->|"Cancel or close"| f02a
+  f02k -->|"Confirm with no unsaved break"| f02l["F02-12 Return to idle, reset the timer, keep saved records, and open Home"]
+  f02k -->|"Unsaved break exists"| f02m[["F02-13 Confirm discard in F04. Discarding returns to paused Study. End the session again."]]
 ```
 
-注意：学习暂停与提醒暂停不同。编辑设置后保存会重新开启本次提醒状态并重置间隔；全局通知开关仍单独生效。学习计时按前台 interval 增加，不补算关闭页面或后台节流的真实经过时间。已有其他类型活动时，结束学习不会自动删除那项活动。
+Pausing study freezes both timers. Pausing reminders leaves study timing active. Saving Break Settings resets the interval and sets reminders to on for the session. The global reminder setting still applies. V1 updates study time using a foreground interval and can miss elapsed time while closed or throttled in the background. Ending study leaves an existing non-study activity intact.
 
-## F03｜休息提醒、延后、暂停与恢复提醒
+## F03 — Break Reminders, Delaying, Pausing, and Resuming
 
 ```mermaid
 flowchart TD
-  f03a["F03-01 学习运行，倒计时到0"] --> f03b{"F03-02 提醒on、全局开、无活动、无弹窗且不在设置页？"}
-  f03b -->|"否"| f03c["F03-03 暂不弹窗，条件满足时重新检查"]
+  f03a["F03-01 Study is running and the countdown reaches zero"] --> f03b{"F03-02 Are reminders on globally and for this session, with no activity or dialog open, and is the user outside Settings?"}
+  f03b -->|"No"| f03c["F03-03 Hold the dialog and recheck when conditions are met"]
   f03c --> f03b
-  f03b -->|"是"| f03d["F03-04 Time for a study break弹窗"]
-  f03d -->|"Start Break"| f03e[["F03-05 学习变on-break，建立ready活动，进入F04"]]
-  f03d -->|"Remind Later"| f03f["F03-06 选择5或10 Minutes"]
+  f03b -->|"Yes"| f03d["F03-04 Time for a study break dialog"]
+  f03d -->|"Start Break"| f03e[["F03-05 Set study to on-break and create a Ready activity. Go to F04."]]
+  f03d -->|"Remind Later"| f03f["F03-06 Choose 5 or 10 Minutes"]
   f03f -->|"Back"| f03d
-  f03f -->|"选择时长"| f03g["F03-07 Reminder Delayed，学习继续，倒计时重设"]
-  f03g -->|"到0，delayed转on"| f03b
-  f03d -->|"Pause Reminders"| f03h{"F03-08 确认暂停提醒？"}
-  f03i["F03-09 学习页Pause Reminders"] --> f03h
-  f03h -->|"确认"| f03j["F03-10 提醒paused，学习时间继续"]
-  f03h -->|"取消且倒计时为0"| f03d
-  f03h -->|"取消且倒计时大于0"| f03k["F03-11 关闭弹窗，保留原状态"]
-  f03j -->|"Resume Reminders"| f03l["F03-12 提醒on，从完整间隔重新计时"]
+  f03f -->|"Choose a duration"| f03g["F03-07 Reminder Delayed. Study continues and the countdown resets."]
+  f03g -->|"Countdown reaches zero and delayed switches to on"| f03b
+  f03d -->|"Pause Reminders"| f03h{"F03-08 Confirm pausing reminders?"}
+  f03i["F03-09 Pause Reminders on Study"] --> f03h
+  f03h -->|"Confirm"| f03j["F03-10 Pause reminders and keep the study timer running"]
+  f03h -->|"Cancel at zero"| f03d
+  f03h -->|"Cancel above zero"| f03k["F03-11 Close the dialog and keep the previous state"]
+  f03j -->|"Resume Reminders"| f03l["F03-12 Turn reminders on and restart the full interval"]
   f03l --> f03b
 ```
 
-提醒、延后选择、提醒暂停确认没有关闭X，也不响应 Escape；必须选择提供的动作。全局关闭提醒见F10。模拟提醒见F11，不计活动分数。自然提醒是全局效果，在首页、运动或进度等页面也可能出现，不限学习页；其他弹窗或活动存在时暂不出现。
+The reminder, delay choice, and pause confirmation dialogs omit the close button and require an explicit action instead of Escape. See F10 for turning reminders off globally and F11 for simulation. Simulating a reminder awards no activity credit. A real reminder can appear on Home, Exercise, or Progress as well as Study. It waits while another dialog or activity is open.
 
-## F04｜共用活动：准备、计时、暂停、提前结束与丢弃
+## F04 — Shared Activity Preparation, Timing, Pausing, Ending Early, and Discarding
 
-入口：学习提醒、原计划或备用活动。输出：转确认，或不保存退出。
+Enter from a study reminder, the original exercise plan, or a backup activity. Continue to confirmation or leave without saving.
 
 ```mermaid
 flowchart TD
-  f04a["F04-01 请求开始学习休息或运动"] --> f04b{"F04-02 已有active活动？"}
-  f04b -->|"pending或saved"| f04c[["F04-03 回已有确认F05；saved也阻挡新任务：问题A01"]]
-  f04b -->|"ready/running/paused"| f04d["F04-04 回已有活动，不创建第二项"]
-  f04b -->|"无"| f04e["F04-05 P05 Ready，读取原计划或备用活动"]
-  f04e --> f04f["F04-06 可改活动名称；空白时启动禁用"]
-  f04f -->|"Start Activity"| f04g["F04-07 running，开始计时；关联计划为In Progress"]
+  f04a["F04-01 Request a study break or exercise"] --> f04b{"F04-02 Is an activity already active?"}
+  f04b -->|"pending or saved"| f04c[["F04-03 Reopen the existing confirmation in F05. A saved task also blocks a new one. Issue A01."]]
+  f04b -->|"ready/running/paused"| f04d["F04-04 Return to the existing activity"]
+  f04b -->|"None"| f04e["F04-05 P05 Ready with the original or backup activity"]
+  f04e --> f04f["F04-06 Edit the activity name. The start control is disabled when the name is blank."]
+  f04f -->|"Start Activity"| f04g["F04-07 Start the timer and set the linked plan to In Progress"]
   f04d --> f04f
-  f04g -->|"Pause Activity"| f04h["F04-08 paused，计时冻结"]
+  f04g -->|"Pause Activity"| f04h["F04-08 Pause and freeze the timer"]
   f04h -->|"Resume Activity"| f04g
-  f04g -->|"Finish Activity，秒数大于0"| f04i[["F04-09 pending，标记Completed，进入F05"]]
-  f04h -->|"Finish Activity，秒数大于0"| f04i
-  f04g -->|"End Early"| f04j{"F04-10 提前结束弹窗"}
-  f04h -->|"End Early，秒数大于0"| f04j
-  f04j -->|"Save Actual Activity"| f04k[["F04-11 pending，标记Ended Early，进入F05"]]
-  f04j -->|"Cancel或关闭"| f04n
-  f04j -->|"No Activity / Discard"| f04m["F04-13 清active，恢复运动计划原状态；休息回暂停学习，运动回详情"]
-  f04e -->|"No Activity / Discard"| f04l{"F04-12 丢弃确认"}
-  f04g -->|"Discard、顶部Back或头像"| f04l
-  f04h -->|"Discard、顶部Back或头像"| f04l
-  f04l -->|"Keep Activity或关闭"| f04n["F04-14 保持打开弹窗前的活动状态"]
+  f04g -->|"Finish Activity after more than zero seconds"| f04i[["F04-09 Set the activity to pending and mark it Completed. Go to F05."]]
+  f04h -->|"Finish Activity after more than zero seconds"| f04i
+  f04g -->|"End Early"| f04j{"F04-10 End Early dialog"}
+  f04h -->|"End Early after more than zero seconds"| f04j
+  f04j -->|"Save Actual Activity"| f04k[["F04-11 Set the activity to pending and mark it Ended Early. Go to F05."]]
+  f04j -->|"Cancel or close"| f04n
+  f04j -->|"No Activity / Discard"| f04m["F04-13 Clear the active task and restore the plan's prior status. Return a break to paused Study or exercise to Plan Details."]
+  f04e -->|"No Activity / Discard"| f04l{"F04-12 Confirm discard"}
+  f04g -->|"Discard, header Back, or avatar"| f04l
+  f04h -->|"Discard, header Back, or avatar"| f04l
+  f04l -->|"Keep Activity or close"| f04n["F04-14 Keep the activity in its prior state"]
   f04l -->|"Discard Activity"| f04m
 ```
 
-补充：返回既有活动、取消提前结束、Keep Activity均保留原ready/running/paused状态，不强制开始运行。弹窗本身不暂停计时。秒数0时 Finish／End Early 禁用；Finish 不检查是否达到计划时长。实际时长建议至少0.1分钟，用户稍后可更正；强度由名称关键词默认猜测（A04），并非传感检测。丢弃不产生记录或积分。
+Returning to an activity, canceling End Early, or choosing **Keep Activity** preserves its Ready, Running, or Paused state. Opening a dialog leaves a running timer active. At zero seconds, **Finish** and **End Early** are disabled. Finishing does not require the planned duration to be reached. The suggested actual duration is at least 0.1 minute and can be corrected later. V1 infers intensity from activity name keywords (A04). Discarding creates no record or points.
 
-## F05｜实际确认、编辑、保存与离开反馈
+## F05 — Activity Confirmation, Editing, Saving, and Leaving Feedback
 
 ```mermaid
 flowchart TD
-  f05a["F05-01 P06 待确认活动"] --> f05b["F05-02 查看活动、实际时长、强度、来源、完成状态、类别"]
-  f05b -->|"Edit"| f05c["F05-03 修改名称、日期、实际时长和强度"]
+  f05a["F05-01 P06 Activity pending confirmation"] --> f05b["F05-02 Review the activity, actual duration, intensity, source, completion status, and category"]
+  f05b -->|"Edit"| f05c["F05-03 Edit the name, date, actual duration, and intensity"]
   f05c -->|"Review Changes"| f05b
-  f05b -->|"Save Activity"| f05d{"F05-04 有效且未保存同ID？"}
+  f05b -->|"Save Activity"| f05d{"F05-04 Are the values valid and is this record ID unused?"}
   f05c -->|"Save Activity"| f05d
-  f05d -->|"无效"| f05c
-  f05d -->|"已存在同ID"| f05e["F05-05 不再写入，不重复加分"]
-  f05d -->|"有效"| f05f["F05-06 写记录，更新计划完成状态，重新计算统计"]
-  f05f --> f05g["F05-07 active仍为saved，显示Activity saved"]
-  f05g -->|"休息：Continue Studying"| f05h[["F05-08 清active，开始新学习间隔，进入F02"]]
-  f05g -->|"休息：End Study Session"| f05i["F05-09 清active，学习归idle，回首页"]
-  f05g -->|"运动：Done"| f05j[["F05-10 清active，回关联计划F07"]]
-  f05g -->|"顶部Back"| f05k["F05-11 清active；休息回暂停学习，运动回计划"]
-  f05g -->|"View Progress或头像"| f05l[["F05-12 导航至F08或F10，但保留saved active：问题A01"]]
-  f05b -->|"Back to Activity"| f05m[["F05-13 活动设为paused，回F04"]]
-  f05b -->|"Discard或顶部Back"| f05n[["F05-14 丢弃确认，沿用F04-12至14"]]
+  f05d -->|"Invalid"| f05c
+  f05d -->|"Same ID already exists"| f05e["F05-05 Keep the existing entry and award no additional points"]
+  f05d -->|"Valid"| f05f["F05-06 Write the record, update the plan's completion status, and recalculate totals"]
+  f05f --> f05g["F05-07 Keep the active task as saved and show Activity saved"]
+  f05g -->|"Break — Continue Studying"| f05h[["F05-08 Clear the active task and begin a new study interval in F02"]]
+  f05g -->|"Break — End Study Session"| f05i["F05-09 Clear the active task, return study to idle, and open Home"]
+  f05g -->|"Exercise — Done"| f05j[["F05-10 Clear the active task and return to its plan in F07"]]
+  f05g -->|"Header Back"| f05k["F05-11 Clear the active task. Return a break to paused Study or exercise to its plan."]
+  f05g -->|"View Progress or avatar"| f05l[["F05-12 Open F08 or F10 and keep the saved active task. Issue A01."]]
+  f05b -->|"Back to Activity"| f05m[["F05-13 Pause the activity and return to F04"]]
+  f05b -->|"Discard or header Back"| f05n[["F05-14 Confirm discard using F04-12 through F04-14"]]
 ```
 
-日期目前允许未来值（A02）；编辑活动名称不会重新推断强度。只更改未保存表单不会增加记录；类别在此确认页不可更改，来源固定 Self-reported。积分＝已存实际分钟；同ID替换而非叠加。编辑模式的 Review Changes 只切换显示，不相当于正式保存。
+The V1 date field accepts future dates (A02). Editing the activity name leaves the inferred intensity in place. Editing unsaved fields creates no record. The category is fixed on confirmation, and the source is **Self-reported**. Saved actual minutes determine points. Records with the same ID replace a prior contribution. **Review Changes** changes the view. **Save Activity** commits the record.
 
-## F06｜创建、填写备用、返回与编辑运动计划
+## F06 — Creating, Adding a Backup, Going Back, and Editing a Plan
 
 ```mermaid
 flowchart TD
-  f06a["F06-01 首页或Exercise点击Create Exercise Plan"] --> f06b["F06-02 P08 填名称、日期、时间、计划分钟"]
-  f06b -->|"Next，有效"| f06c["F06-03 保存内存草稿，进入P09"]
-  f06b -->|"Cancel"| f06d["F06-04 清草稿，回运动列表，无计划或积分"]
-  f06c --> f06e["F06-05 填障碍可选、备用活动、备用分钟"]
-  f06e -->|"Save Plan，有效"| f06f["F06-06 新ID计划为Planned，清草稿，不加分"]
-  f06f --> f06g[["F06-07 进入计划详情F07"]]
-  f06e -->|"底部Back"| f06h["F06-08 保留备用输入，回P08"]
+  f06a["F06-01 Select Create Exercise Plan from Home or Exercise"] --> f06b["F06-02 In P08, enter a name, date, time, and planned minutes"]
+  f06b -->|"Next with valid inputs"| f06c["F06-03 Keep the draft in memory and open P09"]
+  f06b -->|"Cancel"| f06d["F06-04 Clear the draft and return to Exercise with no plan or points"]
+  f06c --> f06e["F06-05 Enter an optional barrier, backup activity, and backup minutes"]
+  f06e -->|"Save Plan with valid inputs"| f06f["F06-06 Create a Planned item with a new ID, clear the draft, and award no points"]
+  f06f --> f06g[["F06-07 Open Plan Details in F07"]]
+  f06e -->|"Lower Back"| f06h["F06-08 Preserve the backup entries and return to P08"]
   f06h --> f06b
-  f06e -->|"顶部Back"| f06i["F06-09 只导航，备用输入未写回草稿：问题A03"]
+  f06e -->|"Header Back"| f06i["F06-09 Navigate back without storing backup entries in the draft. Issue A03."]
   f06i --> f06b
   f06e -->|"Cancel"| f06d
-  f06j["F06-10 未完成计划详情点Edit Plan"] --> f06k["F06-11 P08编辑原计划与备用字段"]
-  f06k -->|"Save Changes，有效"| f06l["F06-12 替换原ID计划，保留当前状态，无活动信用"]
+  f06j["F06-10 Select Edit Plan from an unfinished plan"] --> f06k["F06-11 Edit the original plan and backup fields in P08"]
+  f06k -->|"Save Changes with valid inputs"| f06l["F06-12 Replace the plan with the same ID, keep its status, and award no activity credit"]
   f06l --> f06g
   f06k -->|"Cancel"| f06g
-  f06k -->|"顶部Back"| f06m["F06-13 回Exercise，未保存修改丢弃"]
-  f06b -->|"验证无效"| f06b
-  f06e -->|"验证无效"| f06e
-  f06k -->|"验证无效"| f06k
+  f06k -->|"Header Back"| f06m["F06-13 Return to Exercise and discard unsaved changes"]
+  f06b -->|"Validation fails"| f06b
+  f06e -->|"Validation fails"| f06e
+  f06k -->|"Validation fails"| f06k
 ```
 
-字段：活动名必填且不全空格，最多70字符；日期、时间必填；计划和备用时长1–600整数分钟；障碍最多180字符，可不填。日期目前不限制过去（A06）。新计划默认 Brisk walk、今天17:30、20分钟、Indoor stretching 10分钟；没有强度输入。P08顶部Back回Exercise但不明确清除先前内存草稿；P09刷新丢草稿并显示先创建计划（见F12）。完成、提前结束、跳过的计划详情不再显示编辑或再次启动按钮。
+The activity name is required, must contain non-whitespace characters, and allows up to 70 characters. Date and time are required. Each duration is a whole number from 1 to 600 minutes. The optional barrier allows up to 180 characters. V1 accepts past dates (A06). A new plan defaults to **Brisk walk**, today at 17:30, for 20 minutes, with **Indoor stretching** for 10 minutes as a backup. There is no intensity field. Header Back from P08 opens Exercise and can leave an earlier in-memory draft. Refreshing P09 loses its draft and prompts the user to create a plan first. See F12. Completed, ended-early, and skipped plans omit the Edit and Start controls.
 
-## F07｜查看、执行、备用、改期、跳过与计划状态
+## F07 — Viewing, Starting, Backups, Rescheduling, Skipping, and Status
 
 ```mermaid
 flowchart TD
-  f07a["F07-01 P07查看周目标与计划分组"] --> f07b["F07-02 选择计划，进入P10详情"]
-  f07b --> f07c{"F07-03 已Completed、Ended Early或Skipped？"}
-  f07c -->|"是"| f07d["F07-04 显示实际活动或跳过说明"]
-  f07d --> f07e[["F07-05 查看历史F08或回列表"]]
-  f07c -->|"否"| f07f{"F07-06 选择下一步"}
-  f07f -->|"Start Activity"| f07g[["F07-07 原计划活动，进入F04再F05"]]
-  f07f -->|"Edit Plan"| f07h[["F07-08 编辑，进入F06-10"]]
-  f07f -->|"I Can't Do This Now"| f07i["F07-09 显示备用与应对选项"]
-  f07i -->|"Use Backup"| f07j[["F07-10 使用备用名称及时长，进入F04再F05"]]
-  f07i -->|"Reschedule"| f07k["F07-11 填新日期和时间"]
-  f07k -->|"Save，有效"| f07l["F07-12 状态Rescheduled，保存最初时间，不加分"]
-  f07k -->|"Cancel或关闭"| f07b
+  f07a["F07-01 In P07, view the weekly goal and plan groups"] --> f07b["F07-02 Select a plan to open P10 Plan Details"]
+  f07b --> f07c{"F07-03 Is the plan Completed, Ended Early, or Skipped?"}
+  f07c -->|"Yes"| f07d["F07-04 Show the actual activity or the skip explanation"]
+  f07d --> f07e[["F07-05 Open History in F08 or return to the list"]]
+  f07c -->|"No"| f07f{"F07-06 Choose the next action"}
+  f07f -->|"Start Activity"| f07g[["F07-07 Use the original activity. Go to F04, then F05."]]
+  f07f -->|"Edit Plan"| f07h[["F07-08 Edit the plan in F06-10"]]
+  f07f -->|"I Can't Do This Now"| f07i["F07-09 Show the backup and the available options"]
+  f07i -->|"Use Backup"| f07j[["F07-10 Use the backup name and duration. Go to F04, then F05."]]
+  f07i -->|"Reschedule"| f07k["F07-11 Enter a new date and time"]
+  f07k -->|"Save with valid inputs"| f07l["F07-12 Set status to Rescheduled, keep the original time, and award no points"]
+  f07k -->|"Cancel or close"| f07b
   f07l --> f07b
-  f07i -->|"Skip"| f07m{"F07-13 确认跳过？"}
-  f07m -->|"Confirm Skip"| f07n["F07-14 Skipped，保留进度，不加分，停留详情"]
+  f07i -->|"Skip"| f07m{"F07-13 Confirm skipping?"}
+  f07m -->|"Confirm Skip"| f07n["F07-14 Mark Skipped, keep prior progress, award no points, and stay in Plan Details"]
   f07n --> f07b
-  f07m -->|"Cancel或关闭"| f07b
-  f07i -->|"Cancel或关闭"| f07b
-  f07g -->|"活动保存并Done"| f07b
-  f07j -->|"活动保存并Done"| f07b
+  f07m -->|"Cancel or close"| f07b
+  f07i -->|"Cancel or close"| f07b
+  f07g -->|"Save the activity and select Done"| f07b
+  f07j -->|"Save the activity and select Done"| f07b
 ```
 
-列表分组：Planned 与 In Progress 同组；Rescheduled；Completed 与 Ended Early 同组；Skipped。开始活动计时才设为In Progress；丢弃未保存活动恢复此前计划状态。备用完成显示实际活动的 Backup 标签，但顶层仍叫Completed。改期与跳过都不计完成运动；轻量备用仅贡献累计点数，不计中等强度周分钟。更正关联活动可同步计划完成状态。当前改期允许过去时间（A06），只保存第一次原定时间而非完整历次改期日志。
+The list groups **Planned** with **In Progress**, **Rescheduled** on its own, **Completed** with **Ended Early**, and **Skipped** on its own. Starting the timer changes the status to **In Progress**. Discarding an unsaved activity restores the earlier plan status. A completed backup has a **Backup** label in the actual activity details and **Completed** as the plan status. Rescheduling and skipping award no exercise credit. A light backup adds cumulative points only. Correcting a linked activity can update the plan's completion status. V1 accepts past times when rescheduling (A06) and records the first original time.
 
-## F08｜进度、历史筛选、详情、纠错与手动补录
+## F08 — Progress, History Filters, Record Details, Corrections, and Manual Entry
 
 ```mermaid
 flowchart TD
-  f08a["F08-01 P11 查看累计休息、本周中等强度、总点数"] --> f08b["F08-02 View Activity History，进入P12"]
-  f08b --> f08c["F08-03 All、Study Breaks或Planned Exercise筛选"]
-  f08c --> f08d{"F08-04 是否有匹配记录？"}
-  f08d -->|"否"| f08e["F08-05 显示无记录提示，仍可手动补录"]
-  f08d -->|"是"| f08f["F08-06 按日期倒序，选记录进入P13"]
-  f08f -->|"Edit"| f08g["F08-07 修改名称、日期、时长、强度"]
-  f08g -->|"Save，有效"| f08h["F08-08 同ID替换，更新关联计划，重算统计，回历史"]
+  f08a["F08-01 In P11, view all study breaks, this week's moderate exercise, and total points"] --> f08b["F08-02 Select View Activity History to open P12"]
+  f08b --> f08c["F08-03 Filter by All, Study Breaks, or Planned Exercise"]
+  f08c --> f08d{"F08-04 Are there matching records?"}
+  f08d -->|"No"| f08e["F08-05 Show an empty state and keep manual entry available"]
+  f08d -->|"Yes"| f08f["F08-06 Sort newest first and select a record to open P13"]
+  f08f -->|"Edit"| f08g["F08-07 Edit the name, date, duration, and intensity"]
+  f08g -->|"Save with valid inputs"| f08h["F08-08 Replace the same ID, update any linked plan, recalculate totals, and return to History"]
   f08g -->|"Cancel"| f08f
-  f08g -->|"顶部Back或底部导航"| f08i["F08-09 离开页面，未保存编辑丢失，无提醒"]
-  f08b -->|"Add Manual Record"| f08j["F08-10 P13填类别、名称、日期、时长、强度"]
+  f08g -->|"Header Back or bottom navigation"| f08i["F08-09 Leave the page and discard unsaved edits without a prompt"]
+  f08b -->|"Add Manual Record"| f08j["F08-10 In P13, enter the category, name, date, duration, and intensity"]
   f08e --> f08j
-  f08j -->|"Save，有效"| f08k["F08-11 新ID自报Completed记录，重算统计，回历史"]
-  f08j -->|"Cancel或顶部Back"| f08b
+  f08j -->|"Save with valid inputs"| f08k["F08-11 Save a self-reported Completed record with a new ID, recalculate totals, and return to History"]
+  f08j -->|"Cancel or header Back"| f08b
   f08h --> f08b
   f08k --> f08b
-  f08b -->|"顶部Back或Progress导航"| f08a
-  f08a --> f08l[["F08-12 查看或关闭宠物，进入F09"]]
+  f08b -->|"Header Back or Progress tab"| f08a
+  f08a --> f08l[["F08-12 View or turn off the pet in F09"]]
 ```
 
-统计规则：休息次数和分钟为所有日期累计；首页休息为当天；周运动只含本周一至周日、exercise类别且Moderate的记录；所有已存记录时长汇总成成长点数。历史无日期范围搜索、无记录删除、无实际完成时间排序。手动补录与更正的日期目前可填未来，立即影响点数与同周分钟（A02）；完整表单验证见F13。更正已有记录时不可切换类别，手动新增时可以。
+Study-break counts and minutes cover all dates, while Home shows today's breaks. Weekly exercise counts records in the exercise category at **Moderate** intensity during the current Monday-to-Sunday week. Saved durations contribute to growth points. History has no date-range search, record deletion, or sorting by time of completion. V1 manual entries and corrections accept future dates and immediately affect points and, where applicable, weekly minutes (A02). See F13 for form validation. The category can be chosen for a new manual record and is fixed when editing an existing record.
 
-## F09｜宠物启用、关闭、成长与普通反馈
+## F09 — Pet On and Off, Growth, and Standard Progress
 
 ```mermaid
 flowchart TD
-  f09a["F09-01 P11或个人中心进入P14"] --> f09b{"F09-02 Show Virtual Pet开关？"}
-  f09b -->|"开"| f09c["F09-03 占位宠物、当前等级、本阶段累计与升级所需"]
-  f09b -->|"关"| f09d["F09-04 Pet Disabled，提示记录和点数仍保存"]
-  f09c -->|"关闭"| f09d
-  f09d -->|"重新开启"| f09c
-  f09c --> f09e["F09-05 Growth Explanation解释1分钟1点、30点一级"]
+  f09a["F09-01 Open P14 from P11 or Personal Center"] --> f09b{"F09-02 Is Show Virtual Pet enabled?"}
+  f09b -->|"On"| f09c["F09-03 Show the placeholder pet, current stage, points earned in the stage, and progress to the next stage"]
+  f09b -->|"Off"| f09d["F09-04 Show Pet Disabled and explain that records and points are saved"]
+  f09c -->|"Turn off"| f09d
+  f09d -->|"Turn back on"| f09c
+  f09c --> f09e["F09-05 Growth Explanation explains one point per minute and 30 points per stage"]
   f09d --> f09e
-  f09e -->|"Back to Progress或顶部Back"| f09f[["F09-06 回F08，普通进度始终保留"]]
-  f09g["F09-07 保存或更正记录"] --> f09h["F09-08 重新计算总分与等级"]
+  f09e -->|"Back to Progress or header Back"| f09f[["F09-06 Return to F08. Standard progress remains available."]]
+  f09g["F09-07 Save or correct a record"] --> f09h["F09-08 Recalculate total points and stage"]
   f09h --> f09b
-  f09i["F09-09 某天没有新活动"] --> f09j["F09-10 不删记录、不扣分、不伤害宠物"]
+  f09i["F09-09 A day with no new activity"] --> f09j["F09-10 Keep records, points, and the pet unchanged"]
   f09j --> f09b
 ```
 
-当前图形不会因等级改变而出现不同成长外观，没有动画、装饰或解锁账本。更正记录可能降低累计分与等级；这是数据更正，不是漏做惩罚。进度条把阶段累计称为 points to next stage，与实际剩余值含义不符（A07）。
+In V1, the pet graphic stays the same across stages. Animation, decorations, and a record of unlocked items are outside this build. Correcting a record can lower points or the stage. A missed day leaves those values alone. The progress bar labels points earned in the stage as **points to next stage** even though it reports the accumulated value (A07).
 
-## F10｜个人资料、每周目标与全局偏好
+## F10 — Profile, Weekly Goal, and Global Preferences
 
 ```mermaid
 flowchart TD
-  f10a["F10-01 P15个人中心"] -->|"Edit Profile"| f10b["F10-02 填昵称及头像S、M或图标"]
-  f10b -->|"Save，有效"| f10c["F10-03 更新本地资料，回个人中心"]
-  f10b -->|"Cancel或关闭"| f10a
-  f10a -->|"Edit Weekly Goal"| f10d["F10-04 填分钟及Apply change"]
-  f10d -->|"This week，Save有效"| f10e["F10-05 更新基础目标，清除未来预约"]
-  f10d -->|"Starting next week，Save有效"| f10f["F10-06 替换唯一未来目标槽，不改活动分钟"]
+  f10a["F10-01 P15 Personal Center"] -->|"Edit Profile"| f10b["F10-02 Enter a nickname and choose S, M, or an icon for the avatar"]
+  f10b -->|"Save with valid inputs"| f10c["F10-03 Update the local profile and return to Personal Center"]
+  f10b -->|"Cancel or close"| f10a
+  f10a -->|"Edit Weekly Goal"| f10d["F10-04 Enter minutes and choose when to apply the change"]
+  f10d -->|"This week and valid Save"| f10e["F10-05 Update the base goal and clear the future goal"]
+  f10d -->|"Starting next week and valid Save"| f10f["F10-06 Replace the one scheduled goal and keep activity minutes as recorded"]
   f10e --> f10a
   f10f --> f10a
-  f10d -->|"Cancel或关闭"| f10a
-  f10a -->|"Edit Study Break Preferences"| f10g[["F10-07 进入F02设置；保存或取消都回学习页"]]
-  f10a -->|"In-app Break Reminders关"| f10h["F10-08 学习计时继续，提醒倒计时冻结"]
-  f10a -->|"In-app Break Reminders开"| f10i["F10-09 重设完整间隔、提醒on；不补播漏掉提醒"]
-  f10a -->|"Show Virtual Pet开或关"| f10j["F10-10 同步宠物偏好，不删除记录"]
-  f10a -->|"Open Virtual Pet"| f10k[["F10-11 进入F09"]]
-  f10a -->|"Activity History"| f10l[["F10-12 进入F08"]]
-  f10a -->|"Device & Data"| f10m[["F10-13 进入F11"]]
-  f10a -->|"Help / About"| f10n["F10-14 查看规则和模拟限制，Done或关闭回原页"]
-  f10a -->|"顶部Back"| f10o["F10-15 回首页"]
+  f10d -->|"Cancel or close"| f10a
+  f10a -->|"Edit Study Break Preferences"| f10g[["F10-07 Open study settings in F02. Save and Cancel both return to Study."]]
+  f10a -->|"Turn off In-app Break Reminders"| f10h["F10-08 Keep the study timer running and freeze the reminder countdown"]
+  f10a -->|"Turn on In-app Break Reminders"| f10i["F10-09 Restart the full reminder interval with reminders on. Missed reminders are not replayed."]
+  f10a -->|"Toggle Show Virtual Pet"| f10j["F10-10 Update the pet preference and retain records"]
+  f10a -->|"Open Virtual Pet"| f10k[["F10-11 Go to F09"]]
+  f10a -->|"Activity History"| f10l[["F10-12 Go to F08"]]
+  f10a -->|"Device & Data"| f10m[["F10-13 Go to F11"]]
+  f10a -->|"Help / About"| f10n["F10-14 View rules and simulation limits. Done or Close returns to the previous screen."]
+  f10a -->|"Header Back"| f10o["F10-15 Return to Home"]
 ```
 
-资料昵称必填且不全空格，最多30字符；周目标1–3000整数分钟，默认下周生效。设置预约时不会增加活动或点数。已生效预约被下一预约替换后，当前目标可能回退（A05，模型复现）。资料、目标弹窗取消不保存；开关则立即保存，没有单独Save。提醒开关不等于系统推送授权。
+The nickname is required, must contain non-whitespace characters, and can have up to 30 characters. Weekly goals are whole numbers from 1 to 3,000 minutes and apply next week by default. Scheduling a goal adds no activity or points. Replacing a scheduled goal after it takes effect can cause the active goal to revert (A05, reproduced in the model). Canceling the profile and goal dialogs leaves fields unchanged. Toggles save immediately. The in-app reminder switch is separate from system push permissions.
 
-## F11｜课堂演示、设备说明、模拟时间与数据重置
+## F11 — Classroom Demos, Devices, Simulated Time, and Resetting Data
 
 ```mermaid
 flowchart TD
-  f11a["F11-01 学习页Prototype time controls"] --> f11b["F11-02 Simulate Next Reminder，直接显示提醒F03"]
-  f11a --> f11c["F11-03 Advance 5 Minutes，tick增加学习及正在运行活动计时"]
-  f11d["F11-04 活动页Prototype time controls"] --> f11e["F11-05 Advance Activity 1 Minute，调用共用tick"]
-  f11f["F11-06 个人中心Device & Data弹窗"] --> f11g["F11-07 Demo Device Connection开关，仅本地演示"]
-  f11f --> f11h["F11-08 展开Prototype data controls"]
-  f11h -->|"Preview Next Day"| f11i["F11-09 日期偏移加1，回首页；不增加或删除记录"]
-  f11h -->|"偏移非0时Return to Today's Date"| f11j["F11-10 日期偏移归0，关闭弹窗，留个人中心"]
-  f11h -->|"Reset to Empty Start"| f11k{"F11-11 空数据重置确认"}
-  f11h -->|"Reload Sample Data"| f11l{"F11-12 示例重置确认"}
-  f11k -->|"Confirm Reset"| f11m["F11-13 替换全部本地状态为空初始值，进入F00"]
-  f11l -->|"Confirm Reset"| f11n["F11-14 替换全部本地状态为示例初始值，进入F00"]
-  f11k -->|"Cancel或关闭"| f11o["F11-15 关闭确认，回底层个人中心，数据不变"]
-  f11l -->|"Cancel或关闭"| f11o
-  f11f -->|"Done或关闭"| f11o
+  f11a["F11-01 Prototype time controls on Study"] --> f11b["F11-02 Simulate Next Reminder opens the F03 reminder"]
+  f11a --> f11c["F11-03 Advance 5 Minutes uses tick for study and any running activity"]
+  f11d["F11-04 Prototype time controls on Activity"] --> f11e["F11-05 Advance Activity 1 Minute uses the shared tick function"]
+  f11f["F11-06 Device & Data dialog in Personal Center"] --> f11g["F11-07 Demo Device Connection toggle for local demonstration"]
+  f11f --> f11h["F11-08 Expand Prototype data controls"]
+  f11h -->|"Preview Next Day"| f11i["F11-09 Increase the day offset by one and return to Home. Keep all records."]
+  f11h -->|"Return to Today's Date with a nonzero offset"| f11j["F11-10 Reset the day offset, close the dialog, and stay in Personal Center"]
+  f11h -->|"Reset to Empty Start"| f11k{"F11-11 Confirm resetting to empty data"}
+  f11h -->|"Reload Sample Data"| f11l{"F11-12 Confirm replacing data with samples"}
+  f11k -->|"Confirm Reset"| f11m["F11-13 Replace all local state with empty defaults and open F00"]
+  f11l -->|"Confirm Reset"| f11n["F11-14 Replace all local state with sample defaults and open F00"]
+  f11k -->|"Cancel or close"| f11o["F11-15 Dismiss the dialog, return to Personal Center, and keep the data"]
+  f11l -->|"Cancel or close"| f11o
+  f11f -->|"Done or close"| f11o
 ```
 
-限制：模拟提醒仅学习运行、提醒未paused、全局通知开时可用；学习Advance 5 Minutes仅学习运行时可用；活动Advance 1 Minute仅活动running时可用。它们调用同一个tick；若学习和运动同时running，两个计时会一起推进。模拟计时本身不加分，但之后保存的建议时长可来自模拟，测试者应标记为演示数据。重置替换所有记录和设置，不可当成关闭宠物测试；只在明确的测试数据中使用。
+Simulate Next Reminder is available when study is running, reminders are active, and global notifications are on. **Advance 5 Minutes** requires a running study timer. **Advance Activity 1 Minute** requires a running activity. They share the same tick function, so both timers advance if both are running. Simulated timing awards no points on its own, though the suggested duration can include simulated time. Mark saved demo entries as test data. Resetting replaces all records and settings. Use resets only with designated test data, and use the pet toggle to test hiding the pet.
 
-## F12｜顶部返回、离开、刷新与缺少前置数据
+## F12 — Header Back, Leaving, Refreshing, and Missing Data
 
 ```mermaid
 flowchart TD
-  f12a["F12-01 顶部Back或头像"] --> f12b{"F12-02 当前页面？"}
-  f12b -->|"Activity：Back或头像"| f12c[["F12-03 丢弃或Keep Activity，见F04；不会直接去个人中心"]]
-  f12b -->|"Confirmation未保存：Back"| f12d[["F12-04 丢弃确认，见F05"]]
-  f12b -->|"Confirmation已保存：Back"| f12e[["F12-05 清任务，见F05-11"]]
-  f12b -->|"Backup：Back"| f12f[["F12-06 回新建计划，未保存备用输入丢失A03"]]
-  f12b -->|"其他页面头像"| f12g["F12-07 去个人中心；未保存表单无离开提示"]
-  f12b -->|"计划、新建或编辑：Back"| f12h["F12-08 回Exercise"]
-  f12b -->|"记录：Back"| f12i["F12-09 回History；History或Pet的Back回Progress"]
-  f12b -->|"Study Settings：Back"| f12j["F12-10 回Study；其他Back通常回Home"]
-  f12k["F12-11 刷新或重新打开"] --> f12l["F12-12 从localStorage恢复已写状态，但不补真实经过时间"]
-  f12l --> f12m["F12-13 页面草稿、表单编辑、弹窗、通知及内存planDraft丢失"]
-  f12n["F12-14 直接进入依赖数据的路由"] --> f12o{"F12-15 前置数据存在？"}
-  f12o -->|"是"| f12p["F12-16 按活动状态展示或重定向"]
-  f12o -->|"否"| f12q["F12-17 无活动回Home入口；无备用草稿先建计划；无计划回Exercise；无记录回History"]
+  f12a["F12-01 Select header Back or the avatar"] --> f12b{"F12-02 Which page is open?"}
+  f12b -->|"Activity — Back or avatar"| f12c[["F12-03 Choose Discard or Keep Activity in F04 before leaving the activity"]]
+  f12b -->|"Unsaved confirmation — Back"| f12d[["F12-04 Confirm discard in F05"]]
+  f12b -->|"Saved confirmation — Back"| f12e[["F12-05 Clear the active task in F05-11"]]
+  f12b -->|"Backup：Back"| f12f[["F12-06 Return to the new plan and lose unsaved backup entries (A03)"]]
+  f12b -->|"Avatar on other pages"| f12g["F12-07 Open Personal Center. Unsaved forms have no leave prompt."]
+  f12b -->|"Plan, new plan, or edit — Back"| f12h["F12-08 Return to Exercise"]
+  f12b -->|"Record — Back"| f12i["F12-09 Return to History. Back from History or Pet opens Progress."]
+  f12b -->|"Study Settings：Back"| f12j["F12-10 Return to Study. Back elsewhere usually opens Home."]
+  f12k["F12-11 Refresh or reopen the site"] --> f12l["F12-12 Restore saved localStorage state. V1 does not reconcile elapsed time."]
+  f12l --> f12m["F12-13 Lose page drafts, form edits, dialogs, notices, and the in-memory planDraft"]
+  f12n["F12-14 Open a route that requires data directly"] --> f12o{"F12-15 Is the required data available?"}
+  f12o -->|"Yes"| f12p["F12-16 Show the screen or redirect based on activity state"]
+  f12o -->|"No"| f12q["F12-17 No activity returns to Home. No backup draft prompts plan creation. Missing plans or records go to Exercise or History."]
 ```
 
-应用顶部Back是固定目标导航，不是浏览器历史后退。浏览器Back没有统一未保存拦截，应单独走查；不能假设和顶部Back相同。`/activity`遇pending/saved自动转`/confirm`；`/confirm`遇ready/running/paused自动转`/activity`。未知路由在setup已完成时回首页，未完成时去setup。已有状态持久化为尽力保存；写入失败会显示“Keep this tab open”，没有云端备份。损坏但通过浅层版本检查的数据可能仍出错，未全面防护。
+Header **Back** uses a fixed destination. Test browser Back separately because V1 has no shared guard for unsaved edits. `/activity` redirects to `/confirm` for pending or saved activities. `/confirm` redirects to `/activity` for ready, running, or paused activities. An unknown route goes to Home once setup is complete, or to Setup otherwise. Saving is best effort. A failed write displays **Keep this tab open**. Cloud backup is unavailable. Damaged data that passes a shallow version check can still break the app.
 
-## F13｜共享表单验证与弹窗关闭规则
+## F13 — Shared Form Validation and Dialog Dismissal
 
 ```mermaid
 flowchart TD
-  f13a["F13-01 点击表单Save、Next或Continue"] --> f13b["F13-02 检查所有未禁用字段"]
-  f13b --> f13c{"F13-03 缺失、空格、格式、范围或步长错误？"}
-  f13c -->|"是"| f13d["F13-04 英文汇总和字段错误，聚焦第一个错误，不提交"]
-  f13d -->|"修改字段"| f13e["F13-05 清除该字段旧错误"]
+  f13a["F13-01 Select Save, Next, or Continue"] --> f13b["F13-02 Validate all enabled controls"]
+  f13b --> f13c{"F13-03 Is a value missing, whitespace-only, malformed, out of range, or off step?"}
+  f13c -->|"Yes"| f13d["F13-04 Show English summary and field errors, focus the first invalid field, and stop submission"]
+  f13d -->|"Edit field"| f13e["F13-05 Clear the previous error for that field"]
   f13e --> f13a
-  f13c -->|"否"| f13f["F13-06 执行当前流程保存或下一步"]
-  f13g["F13-07 打开弹窗"] --> f13h["F13-08 聚焦首个可聚焦控件，Tab在弹窗内循环"]
-  f13h --> f13i{"F13-09 是提醒、延后或提醒暂停弹窗？"}
-  f13i -->|"是"| f13j["F13-10 不显示X，不支持Escape；用明确动作离开"]
-  f13i -->|"否"| f13k["F13-11 X或Escape关闭，不执行未提交动作"]
-  f13k --> f13l["F13-12 尝试恢复打开前焦点"]
+  f13c -->|"No"| f13f["F13-06 Save or advance in the current flow"]
+  f13g["F13-07 Open a dialog"] --> f13h["F13-08 Focus the first focusable control and keep Tab navigation inside the dialog"]
+  f13h --> f13i{"F13-09 Is this the reminder, delay choice, or pause reminder dialog?"}
+  f13i -->|"Yes"| f13j["F13-10 Use an explicit action to leave. Close and Escape are unavailable."]
+  f13i -->|"No"| f13k["F13-11 Use Close or Escape to dismiss pending actions without applying them"]
+  f13k --> f13l["F13-12 Try to restore focus to the previous control"]
 ```
 
-数值限制见各图；英文错误来自共享验证，不使用系统本地化的验证气泡。日期有效不等于业务时间合理：过去改期、未来已完成活动目前都能通过（A02/A06）。开关等立即写入的动作，在关闭弹窗时不会被撤销。弹窗关闭不是“返回上一级弹窗”：例如取消改期直接回计划详情。
+See each flow for numeric limits. Shared validation provides English messages. A syntactically valid date can still be invalid for the task. V1 accepts past reschedules and future completed dates (A02 and A06). Immediate actions such as toggles stay applied after dismissal. Closing a dialog takes the user back to its screen. For example, canceling reschedule returns directly to Plan Details.
 
-## 详细检查清单（扩展参考）
+## Detailed Walkthrough Checklist
 
-执行前记录：代码提交／日期／浏览器与视口／空数据或示例数据／测试者。以下全部为待执行用例，不把空表当作已通过。实际结果建议填 `通过 / 失败 / 未测 / 被已知问题阻挡`，并附截图、实际值或观察。已知问题的当前表现不等于修复验收标准。
+Before testing, record the commit, date, browser, viewport, whether the data was empty or sampled, and the tester. All cases below were pending at this baseline. Record `Pass / Fail / Not tested / Blocked by a known issue` and attach screenshots, actual values, or notes where useful. Judge a fix against its expected outcome.
 
-| 用例 | 用户任务或分支 | 流程节点 | 检查结果与边界 | 实际结果 |
+| Case | Task or branch | Flow step | What to check | Actual result |
 |---|---|---|---|---|
-| T00.01 | 首次完成设置，宠物Yes | F00-06至09 | 偏好保存、进Home；示例不是新活动 | 未测 |
-| T00.02 | 宠物No及漏选、数值越界 | F00-06/07、F13 | No可保存；无效值英文报错且不进入Home | 未测 |
-| T00.03 | 重开网站及直接访问setup | F00-01至05 | 已存状态恢复；重新setup需明确宠物选择 | 未测 |
-| T01.01 | Home、Study、Exercise、Progress和头像导航 | F01-07至14 | 路由和活动状态保留，查看页面不加分 | 未测 |
-| T01.02 | 有活动时使用Return to Activity | F01-03至05 | ready/running/paused去活动；pending/saved去确认 | 未测 |
-| T01.03 | 无记录或无待执行计划 | F01-02/08 | 空状态有下一步；不虚构活动 | 未测 |
-| T02.01 | 开始、Pause Study、Resume Study | F02-03至05 | 两个计时随学习暂停一起冻结，再继续 | 未测 |
-| T02.02 | 修改休息设置并保存 | F02-08至10 | 新间隔生效，提醒状态on；不改旧活动记录 | 未测 |
-| T02.03 | 修改设置后取消或顶部返回 | F02-09 | 旧设置保留；均回Study | 未测 |
-| T02.04 | End Study确认与取消 | F02-11/12 | 确认停止学习，保留已存活动；取消不结束 | 未测 |
-| T02.05 | 有未保存休息时结束学习 | F02-13、F04-12 | 当前转丢弃流程，丢弃回暂停状态，需再结束 | 未测 |
-| T03.01 | 提醒后立即Start Break | F03-01至05 | 有明确活动，进入Ready，不立即加分 | 未测 |
-| T03.02 | 提醒延后5分钟、10分钟、Back | F03-06/07 | 保留学习时长，正确重设延后倒计时 | 未测 |
-| T03.03 | 提醒暂停确认、取消、恢复 | F03-08至12 | 学习继续；恢复从新间隔开始；取消分零/非零 | 未测 |
-| T03.04 | 在其他页、弹窗或活动期间到提醒时间 | F03-02/03 | 核对全局触发、抑制与再次出现条件 | 未测 |
-| T04.01 | 原计划、备用、休息分别开始与暂停 | F04-05至08 | 名称、计划时长、类别、来源正确；不串任务 | 未测 |
-| T04.02 | 空活动名、零秒结束、正常Finish | F04-06/09 | 空名禁用启动；零秒禁用结束；Finish到确认 | 未测 |
-| T04.03 | End Early保存、丢弃、取消 | F04-10/11/13/14 | 先审核再保存；丢弃无积分；取消保留原状态 | 未测 |
-| T04.04 | 顶部Back、头像或Discard后Keep | F04-12至14 | 保留活动；Discard恢复计划旧状态或暂停学习 | 未测 |
-| T04.05 | 有active时再请求开始别的活动 | F04-02至04 | 不覆盖未保存活动；saved阻挡为A01回归目标 | 未测 |
-| T05.01 | 确认前编辑并Review Changes | F05-02/03 | 名称/日期/时长/强度显示新值，仍未计分 | 未测 |
-| T05.02 | Save Activity及重复保存同ID | F05-04至07 | 一条记录一份贡献，不重复累计 | 未测 |
-| T05.03 | 已存休息后Continue、End、顶部Back | F05-08/09/11 | 分别进入运行学习、首页idle、暂停学习 | 未测 |
-| T05.04 | 已存运动后Done | F05-10 | 回对应计划，active清空，实际摘要更新 | 未测 |
-| T05.05 | 已存后View Progress再开始新任务 | F05-12、F04-03 | 当前A01；修复后不应回旧保存反馈 | 未测 |
-| T05.06 | 未存时Back to Activity、Discard、顶部Back | F05-13/14 | 返回paused；丢弃需确认；未保存无积分 | 未测 |
-| T06.01 | 创建原计划和提前备用并保存 | F06-01至07 | 新计划Planned；障碍可空；不加活动分 | 未测 |
-| T06.02 | 备用页底部Back、顶部Back后再次Next | F06-08/09 | 当前顶部返回丢输入A03；应统一保留策略 | 未测 |
-| T06.03 | 新建、备用和编辑中Cancel | F06-04/11 | 不创建意外计划；编辑取消保留旧值 | 未测 |
-| T06.04 | 修改已有计划并保存 | F06-10至12 | 同一ID替换、保持状态，Home与列表同步 | 未测 |
-| T06.05 | 修改草稿后导航或刷新 | F06、F12-11至13 | 记录顶部/底部/浏览器Back及刷新差异 | 未测 |
-| T07.01 | 完成原计划或使用备用后完成 | F07-07/10、F04/F05 | 实际内容与原计划分开；备用显示Backup | 未测 |
-| T07.02 | 改期保存、取消和无效输入 | F07-11/12 | 日期更新，Rescheduled，无记录或积分 | 未测 |
-| T07.03 | 改期到过去日期或当日过去时间 | F07-11/12 | 当前A06；未来修复应阻止或明确逾期语义 | 未测 |
-| T07.04 | 跳过确认和取消 | F07-13/14 | Skipped留在详情和列表；旧进度保留 | 未测 |
-| T07.05 | 查看四组计划与终态详情 | F07-01至05 | Completed/Ended Early/Skipped无重新启动入口 | 未测 |
-| T07.06 | 自定义活动名称与实际强度 | F04-05、F05-02/03 | 当前名称猜测A04；核对周分钟与实际选择 | 未测 |
-| T08.01 | 查看进度和三种历史筛选 | F08-01至06 | all-time与本周范围清楚；空结果不丢入口 | 未测 |
-| T08.02 | 编辑记录：时长、强度、日期 | F08-07/08 | 同ID替换、重算，关联计划状态一致 | 未测 |
-| T08.03 | 编辑Cancel、顶部Back或切Tab | F08-07/09 | Cancel恢复；离开无提示，不误保存 | 未测 |
-| T08.04 | 补录休息/轻量运动/中等运动 | F08-10/11 | 只有中等exercise进入周目标，各类可累计点数 | 未测 |
-| T08.05 | 补录或更正未来实际记录 | F08、F13 | 当前A02；修复后不提前获得任何进度 | 未测 |
-| T09.01 | 从进度与个人中心关闭再打开宠物 | F09-01至06 | 状态同步，记录与普通进度不变 | 未测 |
-| T09.02 | 阶段边界29.9、30、38.2及更正 | F09-07/08 | 点数与等级一致；累计/剩余文案A07 | 未测 |
-| T09.03 | 没有新活动的一天 | F09-09/10、F11-09 | 没有漏做扣分或宠物惩罚 | 未测 |
-| T10.01 | 修改昵称头像，保存/取消/验证 | F10-02/03 | 本地资料同步，取消不保存 | 未测 |
-| T10.02 | 目标本周生效、下周预约、取消 | F10-04至06 | 不改活动分钟；本周应用会清未来预约 | 未测 |
-| T10.03 | 预约已生效后再安排未来目标 | F10-06 | 当前A05；修复后当前目标不能回退 | 未测 |
-| T10.04 | 全局提醒关/开与学习暂停交叉 | F10-08/09、F02/F03 | 学习计时和提醒分别控制；开启不补播 | 未测 |
-| T10.05 | 个人中心跳设置/历史/宠物/帮助 | F10-07/11至15 | 当前返回目标清楚，不将Back当历史返回 | 未测 |
-| T11.01 | 模拟提醒、推进学习与活动计时 | F11-01至05 | 控件可用条件正确；本身不创建积分 | 未测 |
-| T11.02 | 演示设备开关 | F11-06/07 | 不触发真实授权、导入或删除记录 | 未测 |
-| T11.03 | 预览下一天及回到今天 | F11-08至10 | 日期改变，数据保留，不自动增加活动 | 未测 |
-| T11.04 | 空数据重置：取消及确认 | F11-11/13/15 | 仅确认替换状态，并回Setup | 未测 |
-| T11.05 | 重新加载示例：取消及确认 | F11-12/14/15 | 示例替换而非叠加，并回Setup | 未测 |
-| T12.01 | 顶部Back与浏览器Back分别测试 | F12-01至10 | 页面目标、草稿、活动状态分别记录 | 未测 |
-| T12.02 | 刷新学习/活动/确认/草稿页 | F12-11至13 | 已写状态恢复；不声称补算离线计时 | 未测 |
-| T12.03 | 无前置数据直达路由及未知路由 | F12-14至17 | 有提示和返回入口，无白屏或虚假完成 | 未测 |
-| T12.04 | 本地保存失败或损坏状态 | F12-12、F00-02 | 标明失败与恢复限制；不得假设完整容错 | 未测 |
-| T13.01 | 必填、空格、格式、数值上下限与步长 | F13-01至06 | 英文错误、焦点正确、不误提交 | 未测 |
-| T13.02 | 弹窗Tab、Shift+Tab、Escape及X | F13-07至12 | 分别核对三种不可关闭提醒弹窗与其余弹窗 | 未测 |
+| T00.01 | Complete setup and choose Yes for the pet | F00-06 through F00-09 | Preferences save and Home opens. Sample records earn no new activity credit. | Not tested |
+| T00.02 | Choose No for the pet, omit the choice, and enter out-of-range values | F00-06/07 and F13 | No saves. Invalid values yield English errors and keep the user in Setup. | Not tested |
+| T00.03 | Reopen the site and visit Setup directly | F00-01 through F00-05 | Saved state is restored. Revisiting Setup requires a pet choice. | Not tested |
+| T01.01 | Navigate using Home, Study, Exercise, Progress, and the avatar | F01-07 through F01-14 | Routes and activity state remain available. Visiting pages earns no points. | Not tested |
+| T01.02 | Select Return to Activity when a task exists | F01-03 through F01-05 | Ready, running, or paused opens Activity. Pending or saved opens Confirmation. | Not tested |
+| T01.03 | Open Home with no records or pending plans | F01-02/08 | The empty state offers a next step and displays no fabricated activity. | Not tested |
+| T02.01 | Start, Pause Study, and Resume Study | F02-03 through F02-05 | Both timers freeze when study pauses and continue on resume. | Not tested |
+| T02.02 | Edit and save break settings | F02-08 through F02-10 | The new interval takes effect and reminders return to on. Earlier records are preserved. | Not tested |
+| T02.03 | Edit settings, then Cancel or use header Back | F02-09 | Existing settings are preserved. Both controls return to Study. | Not tested |
+| T02.04 | Confirm or cancel End Study | F02-11/12 | Confirm ends study and keeps saved activity. Cancel keeps study active. | Not tested |
+| T02.05 | End Study with an unsaved break | F02-13 and F04-12 | V1 prompts for discard. Discarding returns to paused Study, where End Study can be selected again. | Not tested |
+| T03.01 | Select Start Break as soon as a reminder appears | F03-01 through F03-05 | A named activity opens in Ready at zero activity credit. | Not tested |
+| T03.02 | Delay a reminder by 5 or 10 minutes, or go Back | F03-06/07 | Study time is preserved and the selected delay resets the countdown correctly. | Not tested |
+| T03.03 | Confirm, cancel, and resume paused reminders | F03-08 through F03-12 | Study continues. Resume begins a full interval. Check cancellation at zero and above zero. | Not tested |
+| T03.04 | Reach the reminder time on another page or during a dialog or activity | F03-02/03 | Check global triggering, when reminders are held, and when they appear again. | Not tested |
+| T04.01 | Start and pause an original plan, a backup, and a break | F04-05 through F04-08 | Each task has the correct name, planned duration, category, and source. | Not tested |
+| T04.02 | Try a blank activity name, finishing at zero seconds, and a normal finish | F04-06/09 | A blank name disables Start. Zero seconds disables Finish. A normal finish opens Confirmation. | Not tested |
+| T04.03 | In End Early, save, discard, or cancel | F04-10/11/13/14 | Review before saving. Discard earns no points. Cancel preserves the prior state. | Not tested |
+| T04.04 | Use header Back, avatar, or Discard, then choose Keep | F04-12 through F04-14 | Keep preserves the activity. Discard restores the prior plan state or paused Study. | Not tested |
+| T04.05 | Start a different activity while a task is active | F04-02 through F04-04 | Unsaved activity is protected. The saved-task blockage is the A01 regression to track. | Not tested |
+| T05.01 | Edit before confirmation and select Review Changes | F05-02/03 | Updated name, date, duration, and intensity appear with no points awarded yet. | Not tested |
+| T05.02 | Save Activity and attempt to save the same ID again | F05-04 through F05-07 | Each record contributes once. | Not tested |
+| T05.03 | After saving a break, use Continue, End, and header Back | F05-08/09/11 | Continue resumes study, End goes to Home with study idle, and Back returns to paused Study. | Not tested |
+| T05.04 | Select Done after saving exercise | F05-10 | The associated plan opens, the active task clears, and the activity summary updates. | Not tested |
+| T05.05 | Select View Progress after saving, then start a new task | F05-12 and F04-03 | Reproduce A01 in V1. The fix should open the new task without reopening the prior saved screen. | Not tested |
+| T05.06 | While unsaved, try Back to Activity, Discard, and header Back | F05-13/14 | Back to Activity returns to a paused task. Discard requires confirmation. An unsaved task earns no points. | Not tested |
+| T06.01 | Create and save the original plan and a backup | F06-01 through F06-07 | The new plan is Planned. The barrier can be blank. Planning earns no points. | Not tested |
+| T06.02 | Use both Back controls on Backup, then select Next again | F06-08/09 | V1 header Back loses backup entries (A03). Both controls should follow the same preservation policy. | Not tested |
+| T06.03 | Cancel during creation, backup setup, or editing | F06-04/11 | Cancel creates no unintended plan. Cancel during editing preserves the previous values. | Not tested |
+| T06.04 | Edit and save an existing plan | F06-10 through F06-12 | The same ID is updated, status is preserved, and Home and the plan list agree. | Not tested |
+| T06.05 | Navigate away from or refresh an edited draft | F06 and F12-11 through F12-13 | Record how header Back, in-page Back, browser Back, and refresh differ. | Not tested |
+| T07.01 | Complete the original plan or its backup | F07-07/10 and F04/F05 | Actual activity stays separate from the original plan. A completed backup is labeled Backup. | Not tested |
+| T07.02 | Save, cancel, or enter an invalid value when rescheduling | F07-11/12 | A valid date updates the plan to Rescheduled and creates no record or points. | Not tested |
+| T07.03 | Reschedule to an earlier date or time today | F07-11/12 | Reproduce A06 in V1. A fix should block the time or clearly indicate it is overdue. | Not tested |
+| T07.04 | Confirm or cancel skipping | F07-13/14 | Skipped remains visible in details and the list. Earlier progress is kept. | Not tested |
+| T07.05 | View all four plan groups and closed plan details | F07-01 through F07-05 | Completed, Ended Early, and Skipped plans have no restart control. | Not tested |
+| T07.06 | Use a custom activity name and check actual intensity | F04-05 and F05-02/03 | V1 infers intensity from the name (A04). Compare weekly minutes with the actual intensity choice. | Not tested |
+| T08.01 | View Progress and try all three History filters | F08-01 through F08-06 | All-time and weekly totals are clear. Empty results still offer a way forward. | Not tested |
+| T08.02 | Edit a record's duration, intensity, and date | F08-07/08 | The same ID is replaced, totals are recalculated, and linked plan status is consistent. | Not tested |
+| T08.03 | Cancel an edit, use header Back, or switch tabs | F08-07/09 | Cancel restores the original. Leaving shows no prompt and creates no unintended save. | Not tested |
+| T08.04 | Manually add a break, light exercise, and moderate exercise | F08-10/11 | All can add cumulative points. The weekly goal counts moderate exercise records only. | Not tested |
+| T08.05 | Add or edit an actual record with a future date | F08 and F13 | Reproduce A02 in V1. A fix should prevent any early progress credit. | Not tested |
+| T09.01 | Turn the pet off and on from Progress and Personal Center | F09-01 through F09-06 | Both controls agree. Records and standard progress remain available. | Not tested |
+| T09.02 | Test 29.9, 30, and 38.2 points and correct a record | F09-07/08 | Points and stages agree. Check earned versus remaining points wording (A07). | Not tested |
+| T09.03 | View a day with no new activity | F09-09/10 and F11-09 | A missed day deducts no points and leaves the pet unharmed. | Not tested |
+| T10.01 | Edit nickname and avatar, save, cancel, and try invalid input | F10-02/03 | Local profile changes propagate when saved. Cancel preserves existing values. | Not tested |
+| T10.02 | Apply a goal this week, schedule it next week, and cancel | F10-04 through F10-06 | Activity minutes stay unchanged. Applying a goal this week clears the future goal. | Not tested |
+| T10.03 | Schedule another future goal after the earlier one takes effect | F10-06 | Reproduce A05 in V1. A fix should preserve the active goal. | Not tested |
+| T10.04 | Toggle global reminders while study is running or paused | F10-08/09 and F02/F03 | Study and reminders have separate controls. Turning reminders on skips old notifications. | Not tested |
+| T10.05 | Open Settings, History, Pet, and Help from Personal Center | F10-07/11 through F10-15 | Verify each Back destination. The header control uses fixed routes. | Not tested |
+| T11.01 | Simulate a reminder and advance study and activity timers | F11-01 through F11-05 | Controls are available under the right conditions and award no points themselves. | Not tested |
+| T11.02 | Toggle the simulated device | F11-06/07 | The demo requests no real permissions, imports no data, and deletes no records. | Not tested |
+| T11.03 | Preview tomorrow and return to today | F11-08 through F11-10 | The displayed date changes, records stay intact, and no activity is added. | Not tested |
+| T11.04 | Cancel and confirm an empty reset | F11-11/13/15 | State is replaced only on confirmation, which returns to Setup. | Not tested |
+| T11.05 | Cancel and confirm reloading samples | F11-12/14/15 | Confirm replaces existing state with samples and returns to Setup. | Not tested |
+| T12.01 | Test header Back and browser Back separately | F12-01 through F12-10 | Record each destination and the effects on drafts and active tasks. | Not tested |
+| T12.02 | Refresh Study, Activity, Confirmation, and draft screens | F12-11 through F12-13 | Saved state recovers. V1 does not reconcile elapsed time while closed. | Not tested |
+| T12.03 | Open routes with missing prerequisites and an unknown route | F12-14 through F12-17 | The app explains what's missing and offers a way back, without a blank screen or false completion. | Not tested |
+| T12.04 | Test a local write failure or damaged state | F12-12 and F00-02 | Identify failure handling and recovery limits. | Not tested |
+| T13.01 | Test required fields, whitespace, formats, numeric limits, and steps | F13-01 through F13-06 | Errors appear in English, focus moves correctly, and invalid inputs do not submit. | Not tested |
+| T13.02 | Try Tab, Shift+Tab, Escape, and Close in dialogs | F13-07 through F13-12 | Check the three reminder dialogs that require an explicit action, along with the other dialogs. | Not tested |
 
-## 已知问题到流程、用例和代码的映射
+## Known Issues by Flow, Test Case, and Code
 
-| Audit ID | 当前问题 | 流程与用例 | 主要实现位置 | 后续改动状态 |
+| Audit ID | Baseline issue | Flow and case | Main implementation | Status at baseline |
 |---|---|---|---|---|
-| A01 | saved活动继续占用新任务 | F04-03 / F05-12；T04.05 / T05.05 | App.jsx startActivity、Confirmation | 未修改 |
-| A02 | 未来实际记录提前获得进度 | F05 / F08 / F13；T08.05 | App.jsx ActivityFields、Record、Confirmation；model.js | 未修改 |
-| A03 | 顶部返回丢备用输入 | F06-09 / F12-06；T06.02 | App.jsx back、Backup、planDraft | 未修改 |
-| A04 | 名称静默推断强度 | F04-05 / F05-03；T07.06 | App.jsx startActivity、ActivityFields | 待讨论 |
-| A05 | 生效目标被未来预约覆盖后回退 | F10-06；T10.03 | App.jsx goal弹窗；model.js goalFor | 未修改 |
-| A06 | 改期到过去仍待执行 | F07-11/12；T07.03 | App.jsx reschedule、PlanEditor | 未修改 |
-| A07 | 阶段累计与剩余文案混淆 | F09-03；T09.02 | App.jsx Meter、Pet | 未修改 |
+| A01 | A saved task blocks a new activity | F04-03 / F05-12 and T04.05 / T05.05 | App.jsx startActivity and Confirmation | Unchanged |
+| A02 | Future-dated actual records grant credit early | F05 / F08 / F13 and T08.05 | App.jsx ActivityFields, Record, and Confirmation. model.js. | Unchanged |
+| A03 | Header Back loses backup entries | F06-09 / F12-06 and T06.02 | App.jsx back, Backup, and planDraft | Unchanged |
+| A04 | The app infers intensity from the activity name without asking | F04-05 / F05-03 and T07.06 | App.jsx startActivity and ActivityFields | Pending discussion |
+| A05 | Replacing a future goal can revert the active goal | F10-06 and T10.03 | App.jsx goal dialog and model.js goalFor | Unchanged |
+| A06 | A reschedule into the past remains pending | F07-11/12 and T07.03 | App.jsx reschedule and PlanEditor | Unchanged |
+| A07 | The labels for points earned and remaining are unclear | F09-03 and T09.02 | App.jsx Meter and Pet | Unchanged |
 
-## 详细变更记录模板
+## Detailed Change Record Template
 
 ```text
-日期 / 分支 / 提交：
-涉及用户任务：Txx.yy
-涉及流程节点：Fxx-xx → Fxx-xx
-问题与证据：真实课堂反馈编号 / 开发者audit编号 / 小组决策日期
-修改前：具体触发条件与原行为
-修改后：用户现在能如何操作，结果是什么
-代码范围：文件与函数
-验证：自动测试结果 + 浏览器任务结果 + 数据前后值
-未覆盖 / 剩余问题：
+Date / branch / commit
+User task — Txx.yy
+Flow steps — Fxx-xx → Fxx-xx
+Problem and evidence — Classroom feedback ID, developer audit ID, or group decision date
+Before — Trigger and previous behavior
+After — What the user can do and what happens
+Code scope — Files and functions
+Verification — Automated test results, browser walkthrough outcomes, and values before and after
+Coverage gaps and remaining issues
 ```
 
-示例（拟议，尚未实施）：`F05-12 / T05.05 / A01：保存活动后查看进度不再保留阻挡下一活动的saved任务；验证学习休息保存 → 进度 → 原计划运动可开始，旧记录仍只计一次。`
+Example proposed at the baseline stage (`F05-12 / T05.05 / A01`). After the user saves an activity and opens Progress, clear the saved task that blocked the next activity. Verify that saving a study break, opening Progress, and starting the original plan works, and that the earlier activity counts once.
 
-## 版本维护约定
+## Version Maintenance
 
-保留此文件作为v1基线。实施v2后另建对应版本图或显式标记新增、修改、删除分支，并在更新日志引用稳定编号。若流程删除，保留其旧编号及原因。技术验证和参与者结果分开记录；未测不写通过。小组界面语言继续英文，本说明为中文内部协作材料。
+Keep this file as the V1 baseline. For V2, add a versioned diagram or clearly mark added, changed, and removed branches. Cite stable IDs in the change notes. If a flow is removed, retain its old ID and explain why. Record technical verification and participant feedback separately. A pass requires an executed test. Keep the interface and collaboration guide in English.

@@ -1,38 +1,38 @@
-# 核心交互调整方案｜已批准并实施
+# Approved Core Interaction Changes
 
-日期：2026-11-20。用户通过本chat的三项选择分别批准下述方案，现已在本地代码实施并验证，保留现有灰度视觉。这是用户授权，不推定全组已独立确认。
+On November 20, 2026, the user approved the three changes below. They were implemented and verified locally using the existing grayscale design. The record reflects the user's authorization.
 
-## 1. 运动强度由用户确认
+## 1. Users Confirm Exercise Intensity
 
-当前：系统根据活动名称猜测 Light 或 Moderate；只有进入 Edit 才能修改。
+Previously, the app inferred **Light** or **Moderate** from the activity name. Users had to select **Edit** to change the suggestion.
 
-建议：计划运动的 Activity Confirmation 页面直接显示必选字段 **Actual intensity**，初始值 **Choose intensity**，选项为 **Light** 和 **Moderate**。用户选择后才可保存。说明文字：**Only moderate planned exercise counts toward your weekly goal.** 不增加一次独立页面，也不在运动开始前要求判断实际强度。
+In the planned exercise **Activity Confirmation** screen, show a required **Actual intensity** field with the initial prompt **Choose intensity** and the choices **Light** and **Moderate**. Require a selection before saving. The helper reads **Only moderate planned exercise counts toward your weekly goal.** The user makes the choice on the existing confirmation screen after the activity.
 
-变化：取消依据名称的自动猜测；实际记录仍由用户自报。学习休息和每周中等强度运动继续分别统计。手动补录选择 Planned Exercise 时也采用明确确认的规则。
+Intensity is self-reported. Study breaks and weekly moderate exercise remain separate totals. The explicit intensity choice also applies when entering a **Planned Exercise** record manually.
 
-取舍：保存运动多一次明确选择，但统计含义更透明。用户已批准。浏览器验证运动确认和手动补录都要求明确选择，Light与Moderate对统计的贡献分别正确。
+The tradeoff is one more choice when saving exercise in exchange for clearer totals. A browser walkthrough confirmed that both exercise confirmation and manual entry required a choice, and that **Light** and **Moderate** contributed to the correct totals.
 
-## 2. 启动前的入口文案
+## 2. Preparation Button Labels
 
-建议保留现有准备页与手动开始计时，只调整会造成重复启动误解的文案：
+The preparation screens retain the manual timer start. These labels describe the screen the user opens next.
 
-| 位置 | 当前 | 建议 |
-|---|---|---|
-| 首页，尚未开始学习 | Start Studying | Open Study Session |
-| 休息提醒 | Start Break | Prepare Break |
-| 运动计划详情 | Start Activity | Prepare Activity |
-| 活动准备页 | Start Activity | 保留 |
+| Location | Previous label | Approved label |
+| --- | --- | --- |
+| Home before a study session starts | Start Studying | Open Study Session |
+| Break reminder | Start Break | Prepare Break |
+| Plan Details | Start Activity | Prepare Activity |
+| Activity preparation | Start Activity | Start Activity |
 
-变化：不自动启动计时，不减少准备或退出机会。按钮更准确地描述下一步。用户已批准。
+Users still decide when to start timing and can leave the preparation screen.
 
-## 3. 保存反馈优先展示实际活动
+## 3. Saved Feedback Leads With the Activity
 
-当前：Activity saved 后首先突出成长点数。
+Previously, the **Activity saved** screen emphasized growth points first.
 
-建议：首先展示 **Activity saved**，其下显示实际活动名称、时长和类别，例如 **Short walk · 3 min · Study Break**；之后展示本次成长点数和累积结果。轻量计划运动补充：**This activity adds to your cumulative progress. Light activity does not add to your weekly moderate exercise minutes.** 宠物关闭时不显示宠物等级，但普通累计进度仍在。
+Show **Activity saved** followed by the actual activity name, duration, and category. For example, **Short walk · 3 min · Study Break**. Then show the growth points earned and the cumulative total. For light planned exercise, display **This activity adds to your cumulative progress. Light activity does not add to your weekly moderate exercise minutes.** When the pet is off, hide its stage and keep ordinary cumulative progress visible.
 
-变化：奖励计算规则、记录内容和退出按钮不变。用户已批准。浏览器已验证活动信息优先、轻量运动说明，以及关闭宠物时隐藏等级。
+The point rules, record fields, and exit controls stayed the same. Browser checks confirmed the new order, the light-exercise explanation, and the hidden stage when the pet was off.
 
-## 第一批已实施的缺陷修复
+## Defects Fixed in the First Batch
 
-保存后新任务阻挡、未来实际记录、备用输入返回丢失、周目标生效、过去改期和阶段进度文案均已实现并完成针对性验证。缺陷修复与本文件的交互选择分开记录，不代表全组已独立决定采用。
+The first batch fixed the blocked next task after saving, future-dated activity records, lost backup form entries on Back, effective weekly goals, past dates and times when rescheduling, and pet stage progress labels. These fixes received targeted checks and are documented separately from the three interaction decisions.

@@ -1,12 +1,12 @@
 # Lo-fi V2 — local iteration in progress
 
-- [第一批变更说明与走查](iteration-01-zh.md): implemented repairs, verification and remaining issues.
-- [核心交互方案](interaction-proposals-zh.md): user approved and locally implemented.
+- [First changes and walkthrough](iteration-01-zh.md): implemented repairs, verification and remaining issues.
+- [Core interaction changes](interaction-proposals-zh.md): user approved and locally implemented.
 - [V2 user flow changes (English)](flow-changes-v2-zh.md) maps the November 20 changes to stable V1 flow IDs.
 
 ## V1 baseline for V2 review — 2026-11-20
 
-- [Complete Chinese user-flow baseline and task walkthrough checklist](user-flow-baseline-zh.md): F00–F13, stable node/case IDs, current defects and change-log template.
+- [Complete V1 user-flow baseline and walkthrough checklist](user-flow-baseline-zh.md): F00–F13, stable node/case IDs, current defects and change-log template.
 - [Visual review document](user-flow-review-zh.html): the same diagrams with navigation and zoom; Mermaid loads from a public CDN. While Vite is running, open `/docs/lo-fi-v2/user-flow-review-zh.html`.
 - Regenerate the visual document with `python scripts/build-flow-review.py` after editing the Markdown source.
 - [English agent review notes](agent-review-notes-en.md): review responsibilities, document IDs, verification boundaries and reporting format.

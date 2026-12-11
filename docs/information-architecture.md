@@ -20,7 +20,7 @@ Earlier IA below describes the original baseline where superseded.
 
 # Current information architecture
 
-This describes the inspected React implementation, not every future idea in the original documents. The unmodified source IA text is retained in [original-documents/extracts/information-architecture.md](original-documents/extracts/information-architecture.md).
+This describes the inspected React implementation, not every future idea in the original documents. Read the original design scope in the [English translation of the source IA](original-documents/extracts/information-architecture.md).
 
 ## Navigation
 

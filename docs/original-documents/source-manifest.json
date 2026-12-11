@@ -1,9 +1,13 @@
 [
   {
-    "filename": "SI684 Lo-fi v1｜信息架构与用户流程（中文版） (2).docx",
-    "sha256": "21e560442eca18c6e1c97a040e01fed61030e18fefd4bfb0bc132bf0cfa50d66",
-    "bytes": 4823584,
-    "provenance": "User-supplied original recovered from the previously provided Downloads path; copied unchanged on 2026-11-07."
+    "filename": "draft_SI684_Causal_Diagrams.docx",
+    "sha256": "3fee3e630696c6af5600a9e84e890399544f3c8aeb8f090ccc6ea469c288b080",
+    "bytes": 469753,
+    "provenance": "English translation of the user-supplied Word document. The source bytes remain in the pinned source revision.",
+    "original_sha256": "c0cf5158e2729eba816bea62a47785a156c1c5e03f1ffbf13029dd047a82c165",
+    "original_bytes": 471199,
+    "original_blob": "cb184841cba4c3809e836b66825a089231e39996",
+    "original_revision": "0da256151231c97a59629f1a79c9b0680d3c1415"
   },
   {
     "filename": "Design project problem statement.docx",
@@ -12,9 +16,13 @@
     "provenance": "User-supplied original recovered from the previously provided Downloads path; copied unchanged on 2026-11-07."
   },
   {
-    "filename": "draft_SI684_Causal_Diagrams.docx",
-    "sha256": "c0cf5158e2729eba816bea62a47785a156c1c5e03f1ffbf13029dd047a82c165",
-    "bytes": 471199,
-    "provenance": "User-supplied original recovered from the previously provided Downloads path; copied unchanged on 2026-11-07."
+    "filename": "SI684_Lo-fi_V1_Information_Architecture_and_User_Flows.docx",
+    "sha256": "af5b3ab4215d14856d8aa43556e4b096581a661d45c2eb3a6ba0f473b3cf8558",
+    "bytes": 417631,
+    "provenance": "English translation of the user-supplied Word document. The source bytes remain in the pinned source revision.",
+    "original_sha256": "21e560442eca18c6e1c97a040e01fed61030e18fefd4bfb0bc132bf0cfa50d66",
+    "original_bytes": 4823584,
+    "original_blob": "3e9f2e1fb106b30336fd525f6cec5ab80b6c103c",
+    "original_revision": "0da256151231c97a59629f1a79c9b0680d3c1415"
   }
 ]

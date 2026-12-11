@@ -33,7 +33,7 @@ The supplied source documents name Weichen Liu, Zhongguo He, Zhengbin Song, Qiuy
 
 - [Original documents and provenance](original-documents/README.md)
 - [Problem statement text](original-documents/extracts/problem-statement.md)
-- [Original IA and flows text](original-documents/extracts/information-architecture.md)
+- [English translation of the original IA and flows](original-documents/extracts/information-architecture.md)
 - [Causal diagram draft text](original-documents/extracts/causal-diagrams.md)
 - [Current IA](information-architecture.md), [flows](user-flows.md), and [decision register](design-decisions.md)
 

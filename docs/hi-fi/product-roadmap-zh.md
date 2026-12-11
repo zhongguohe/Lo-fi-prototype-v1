@@ -1,71 +1,69 @@
-# 当前目标更新：完整可演示的高保真原型
+# Updated Goal: A Complete High-Fidelity Prototype for Demonstration
 
-2026-12-04 用户明确表示“可以不实际使用，做出来就行”，并接受模拟账号、同步状态。因此当前交付目标已调整：把界面和交互流程做完整，不要求接真实账号、邮件或云数据库。下方“上市”路线保留作历史方向，不作为当前必须完成的任务。
+On December 4, 2026, the user confirmed that a working demonstration was sufficient and accepted simulated accounts and sync states. The deliverable changed to a complete set of interfaces and interaction flows for demonstration. Live accounts, email, and cloud storage moved outside that deliverable. The earlier release roadmap remains below as a historical record.
 
-第四轮已加入模拟登录/注册、昵称设置、密码重置邮件预览，以及同步中、成功、离线、失败与重试。54 项自动测试通过，主要模拟路径已在浏览器走查。[演示步骤](demo-walkthrough-zh.md)。
+Iteration 04 added simulated sign-in and registration, nickname editing, a password reset email preview, and sync states for loading, success, offline, failure, and retry. All 54 automated tests passed, and a developer walked through the main simulations in a browser. See the [historical demo walkthrough](demo-walkthrough-zh.md).
 
 ---
 
-# Move More：从高保真到可发布产品
+# Move More Roadmap Toward a Product Release
 
-2026-12-04。用户明确希望逐步升级，最终成为可以上市的成熟 app。本文件区分已经完成的第一步与待实现的工作，不把计划写成现有功能。
+On December 4, 2026, the user described a longer-term goal of developing a release-ready app. This roadmap records what the first iteration delivered and what was still planned at that point.
 
-## 产品定位
+## Product Scope
 
-面向 18 岁以上、长时间学习的大学生。帮助用户在学习中短暂活动，并为学习以外的运动准备可调整的计划。学习休息与中等强度计划运动继续分别统计；记录经用户确认后才计入。宠物可关闭，错过一天不会扣分。
+Move More supports college and graduate students aged 18 and older who study for long periods. It helps them move briefly during study sessions and make flexible plans for exercise outside study time. Study breaks and moderate-intensity planned exercise are counted separately, and a record counts once the user confirms it. The virtual pet is optional, and taking a day off never deducts points.
 
-## 路线与完成标准
+## Roadmap and Completion Criteria
 
-| 阶段 | 做什么 | 达到什么程度才算完成 | 当前状态 |
+| Stage | Planned work | Completion criteria | Status at the first iteration |
 | --- | --- | --- | --- |
-| 1. 高保真基础 | 统一视觉、首页、专注计时、计划和记录、真实记录驱动的周图表、宠物插画、数据导出 | 主流程可操作；原模型测试和构建通过；实际浏览器走查 | 已完成第一轮，见验证记录 |
-| 2. 交互与本地可靠性 | 缩短初始设置；计划草稿恢复；完善存储校验与迁移；跨标签页冲突处理；计时按经过时间校正；可靠保存/导入恢复与错误状态 | 刷新、后台、损坏存储、重复操作和异常中断有明确结果；不重复计分 | 尚未实现；建议下一步 |
-| 3. 账号和云端数据 | 明确账号方式；每个用户独立数据；后端与数据库；离线写入和同步冲突；导出、删除和备份恢复 | 不同账号之间无法读取对方数据；同一账号跨设备一致；备份可恢复 | 尚未实现 |
-| 4. 真实提醒与设备能力 | 先确定 mobile web / 可安装 web app / 原生 app；实现与平台匹配的提醒和权限；设备数据仅在需要时接入 | 关闭页面、锁屏、无网络、拒绝权限等情况下均有测试结果及清楚边界 | 尚未实现 |
-| 5. 小规模试用 | 真实学生完成学习休息、备用计划、修改记录等任务；记录问题和修复；检查阅读、键盘和屏幕阅读器体验 | 有真实试用证据、关键问题修复和设备测试矩阵 | 尚未进行 |
-| 6. 发布准备 | 明确数据用途和保留方式；账号删除；产品隐私说明；安全与性能检查；错误监控；支持入口；发布及回退流程 | 核心操作可靠；数据隔离验证；有恢复方案；目标平台发布要求逐项确认 | 尚未进行 |
+| 1. High-fidelity foundation | Unify the visual design and build Home, the focus timer, plans, records, a weekly chart driven by saved records, companion illustrations, and data export. | The main flows work. Existing model tests and the build pass, and a developer walks through the flows in a browser. | Complete. See the verification notes. |
+| 2. Interaction and local reliability | Shorten setup, recover plan drafts, improve storage validation and migration, handle tab conflicts, reconcile timers using elapsed time, and implement reliable saves, imports, and error states. | Refreshing, backgrounding the app, corrupt storage, repeated actions, and interrupted operations have clear outcomes. Activity earns credit once. | Proposed next. |
+| 3. Accounts and cloud data | Choose an account model, isolate each user's data, build a backend and database, handle offline writes and sync conflicts, and support export, deletion, and backup recovery. | Account data is isolated, one account sees consistent data across devices, and backups can be restored. | Pending. |
+| 4. Live reminders and device support | Choose mobile web, an installable web app, or a native app. Implement platform-appropriate reminders and permissions. Use device data only where needed. | Tests cover a closed or locked screen, offline use, and denied permissions. The behavior in each condition is documented. | Pending. |
+| 5. Small pilot | Observe students completing study breaks, using backup plans, and correcting records. Address reported issues and test readability, keyboard navigation, and screen readers. | The team has evidence from real users, fixes for key issues, and a device test matrix. | Pending. |
+| 6. Release preparation | Define data use and retention, account deletion, the privacy notice, security and performance checks, error monitoring, support, and deployment and rollback. | Core actions are reliable, data isolation is verified, recovery is documented, and relevant platform release requirements are confirmed. | Pending. |
 
-## 第二轮实际进展（2026-12-04）
+## Iteration 02 Progress on December 4, 2026
 
-已完成：按经过时间校正计时、刷新后的新建/备用/编辑草稿恢复、完整数据校验、一个历史本地备份、损坏数据保护入口、JSON 导入前检查与确认、标签页冲突检测。36 项自动测试通过；实际浏览器验证了草稿恢复、离开页面后恢复计时、导出再导入及多标签页冲突提示。
+The app reconciled timers using elapsed time, restored new, backup, and edit drafts after refresh, and validated saved data. It added one prior local checkpoint, a recovery path for damaged data, JSON import review and confirmation, and detection of changes from another tab. All 36 automated tests passed. Browser checks covered draft recovery, timer recovery after navigating away, an export and import round trip, and the multi-tab conflict message.
 
-第二阶段仍有未完成的部分：真正并发写入的原子同步、持久草稿跨设备恢复、完整版本迁移策略、真机长时间后台/锁屏测试和全流程异常注入。当前草稿只保存在该标签页，历史备份只有一个检查点。不能把这些本地改进称为已经具备云同步或真实推送。
+Atomic concurrent writes, draft recovery across devices, a full version migration strategy, extended background and lock-screen testing on physical devices, and broader failure testing were still pending. Drafts were local to the current tab, and only one checkpoint was kept. These local improvements supported the prototype's existing browser-only data model.
 
-## 推荐的下一轮
+## Recommended Work After Iteration 01
 
-先完成第二阶段。当前浏览器存储和 setInterval 计时适合这一轮原型走查，无法作为成熟产品的可靠性基础。应先修复“刷新、后台、草稿恢复、数据异常”这几个实际使用问题，再接云端账号，避免将脆弱状态模型直接复制到后端。
+Complete stage 2 first. Browser storage and `setInterval` supported the first walkthrough. A release-ready version would need dependable recovery after refreshes, backgrounding, interrupted drafts, and storage errors. Resolve those failure modes before designing cloud account storage around the same state model.
 
-UI 也需要继续迭代：把首次设置拆成更短步骤；运动列表减少重复空状态；计划编辑器显示明确步骤和摘要；宠物页与确认反馈补充更完整状态。方向需结合用户后续反馈，不假称已经有小组评价或研究支持。
+Break setup into shorter steps, reduce repeated empty states in the exercise list, give the plan editor clear steps and a summary, and document more companion and activity-confirmation states. Use later feedback to guide the changes.
 
-## 本轮能做与不能做
+## Iteration 01 Capabilities
 
-本轮能运行、填写计划、完成计时流程、确认/修改记录、查看周趋势、开关宠物、导出本地 JSON 数据。第一次打开不会自动添加示例记录。
+The prototype supported creating plans, completing the timer flow, confirming and editing records, seeing weekly trends, toggling the pet, and exporting JSON. On first launch, sample records were optional.
 
-本轮没有账号、云端同步、关闭页面后的推送、真实设备连接、商店安装包或监控。JSON 导出暂不提供导入恢复。界面达到更完整的第一轮高保真表现，不能据此称为已经可以上市。
+Accounts, cloud sync, push reminders after closing the page, live device connections, store packages, and monitoring were pending. JSON import and restore arrived in a later iteration. The first high-fidelity build was ready for walkthroughs, with product release criteria still pending.
 
-## 本地使用
+## Running the Prototype Locally
 
-需要与项目 Vite 版本兼容的 Node.js 和 npm。在项目目录运行：
+Use a version of Node.js and npm supported by the project's Vite version. Run the following from the project directory.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-打开终端显示的地址。首轮设置后从 Home 开始。测试快捷操作仍在标注为 Prototype time controls 的折叠区中；只用于演示，不代表真实活动证据。生产构建使用 hash 路由，以支持静态托管刷新。
+Open the address printed in the terminal. Complete Initial Setup and begin on **Home**. The **Prototype time controls** disclosure contains shortcuts for demonstration. Activity still requires confirmation. The production build uses hash routing so pages can refresh on a static host.
 
-## 版本
+## Iteration 01 Version
 
-本轮在独立本地分支 `codex/hifi-foundation-2026-12-04` 开发，保留原始仓库历史和修改前源码 ZIP。未向 GitHub 推送、合并或公开部署。后续升级沿用本轮代码，不需要重建项目。
+The team developed this iteration on the local branch `codex/hifi-foundation-2026-12-04` and kept both the repository history and a source ZIP from before the changes. This iteration ended locally before publication. Later iterations used the same codebase.
 
+## Iteration 03 Progress on December 4, 2026
 
-## 第三轮实际进展（2026-12-04）
+Setup moved to three steps for study rhythm, goals and the pet, and final review. Refreshing the current tab restores the draft. Exercise plans gained **Upcoming** and **Past plans** views, with groups for in-progress, overdue, today, and future plans. The editor gained a way to return to drafts, duration shortcuts, and clearer save feedback. Activity History can filter by name, type, and date range. All 44 tests and the build passed. A developer checked the main flows in a browser.
 
-首次设置已拆成学习节奏、目标/宠物、最终确认三步，并支持当前标签页刷新恢复。运动计划改为 Upcoming/Past plans；按正在进行、需要重新安排时间、今天和之后分组。增加草稿继续入口、时长快捷选择与明确保存反馈。活动历史新增名称、类型和日期范围组合筛选。44 项测试与构建通过，主要路径已在浏览器走查。
+The next proposed work was to define the account and cloud data boundaries and check physical devices and accessibility. Live push reminders, account isolation, and synchronization were still pending.
 
-接下来的重点可以转向账号与云端数据边界设计及实现，配合真机与可访问性检查。真实推送、账号隔离和同步仍未实现；前三轮完成不代表已经可以上市。
+## Iteration 05 Progress on December 4, 2026
 
-
-## 第五轮实际进展（2026-12-04）
-
-本轮完成核心体验调整：学习/暂停/休息提醒等状态有明确图标与配色；活动完成后展示分类进度和已确认贡献；宠物有三种成长外观、互动和明确标注的未来预览；顶部统一 Demo 控件便于演示。现有积分和可选宠物规则不变。66 项自动检查通过，主要状态与保护条件已在浏览器走查。当前仍以完整可演示原型为交付目标。
+Study, pause, and break-reminder states gained distinct icons and colors. The activity receipt shows separate progress totals and the confirmed activity's contribution. The companion has three growth appearances, interactions, and clearly labeled previews of future looks. A single **Demo** menu in the header brings together presentation shortcuts. Point calculations and the optional companion stayed consistent with earlier stages. All 66 automated checks passed, and a developer checked the main states and safeguards in a browser. The deliverable remained a complete demonstrable prototype.

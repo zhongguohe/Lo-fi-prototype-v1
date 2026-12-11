@@ -1,17 +1,17 @@
-# 2026-11-23｜灰度 V2 与彩色版的分支安排
+# Branch Decision for the Grayscale V2 and Color Edition
 
-用户报告小组决定先以已确认的灰度版提交V2，并要求将更新的彩色版单独放到分支，main维持灰度V1→V2的原型演进。
+On November 23, 2026, the user reported that the group had chosen the reviewed grayscale V2 for submission. The user asked to keep the updated color edition on its own branch and use the grayscale V1-to-V2 progression on `main`.
 
-| 位置 | 用途 |
-|---|---|
-| `main` | 采用已走查的灰度V2，作为本次作业的共同代码 |
-| `Valen_branch` / PR #1 | 灰度V2及本次冲突解决，合入main的入口 |
-| `codex/color-prototype-2026-11-23` | 完整保留彩色Prototype 2，提交39dae0d；以后可独立继续设计或提PR |
+| Location | Purpose |
+| --- | --- |
+| `main` | Shared code for the assignment, using the reviewed grayscale V2. |
+| `Valen_branch` and PR #1 | Source of the grayscale V2 changes and the conflict resolution for the merge to `main`. |
+| `codex/color-prototype-2026-11-23` | Complete color Prototype 2 at commit `39dae0d`, available for independent design work or a later pull request. |
 
-先推送并验证彩色保留分支，再处理PR冲突。灰度产品源码、样式、依赖、测试及工作流与先前已确认的457e138保持一致；仅增加本次分支决策说明。彩色版的离线HTML、构建器、样式与专属功能从当前产品树退出，仍可在彩色分支取回。没有删除彩色提交或改写main历史。
+The color branch was pushed and verified before the pull request conflicts were resolved. The grayscale source code, styles, dependencies, tests, and workflow matched the previously reviewed commit `457e138`. This branch decision is the documentation added at that point. The color edition's offline HTML, builder, styles, and dedicated features are available on its branch.
 
-两条历史通过普通merge保留，不是reset或force push。main历史仍记录曾经的彩色迭代及本次恢复灰度的决策；“main采用灰度”指当前可运行版本，不代表抹掉历史。
+A regular merge preserved both histories. The `main` history includes the earlier color iteration and the decision to restore the grayscale runnable prototype.
 
-灰度版已知限制仍成立：草稿刷新恢复、后台真实经过时间、全面无障碍及实际手机验证未补齐。视频录制、Canvas提交和作业回执仍需小组完成。
+Draft recovery after refresh, elapsed-time handling in the background, full accessibility checks, and testing on physical phones were still pending. The group remained responsible for recording the video, submitting it in Canvas, and confirming the receipt.
 
-本轮验证：22项自动测试通过，生产构建通过，git diff --check通过；源码、测试、依赖、入口、工作流和脚本与457e138比较无差异。没有新增功能，本轮未重复完整浏览器走查，沿用已记录的灰度交互验证及其限制。
+All 22 automated tests, the production build, and `git diff --check` passed. The source, tests, dependencies, entry point, workflow, and scripts matched `457e138`. This branch decision added no features. Browser verification for the grayscale interactions comes from the earlier documented checks and carries the same limits.

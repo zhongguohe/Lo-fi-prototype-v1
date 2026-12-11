@@ -51,40 +51,40 @@ Klasnja, P., Meza, R. D., Pullmann, M. D., Mettert, K. D., Hawkes, R., Palazzo, 
 Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68-78.
 
 
-小组异步协作log:
-把三个组件分别定位为触发行为、中断后的恢复、长期维持，避免多个功能都只是在重复提醒。
-坚持把产品功能与用户内部变化分开：notification 是功能，计划在正确时刻变得显著、决策成本下降才是机制。
-保持两个目标行为分开记录。短暂起身不能自动算作中等强度运动，避免通过宽松口径制造虚假的成功。
-把虚拟宠物定义为 competence feedback，而不是控制用户的奖惩工具。取消完美 streak、清零惩罚和 guilt 文案，并保留关闭和调整权。
-奖励只由可信的真实活动触发，不把打开 app 或手动点一下完成当成核心成功指标。
-建议同时评估行为结果和动机质量，包括用户是否感到被控制、奖励是否增加压力、是否愿意在没有奖励时继续行动。
+Asynchronous Team Collaboration Log
+Assign the three components to initiating behavior, recovering from interruptions, and maintaining activity over time. This gives each component a distinct purpose.
+Distinguish product features from the changes they produce for the user. A notification is a feature. Making a plan salient at the right moment and reducing the effort of deciding are mechanisms.
+Track the two target behaviors separately. Count a brief stand or movement break in its own category so that moderate exercise totals reflect moderate exercise.
+Treat the virtual pet as feedback that supports a sense of competence. Keep the controls for adjusting or turning it off, and remove perfect streaks, resets as penalties, and language that makes users feel guilty.
+Award rewards for credible evidence of actual activity. Evaluate completion of activity independently of opening the app or tapping a completion button.
+Evaluate behavioral outcomes and the quality of motivation. Ask whether users feel controlled, whether rewards create pressure, and whether they would keep moving without a reward.
 
-提醒不是越多越好。如果用户正处于高专注或高风险任务，提醒可能被忽略，也可能让人关闭整个系统。提醒时间和可调整性应作为 moderator，而不是默认用户一定会响应。
-应优先保留 coping plan。相比再增加一种提醒，提前准备短版运动或改期选项更直接地处理作业、会议和疲劳造成的计划中断。
-虚拟宠物既有价值也有风险。它能让长期健康收益变得更接近，但也可能把运动变成外部任务。最稳妥的做法是让宠物展示累积进步，而不是以失去、死亡或退级制造压力。
-自动化应减少执行负担，而不是夺走决定权。系统可以自动记录、给出候选时间和推荐活动，但目标、改期、数据修正与退出决定应由用户确认。
-不必要求运动本身非常有趣。学生可能并不享受每次运动，但可以认同它与精力、学习状态和长期健康有关。设计应帮助用户形成这种 personally meaningful reason。
-最终成功不等于更高 app engagement。如果用户能稳定活动并逐渐减少对提醒和宠物的依赖，这可能说明行为已经被内化，而不是产品失败。
+More reminders can make the experience worse.Students may ignore prompts during focused or high-stakes tasks or turn the system off. Treat timing and adjustability as moderators of the response.
+Keep coping plans a priority.Preparing a shorter workout or a new time directly addresses disruptions from assignments, meetings, or fatigue.
+A virtual pet has benefits and risks.It can make long-term health benefits feel more immediate, and it can make exercise feel like an obligation. Show cumulative progress and keep loss, pet death, and demotion out of the feedback.
+Automation should reduce effort and preserve user choice.The system can log activity, suggest times, and recommend activities. Users should confirm goals, schedule changes, record corrections, and whether to opt out.
+Exercise can be valuable even when it is sometimes unenjoyable.Students can value the energy, focus, and long-term health benefits of activity. The design should help them find a personally meaningful reason to move.
+Success can include using the app less often.Consistent activity with less reliance on reminders and the pet can suggest that the behavior has become internalized.
 
-组内需要快速确认的决策
-第三个组件是否明确叫 virtual pet，还是写成 cumulative progress feedback with an optional virtual pet。后者理论上更稳妥。
-study-break 默认值是否继续保留约 45 分钟学习加 3 分钟活动，并明确所有参数都可调整。
-运动中断时，用户最少获得哪两种选择：shorter backup 和 reschedule，是否还要加入 skip without penalty。
-哪些活动由设备自动识别，哪些可以由用户补录或修改；如何避免虚假 check-in。
-图中是否需要把远端健康结果画得更远或使用虚线，避免暗示单个功能直接降低疾病风险。
-最终文件由谁负责把英文正文从本工作包中单独导出，并检查页数、成员姓名和 Canvas 提交状态。
-下一阶段原型可以直接继承的界面
-Onboarding：选择两个目标、解释轻度活动与中等强度运动的区别、设置可调整默认值。
-Study session：开始计时、提醒出现、立即活动、稍后提醒、暂停本次提醒。
-Break action：选择走动、拉伸、倒水或自定义活动，并显示一个很短的完成反馈。
-Weekly exercise plan：选择活动、时间、时长，并提前设置一个短版 backup。
-Disruption flow：在计划无法完成时进行缩短、改期或无惩罚跳过。
-Progress：分别显示 study breaks 和 moderate exercise，再把可信活动汇总到累计进度或宠物成长。
-Data review：查看自动记录来源、修改错误记录、说明奖励为什么变化。
-Controls：调整或关闭通知、宠物和设备同步，保留明确的退出权。
-备选方案和边界
-如果组员不想把虚拟宠物作为第三个组件，可以改为 user review and correction of detected activity。它的路径可以是：可解释且可修改的记录提高 data trust，用户更愿意接受反馈，反馈再影响下一次计划。但如果只是让数据更准确、没有进一步改变用户的理解或选择，它仍然只是基础设施，不能自动当作完整干预组件。
-最重要的边界是：这些图表达的是可测试的设计假设。它们帮助团队决定原型需要呈现哪些交互、早期测试要观察什么，不应被写成已经证实的因果关系。
+Decisions for the Team
+Decide whether to name the third component Virtual Pet or Cumulative Progress Feedback With an Optional Virtual Pet. The broader wording fits the proposed mechanism more closely.
+Confirm whether the default study rhythm stays at about 45 minutes of study and three minutes of movement. Make clear that all settings are adjustable.
+Confirm the minimum options when exercise is disrupted. Offer a shorter backup and rescheduling, and decide whether to include skipping without a penalty.
+Decide which activities devices can detect automatically, which users can enter or correct, and how to avoid false check-ins.
+Decide whether to place distal health outcomes farther away in the diagrams or use dashed lines so the visual does not imply direct disease prevention by a single feature.
+Assign someone to export the English submission text separately and verify page count, team members' names, and the Canvas submission status.
+Screens to Carry Into the Next Prototype
+Onboarding. Choose two goals, explain light activity and moderate exercise, and set adjustable defaults.
+Study session. Start the timer, show the reminder, and let users move now, delay, or pause reminders for the session.
+Break action. Choose walking, stretching, getting water, or a custom activity, and show brief completion feedback.
+Weekly exercise plan. Choose the activity, time, and duration, and prepare a shorter backup.
+Disruption flow. Shorten, reschedule, or skip without penalty when the original plan is impractical.
+Progress. Show study breaks and moderate exercise separately, then use credible activity to update cumulative progress or pet growth.
+Data review. Show the source of automatic records, allow corrections, and explain changes to rewards.
+Controls. Let users adjust or turn off notifications, the pet, and device sync, with a clear way to opt out.
+Alternatives and Limits
+If the team prefers another third component, consider user review and correction of detected activity. Understandable, editable records could increase trust in the data. Users may then be more open to feedback and use it when making the next plan. More accurate records are supporting infrastructure unless they change what users understand or choose.
+The diagrams express testable design hypotheses. Use them to choose interactions for the prototype and decide what to observe in early testing. Causal effects remain to be established.
 
 SI 684 Design Project
 Causal Diagrams of the Intervention

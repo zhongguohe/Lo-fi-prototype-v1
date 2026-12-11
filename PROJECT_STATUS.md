@@ -1,3 +1,9 @@
+# English documentation update
+
+**Implemented and Verified:** The current branch includes English Lo-fi and Hi-fi guides, walkthroughs, and source-document translations. The V1 and V2 review renders all 17 diagrams and preserves their flow identifiers. The English Word copies retain the original document structure, with translated labels in the four information architecture figures. Original files and hashes are recorded in [source provenance](docs/original-documents/README.md).
+
+---
+
 # Browser-local public prototype — 2026-12-10 (America/Detroit)
 
 **Implemented and Verified (production build tested in Chromium):** The entry page identifies Move More as an SI 684 student project. Setup no longer asks for a name. Personal Center keeps optional display customization, JSON backups, and sample-data controls. The simulated device connection is retired. Existing version 1 backups still restore. The production page blocks network connections and native form submissions with Content Security Policy.

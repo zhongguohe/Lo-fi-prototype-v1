@@ -1,52 +1,52 @@
-# Lo-fi v2 第一批修改与走查记录
+# Lo-fi V2 First Changes and Walkthrough
 
-日期：2026-11-20。分支：`Valen_branch`。基于v1提交 `c22e7a8`，本轮代码尚未提交或推送。
+November 20, 2026. Branch `Valen_branch`. The local work described here was based on V1 commit `c22e7a8` and was recorded before it was committed or pushed.
 
-## 本次调整
+## Changes
 
-| 修改 | 原有行为 | 现在的行为 | 重点走查 |
-|---|---|---|---|
-| 保存后继续其他活动 | 查看进度后开始新运动会返回旧保存页 | 可以进入新活动；上一条记录保留且只计一次 | 保存学习休息 → View Progress → 运动计划 → Start Activity |
-| 实际活动日期 | 可填写未来日期并提前获得进度 | 只能保存今天或以前的实际记录 | Add Manual Record填明天，应出现日期提示 |
-| 备用方案返回 | 顶部返回丢输入，底部返回保留 | 两种返回都保留备用输入 | 修改备用活动 → 顶部Back → Next，再重复底部Back |
-| 每周目标 | 再次安排未来目标可能使当前目标回退 | 已生效目标保留，下一周使用新目标 | 目标90生效后预约120，本周仍为90 |
-| 运动改期 | 可以改到过去并继续显示待完成 | 过去日期和当天过去时间均有错误提示 | Reschedule选择过去日期或今天00:00 |
-| 宠物进度文案 | 本阶段已积累值被标为距升级所需 | 分别显示已积累和剩余值 | 总分38时，本阶段8/30、距下级22 |
-| 实际运动强度（用户已批准） | 名称关键词猜测，需Edit才能改 | 确认页直接必选Actual intensity，补录运动也需选择 | 不选强度时保存被阻止；选择后可保存 |
-| 准备入口文案（用户已批准） | 多个入口均使用Start，易误以为已开始计时 | 首页Open Study Session、提醒Prepare Break、计划Prepare Activity | 准备页仍由Start Activity手动开始计时 |
-| 保存反馈（用户已批准） | 首先突出点数，宠物关闭时仍可能显示等级 | 先展示名称、时长、类别；轻量运动解释统计，关闭宠物隐藏等级 | 分别保存Light和Moderate，核对反馈及周分钟 |
+| Change | Previous behavior | V2 behavior | Walkthrough |
+| --- | --- | --- | --- |
+| Start another activity after saving | Starting new exercise after viewing progress returned to the previous saved screen. | A new activity can start. The previous record remains and counts once. | Save a study break, select **View Progress**, open an exercise plan, and start the activity. |
+| Actual activity dates | A future date could grant activity credit early. | Actual records can be saved for today or an earlier date. | In **Add Manual Record**, enter tomorrow's date and check the field error. |
+| Back from the backup plan | The header Back control lost entries. The lower Back button retained them. | Both Back controls retain the backup fields. | Edit the backup activity, go back using the header, then select **Next**. Repeat using the lower Back button. |
+| Weekly goal | Scheduling another future goal could revert the active goal. | The active goal is preserved. The next goal takes effect the following week. | After 90 minutes takes effect, schedule 120 minutes. The current week stays at 90. |
+| Exercise rescheduling | A plan could be moved into the past and still show as pending. | Past dates and earlier times today produce field errors. | Try an earlier date or 00:00 today in **Reschedule**. |
+| Pet progress labels | The points earned in the current stage were labeled as points needed. | Points earned and points remaining appear separately. | At 38 total points, check for 8 of 30 in the current stage and 22 to the next stage. |
+| Actual exercise intensity | The app inferred the intensity from keywords. Changing it required **Edit**. | **Actual intensity** is required directly on confirmation and for manual exercise records. | Try to save with the field blank, then select an intensity and save. |
+| Preparation labels | Several buttons said **Start** before the timer started. | Home uses **Open Study Session**, the reminder uses **Prepare Break**, and plan details uses **Prepare Activity**. | Confirm that **Start Activity** on the preparation screen starts the timer. |
+| Saved activity feedback | Points were shown first, and the pet stage could appear even with the pet off. | The activity name, duration, and category appear first. Light exercise has an explanation, and the stage is hidden when the pet is off. | Save **Light** and **Moderate** activities separately and check the feedback and weekly minutes. |
 
-界面继续使用原有灰度布局。版本标识更新为V2；现有三个组件、两类活动、积分规则和宠物开关原则保持一致。
+The layout stayed grayscale and the version label changed to V2. The three components, two activity categories, point rules, and optional pet behavior stayed consistent.
 
-## 已完成的验证
+## Verification Completed
 
-- 自动测试：22项通过。覆盖未来记录拒绝保存与更正、历史未来记录暂不计分、目标跨周与再次预约、过去计划时间、已保存与未保存任务的区别，以及缺少强度的运动不能获得记录信用。
-- 构建：通过。仍有React Router已有的非阻断 use-client 提示。
-- 浏览器：用 `127.0.0.1:5173` 的独立测试数据验证，不清除用户 `localhost:5173` 中的记录。
-- 学习流程：模拟提醒 → 开始休息 → 推进1分钟 → 保存 → 查看进度 → 新运动准备页，成功。休息从3分钟变4分钟，总分23变24，中等运动仍为20分钟。
-- 草稿：顶部返回保留 Walk indoors；底部返回保留 Stretch at desk，后续成功保存计划。
-- 日期：过去改期日期被拒绝；未来改期成功；当天00:00被拒绝。未来实际记录显示错误且留在编辑页；更正为今天并保存14分钟Moderate运动后，周分钟为34、总分38。
-- 目标：预约90后通过演示日期推进到周一，再预约下一周120，页面显示本周90、下周120。
-- 宠物：38总分对应阶段2，本阶段8/30，剩余22。
-- 实际强度：准备运动 → 计时 → 完成 → 未选强度保存，出现英文必选错误；无需Edit即可选择。Light保存后总分38变39，周中等分钟仍为34；另一项Moderate保存后总分40、周中等分钟35。
-- 宠物关闭：从保存反馈进入个人中心关闭宠物，之后仍能开始另一运动；其保存反馈展示实际活动与40总分，不显示Stage。
-- 手动补录：类别改为Planned Exercise时，强度重置为Choose intensity；不选择则不能保存。
-- 准备入口：Open Study Session → Start Studying → 模拟提醒 → Prepare Break，进入Ready状态且计时仍为00:00；Start Activity才开始。休息保存反馈同样优先显示实际活动，宠物关闭时不显示Stage。
+- All 22 automated tests passed. Tests covered blocking future-dated records and edits, excluding previously saved future records from current totals, scheduling goals across weeks, rejecting past plan times, distinguishing saved and unsaved active tasks, and withholding credit when exercise intensity is blank.
+- The production build passed with React Router's existing non-blocking `use client` warnings.
+- The developer walkthrough used isolated test data at `127.0.0.1:5173`. Records on `localhost:5173` were preserved.
+- Study break. Simulate the reminder, begin the break, advance one minute, save, view progress, and open a new exercise preparation screen. Study breaks went from 3 to 4 minutes, points from 23 to 24, and moderate exercise stayed at 20 minutes.
+- Draft. The header Back control preserved **Walk indoors**. The lower Back button preserved **Stretch at desk**. The plan saved successfully.
+- Dates. A past reschedule date and 00:00 today were rejected. A future reschedule date saved. A future actual record showed an error and stayed open for editing. After correcting the date to today and saving 14 minutes of **Moderate** exercise, weekly minutes reached 34 and total points reached 38.
+- Goals. Schedule 90 minutes, advance the demo date to Monday, and then schedule 120 minutes for the next week. The screen showed 90 for this week and 120 for next week.
+- Pet. A total of 38 points showed stage 2, 8 of 30 points in the stage, and 22 points to the next stage.
+- Actual intensity. Prepare and time exercise, then finish. Saving without intensity showed the required field error in English. An intensity could be selected directly on confirmation. Saving **Light** increased points from 38 to 39 and kept weekly moderate minutes at 34. A subsequent **Moderate** activity brought the totals to 40 points and 35 weekly moderate minutes.
+- Pet off. Open Personal Center from saved feedback and turn off the pet, then start another exercise. Its saved feedback showed the activity and the 40-point total and omitted the stage.
+- Manual entry. Switching the category to **Planned Exercise** reset intensity to **Choose intensity** and required an explicit selection to save.
+- Preparation. From **Open Study Session**, select **Start Studying**, simulate the reminder, and select **Prepare Break**. The preparation screen showed **Ready** at 00:00. **Start Activity** began timing. Saving the break showed the activity first and hid the stage when the pet was off.
 
-截图位于 `prototypes/lo-fi-v2/screenshots/`，均为测试数据的开发者走查，不是参与者研究。
+Screenshots in `prototypes/lo-fi-v2/screenshots/` show the developer walkthrough with test data.
 
-## 实现与边界
+## Implementation and Limits
 
-- 活动记录和目标辅助逻辑：`src/model.js`。
-- 页面、草稿、保存退出、目标与改期：`src/App.jsx`。
-- 自定义业务校验继续使用共享英文字段错误：`src/Form.jsx`、`src/validation.js`。
-- 已保存活动从反馈页离开时，休息后的学习会暂停；需回学习页明确继续，避免离开反馈后暗中计时。
-- 旧的未来记录不会被删除，仍可在历史中更正；在其日期未到之前不计入当前进度。没有增加完整数据迁移。
-- 周目标仍只有当前值与一个未来预约，不提供历史目标查询；演示日期的倒退不相当于撤销目标编辑。
-- 草稿刷新恢复、真实后台计时、完整存储容错、实际手机及全面无障碍仍未完成。
+- Activity record and goal helpers are in `src/model.js`.
+- Pages, drafts, exits from saved feedback, goal controls, and rescheduling are in `src/App.jsx`.
+- Shared English validation messages still come from `src/Form.jsx` and `src/validation.js`.
+- Leaving the saved feedback for a study break pauses the study session. The user explicitly resumes it on **Study**.
+- Previously saved future-dated records remain available to correct in History and are excluded from progress until their date arrives. Full data migration remains outside this iteration.
+- Weekly goals support one current goal and one future goal. Historical goals are unavailable. Moving the demo date backward leaves edits to the goal in place.
+- Refresh recovery for drafts, real background timing, broader storage failure handling, physical-phone testing, and a full accessibility review were still pending.
 
-## 已批准的核心交互
+## Approved Core Interactions
 
-用户已分别批准并实施实际强度明确选择、准备入口文案、以实际活动为主的保存反馈，详见 `interaction-proposals-zh.md`。流程变化和复查入口见 `flow-changes-v2-zh.md`。
+The user approved the explicit actual-intensity selection, preparation button labels, and activity-first saved feedback. All three were implemented as described in [Core Interaction Changes](interaction-proposals-zh.md). See [V2 User Flow Changes](flow-changes-v2-zh.md) for the affected flows.
 
-后续组员优先按上表走查受影响任务；详细流程和编号沿用 `user-flow-baseline-zh.md` 的v1记录，用本表说明差异。
+Teammates can start with the changes in the table and use the stable IDs in the [V1 user-flow baseline](user-flow-baseline-zh.md) for detailed walkthroughs.

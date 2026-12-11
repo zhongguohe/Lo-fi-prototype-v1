@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Open the Local URL printed in Terminal. For a walkthrough, use [中文演示步骤](docs/hi-fi/demo-walkthrough-zh.md). Start empty or explicitly load sample data; header **Demo** controls shorten timer demonstrations. Accounts and sync are labeled simulations. Saved activity stays in each browser.
+Open the Local URL printed in Terminal. For a walkthrough, use [Demo walkthrough](docs/hi-fi/demo-walkthrough-zh.md). Start empty or explicitly load sample data; header **Demo** controls shorten timer demonstrations. Accounts and sync are labeled simulations. Saved activity stays in each browser.
 
 ---
 
@@ -33,7 +33,7 @@ Open the Local URL printed in Terminal. For a walkthrough, use [中文演示步�
 
 **Current 2026-12-04:** Clearer focus/paused/break/reminder states; new movement timer scene; detailed saved-activity receipt; three earned companion looks with greeting/quiet interactions and labeled previews; unified guarded **Demo** controls in the app header. Existing planning, local persistence and simulated account features remain.
 
-Run `npm ci`, then `npm run dev`. [Current changes and 66-test/browser verification](prototypes/hi-fi/iteration-05.md). [中文演示步骤](docs/hi-fi/demo-walkthrough-zh.md). Activity contributes only after confirmation; pet previews/interactions and timer shortcuts never add points. Real account/cloud operation is not required for this user-approved prototype. No GitHub push or release.
+Run `npm ci`, then `npm run dev`. [Current changes and 66-test/browser verification](prototypes/hi-fi/iteration-05.md). [Demo walkthrough](docs/hi-fi/demo-walkthrough-zh.md). Activity contributes only after confirmation; pet previews/interactions and timer shortcuts never add points. Real account/cloud operation is not required for this user-approved prototype. No GitHub push or release.
 
 Earlier stage notes below remain as history.
 
@@ -43,7 +43,7 @@ Earlier stage notes below remain as history.
 
 **Current scope (2026-12-04):** The user clarified that a complete demonstrable prototype is sufficient; real account/cloud operation is unnecessary. Added simulated sign-in/signup, editable demo name, password-reset/email preview and success/loading/offline/error/retry sync states. No live credentials, network upload or account isolation. The existing study/planning/history/local-data features remain functional.
 
-Run `npm ci`, then `npm run dev`. Personal Center → Explore Demo Account. [Demo walkthrough (中文)](docs/hi-fi/demo-walkthrough-zh.md). [Implementation, 54 tests, browser verification and limits](prototypes/hi-fi/iteration-04.md). No GitHub push, public deployment or app-store release.
+Run `npm ci`, then `npm run dev`. Personal Center → Explore Demo Account. [Historical demo walkthrough](docs/hi-fi/demo-walkthrough-zh.md). [Implementation, 54 tests, browser verification and limits](prototypes/hi-fi/iteration-04.md). No GitHub push, public deployment or app-store release.
 
 Older stage descriptions below are retained as history.
 

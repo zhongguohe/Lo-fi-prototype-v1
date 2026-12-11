@@ -1,14 +1,14 @@
 # Design document entry points
 
-The named entry copies below are the real existing supplied DOCX files, copied byte-for-byte under short portable names. The originals keep their original filenames in original-documents/. They were not generated, rewritten or replaced with blank documents.
+The links below open the English copies of the project's Word documents. Information Architecture and Causal Diagrams include translations of the original discussion and figure labels. The problem statement was already in English.
 
 | Design source | Entry copy | Availability |
 | --- | --- | --- |
-| Problem statement | [Problem_Statement.docx](Problem_Statement.docx) | Existing supplied DOCX |
-| Information architecture | [Information_Architecture.docx](Information_Architecture.docx) | Existing supplied DOCX |
-| Causal diagrams | [Causal_Diagrams.docx](Causal_Diagrams.docx) | Existing supplied DOCX; **Causal_Diagrams.pdf was not present** |
+| Problem statement | [Problem_Statement.docx](Problem_Statement.docx) | Original English Word document |
+| Information architecture | [Information_Architecture.docx](Information_Architecture.docx) | English translation with four translated diagrams |
+| Causal diagrams | [Causal_Diagrams.docx](Causal_Diagrams.docx) | English translation of the Word draft |
 
-No PDF or empty substitute was fabricated. If the group later supplies an original PDF, add it with provenance. The original DOCX retains its embedded figures. [Source provenance](original-documents/README.md) and original byte hashes remain available.
+See the [source provenance and original versions](original-documents/README.md) for the original files and SHA-256 hashes.
 
 Current implementation summaries: [overview](project-overview.md), [IA](information-architecture.md), [flows](user-flows.md), [decisions](design-decisions.md), and [technical architecture](technical-architecture.md). Source/implementation differences are recorded, not silently resolved by rewriting research.
 
