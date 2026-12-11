@@ -59,12 +59,12 @@ Treat the virtual pet as feedback that supports a sense of competence. Keep the 
 Award rewards for credible evidence of actual activity. Evaluate completion of activity independently of opening the app or tapping a completion button.
 Evaluate behavioral outcomes and the quality of motivation. Ask whether users feel controlled, whether rewards create pressure, and whether they would keep moving without a reward.
 
-More reminders can make the experience worse.Students may ignore prompts during focused or high-stakes tasks or turn the system off. Treat timing and adjustability as moderators of the response.
-Keep coping plans a priority.Preparing a shorter workout or a new time directly addresses disruptions from assignments, meetings, or fatigue.
-A virtual pet has benefits and risks.It can make long-term health benefits feel more immediate, and it can make exercise feel like an obligation. Show cumulative progress and keep loss, pet death, and demotion out of the feedback.
-Automation should reduce effort and preserve user choice.The system can log activity, suggest times, and recommend activities. Users should confirm goals, schedule changes, record corrections, and whether to opt out.
-Exercise can be valuable even when it is sometimes unenjoyable.Students can value the energy, focus, and long-term health benefits of activity. The design should help them find a personally meaningful reason to move.
-Success can include using the app less often.Consistent activity with less reliance on reminders and the pet can suggest that the behavior has become internalized.
+More reminders can make the experience worse. Students may ignore prompts during focused or high-stakes tasks or turn the system off. Treat timing and adjustability as moderators of the response.
+Keep coping plans a priority. Preparing a shorter workout or a new time directly addresses disruptions from assignments, meetings, or fatigue.
+A virtual pet has benefits and risks. It can make long-term health benefits feel more immediate, and it can make exercise feel like an obligation. Show cumulative progress and keep loss, pet death, and demotion out of the feedback.
+Automation should reduce effort and preserve user choice. The system can log activity, suggest times, and recommend activities. Users should confirm goals, schedule changes, record corrections, and whether to opt out.
+Exercise can be valuable even when it is sometimes unenjoyable. Students can value the energy, focus, and long-term health benefits of activity. The design should help them find a personally meaningful reason to move.
+Success can include using the app less often. Consistent activity with less reliance on reminders and the pet can suggest that the behavior has become internalized.
 
 Decisions for the Team
 Decide whether to name the third component Virtual Pet or Cumulative Progress Feedback With an Optional Virtual Pet. The broader wording fits the proposed mechanism more closely.

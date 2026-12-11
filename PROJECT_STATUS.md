@@ -2,6 +2,8 @@
 
 **Implemented and Verified:** The current branch includes English Lo-fi and Hi-fi guides, walkthroughs, and source-document translations. The V1 and V2 review renders all 17 diagrams and preserves their flow identifiers. The English Word copies retain the original document structure, with translated labels in the four information architecture figures. Original files and hashes are recorded in [source provenance](docs/original-documents/README.md).
 
+The second pass checked the English materials against the original text, corrected translated validation and progress rules, and reviewed both Word copies and the visual flowcharts. The working tree on `main` contains the English editions.
+
 ---
 
 # Browser-local public prototype — 2026-12-10 (America/Detroit)

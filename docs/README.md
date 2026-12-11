@@ -1,6 +1,6 @@
 # Design document entry points
 
-The links below open the English copies of the project's Word documents. Information Architecture and Causal Diagrams include translations of the original discussion and figure labels. The problem statement was already in English.
+The links below open the project's English Word documents. Information Architecture includes four translated diagrams. Causal Diagrams includes translated team notes and the original English figures. The problem statement was already in English.
 
 | Design source | Entry copy | Availability |
 | --- | --- | --- |
@@ -12,4 +12,4 @@ See the [source provenance and original versions](original-documents/README.md) 
 
 Current implementation summaries: [overview](project-overview.md), [IA](information-architecture.md), [flows](user-flows.md), [decisions](design-decisions.md), and [technical architecture](technical-architecture.md). Source/implementation differences are recorded, not silently resolved by rewriting research.
 
-The current stage entry is [prototypes/lo-fi-v1](../prototypes/lo-fi-v1/README.md). Existing docs/lo-fi-v1, docs/lo-fi-v2 and docs/hi-fi material is retained for compatibility and historical detail; it is documentation, not additional React code.
+The current app is the [high-fidelity prototype](../prototypes/hi-fi/README.md). The [Lo-fi V1](../prototypes/lo-fi-v1/README.md) and [Lo-fi V2](lo-fi-v2/README.md) guides describe earlier versions.

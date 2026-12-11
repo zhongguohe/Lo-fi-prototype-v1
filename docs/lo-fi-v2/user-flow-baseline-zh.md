@@ -23,7 +23,7 @@ Get the latest code from `Valen_branch`, run the site locally, and confirm the b
 | 5. Create an exercise plan | Exercise → Create Exercise Plan → enter the activity and schedule → Next → enter a backup activity → Save Plan. | The plan appears in the list. Creating it adds no exercise minutes. |
 | 6. Go back to edit a backup | Enter a backup, go back, then select Next. Test both the header and in-page Back buttons. | Both Back controls preserve the entered values. |
 | 7. Handle a disrupted exercise plan | From Plan Details, select I Can't Do This Now. Try Use Backup, Reschedule, and canceling or confirming Skip. | The backup can be started. Rescheduling updates the time. Skipping preserves past progress and earns no completion credit. |
-| 8. Complete two different activities in succession | Save Activity → View Progress → open and start another exercise. | The new activity opens. |
+| 8. Complete two different activities in succession | Save Activity → View Progress → open and start another exercise. | The app opens the new activity without returning to the earlier activity's saved screen. |
 | 9. Correct an activity record | Progress → View Activity History → open a record → Edit → change the duration → Save. Also try canceling the edit. | Totals reflect the corrected record once. Cancel preserves the original. |
 | 10. Check date limits | Enter a future date for a completed activity. Try a past time when rescheduling exercise. | Future activity earns no completion credit. Past plan times show a clear warning or are blocked. |
 | 11. Review progress and toggle the pet | Review both activity totals. Turn off the pet on its page, then turn it back on. | The activity totals are separate and understandable. The pet setting leaves records and cumulative progress intact. |
@@ -368,19 +368,19 @@ Simulate Next Reminder is available when study is running, reminders are active,
 ```mermaid
 flowchart TD
   f12a["F12-01 Select header Back or the avatar"] --> f12b{"F12-02 Which page is open?"}
-  f12b -->|"Activity — Back or avatar"| f12c[["F12-03 Choose Discard or Keep Activity in F04 before leaving the activity"]]
+  f12b -->|"Activity — Back or avatar"| f12c[["F12-03 Open the F04 discard confirmation. Keep Activity stays on the activity screen."]]
   f12b -->|"Unsaved confirmation — Back"| f12d[["F12-04 Confirm discard in F05"]]
   f12b -->|"Saved confirmation — Back"| f12e[["F12-05 Clear the active task in F05-11"]]
-  f12b -->|"Backup：Back"| f12f[["F12-06 Return to the new plan and lose unsaved backup entries (A03)"]]
+  f12b -->|"Backup — Back"| f12f[["F12-06 Return to the new plan and lose unsaved backup entries (A03)"]]
   f12b -->|"Avatar on other pages"| f12g["F12-07 Open Personal Center. Unsaved forms have no leave prompt."]
   f12b -->|"Plan, new plan, or edit — Back"| f12h["F12-08 Return to Exercise"]
   f12b -->|"Record — Back"| f12i["F12-09 Return to History. Back from History or Pet opens Progress."]
-  f12b -->|"Study Settings：Back"| f12j["F12-10 Return to Study. Back elsewhere usually opens Home."]
+  f12b -->|"Study Settings — Back"| f12j["F12-10 Return to Study. Back elsewhere usually opens Home."]
   f12k["F12-11 Refresh or reopen the site"] --> f12l["F12-12 Restore saved localStorage state. V1 does not reconcile elapsed time."]
   f12l --> f12m["F12-13 Lose page drafts, form edits, dialogs, notices, and the in-memory planDraft"]
   f12n["F12-14 Open a route that requires data directly"] --> f12o{"F12-15 Is the required data available?"}
   f12o -->|"Yes"| f12p["F12-16 Show the screen or redirect based on activity state"]
-  f12o -->|"No"| f12q["F12-17 No activity returns to Home. No backup draft prompts plan creation. Missing plans or records go to Exercise or History."]
+  f12o -->|"No"| f12q["F12-17 Offer Home for a missing activity, plan creation for a missing backup draft, Exercise for a missing plan, and History for a missing record"]
 ```
 
 Header **Back** uses a fixed destination. Test browser Back separately because V1 has no shared guard for unsaved edits. `/activity` redirects to `/confirm` for pending or saved activities. `/confirm` redirects to `/activity` for ready, running, or paused activities. An unknown route goes to Home once setup is complete, or to Setup otherwise. Saving is best effort. A failed write displays **Keep this tab open**. Cloud backup is unavailable. Damaged data that passes a shallow version check can still break the app.
@@ -419,7 +419,7 @@ Before testing, record the commit, date, browser, viewport, whether the data was
 | T02.01 | Start, Pause Study, and Resume Study | F02-03 through F02-05 | Both timers freeze when study pauses and continue on resume. | Not tested |
 | T02.02 | Edit and save break settings | F02-08 through F02-10 | The new interval takes effect and reminders return to on. Earlier records are preserved. | Not tested |
 | T02.03 | Edit settings, then Cancel or use header Back | F02-09 | Existing settings are preserved. Both controls return to Study. | Not tested |
-| T02.04 | Confirm or cancel End Study | F02-11/12 | Confirm ends study and keeps saved activity. Cancel keeps study active. | Not tested |
+| T02.04 | Confirm or cancel End Study | F02-11/12 | Confirm ends study and keeps saved activity. Cancel preserves the current study state. | Not tested |
 | T02.05 | End Study with an unsaved break | F02-13 and F04-12 | V1 prompts for discard. Discarding returns to paused Study, where End Study can be selected again. | Not tested |
 | T03.01 | Select Start Break as soon as a reminder appears | F03-01 through F03-05 | A named activity opens in Ready at zero activity credit. | Not tested |
 | T03.02 | Delay a reminder by 5 or 10 minutes, or go Back | F03-06/07 | Study time is preserved and the selected delay resets the countdown correctly. | Not tested |

@@ -39,7 +39,7 @@ Break setup into shorter steps, reduce repeated empty states in the exercise lis
 
 ## Iteration 01 Capabilities
 
-The prototype supported creating plans, completing the timer flow, confirming and editing records, seeing weekly trends, toggling the pet, and exporting JSON. On first launch, sample records were optional.
+The prototype supported creating plans, completing the timer flow, confirming and editing records, seeing weekly trends, toggling the pet, and exporting JSON. First launch started with no activity records. Users could load sample records explicitly.
 
 Accounts, cloud sync, push reminders after closing the page, live device connections, store packages, and monitoring were pending. JSON import and restore arrived in a later iteration. The first high-fidelity build was ready for walkthroughs, with product release criteria still pending.
 

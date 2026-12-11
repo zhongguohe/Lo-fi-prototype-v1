@@ -1,6 +1,6 @@
 # Iteration 05 Demo Controls and Core Experience
 
-Iteration 05, December 4, 2026. After completing Initial Setup, open the **Demo** menu beside the brand name in the header.
+This walkthrough records the December 4, 2026 build. After completing Initial Setup, open the **Demo** menu beside the brand name in the header.
 
 1. Select **Preview Break Reminder** and then **Prepare Break** to see the new break preparation screen.
 2. Select **Start Activity**. Open **Demo** again and select **Advance Activity by 1 Minute**. This advances the timer. Activity is recorded only when you save it.

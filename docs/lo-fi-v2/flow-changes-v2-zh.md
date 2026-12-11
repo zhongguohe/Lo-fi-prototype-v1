@@ -31,7 +31,7 @@ flowchart TD
   v2e -->|"Yes"| v2g["F05-06 Save once and recalculate progress"]
   v2g --> v2h["F05-07 Show activity name, actual duration, and category before points"]
   v2h -->|"Light"| v2i["Explain that Light adds to cumulative progress and contributes 0 minutes to the weekly moderate total"]
-  v2h -->|"Moderate"| v2j["Count this week's planned exercise toward weekly moderate minutes"]
+  v2h -->|"Moderate"| v2j["Count the confirmed exercise toward weekly moderate minutes if it falls in the current week"]
   v2i --> v2k["F05-12 View Progress, then start another activity"]
   v2j --> v2k
 ```
@@ -56,7 +56,7 @@ flowchart TD
 flowchart TD
   drafta["F06-05 Fill in the backup plan"] -->|"Header or in-page Back"| draftb["F06-08/09 Return to the original plan with backup entries preserved"]
   draftb -->|"Next"| drafta
-  plana["F07-11 Choose a new date and time for the plan"] --> planb{"Is the new date and time at or after now?"}
+  plana["F07-11 Choose a new date and time for the plan"] --> planb{"Valid time on a future date, or today at the current minute or later?"}
   planb -->|"Yes"| planc["F07-12 Save the new schedule with zero activity credit"]
   planb -->|"No"| pland["Show a field error and preserve the values for correction"]
   recorda["F08-10 Enter a completed activity manually"] --> recordb{"Is the activity dated today or earlier?"}

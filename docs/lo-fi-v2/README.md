@@ -1,4 +1,4 @@
-# Lo-fi V2 — local iteration in progress
+# Lo-fi V2 Iteration and Review
 
 - [First changes and walkthrough](iteration-01-zh.md): implemented repairs, verification and remaining issues.
 - [Core interaction changes](interaction-proposals-zh.md): user approved and locally implemented.
@@ -12,7 +12,7 @@
 - [English agent review notes](agent-review-notes-en.md): review responsibilities, document IDs, verification boundaries and reporting format.
 - Documentation only. No V2 product behavior or approved design changes are implied; no participant test outcomes have been added.
 
-The first user-authorized repair batch has started. The V1 baseline documents below remain unchanged as historical references; their unexecuted checklist is not the current verification record. Classroom participant results remain unavailable.
+The V2 change notes record the repair batch and its verification. The V1 baseline describes earlier behavior and includes the planned walkthrough checklist. Classroom participant results remain unavailable.
 
 Future records should include:
 

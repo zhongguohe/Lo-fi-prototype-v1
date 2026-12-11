@@ -3,6 +3,7 @@
 ## English documentation update
 
 - Translated the Lo-fi and Hi-fi guides, historical flow diagrams, visual review, and Word design documents on `main`. The source provenance page links to the original material.
+- Checked the translation against the source documents and clarified date validation, progress totals, and the prototype's assumptions.
 
 ## 2026-12-10 — Clarify and harden the public prototype
 
